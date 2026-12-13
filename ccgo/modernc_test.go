@@ -19,7 +19,7 @@ import (
 	"github.com/litesql/sqlite"
 	sqlite3 "github.com/litesql/sqlite/lib"
 
-	_ "github.com/litesql/sqlite-multiwriter/ccgo"
+	_ "github.com/litesql/sqlite-hctree-multiwriter/ccgo"
 )
 
 func isBusy(err error) bool {

@@ -1,4 +1,4 @@
-module github.com/litesql/sqlite-multiwriter
+module github.com/litesql/sqlite-hctree-multiwriter
 
 go 1.26.0
 
