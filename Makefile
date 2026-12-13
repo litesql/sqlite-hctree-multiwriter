@@ -137,21 +137,80 @@ test-ci: $(CI_BIN) test-sanitize-runner
 test-io: $(IO_TESTS)
 	@set -e; for t in $(IO_TESTS); do echo "== $$t"; ./$$t; done
 
+CLANG := $(shell command -v clang 2>/dev/null)
+LINUX_AMD64_CC := $(shell command -v x86_64-linux-gnu-gcc 2>/dev/null)
+LINUX_ARM64_CC := $(shell command -v aarch64-linux-gnu-gcc 2>/dev/null)
 MINGW_CC := $(shell command -v x86_64-w64-mingw32-gcc 2>/dev/null)
+MINGW_ARM64_CC := $(shell command -v aarch64-w64-mingw32-gcc 2>/dev/null || command -v aarch64-w64-mingw32-clang 2>/dev/null)
+MINGW_INC := $(firstword $(wildcard /usr/share/mingw-w64/include /usr/x86_64-w64-mingw32/include /opt/homebrew/opt/mingw-w64/toolchain-x86_64/x86_64-w64-mingw32/include))
+DARWIN_SDK ?= $(shell command -v xcrun >/dev/null 2>&1 && xcrun --sdk macosx --show-sdk-path 2>/dev/null)
+DARWIN_INC_FLAGS := $(if $(DARWIN_SDK),-isystem $(DARWIN_SDK)/usr/include,-isystem include/darwin)
+CCGO_BIN := $(CURDIR)/$(BUILD)/ccgo-bin
+CCGO_COMMON := -ignore-link-errors --prefix-external X -I include/ccgo -I ../src -I ../third_party/sqlite \
+	-DMW_CCGO -DMW_LOADABLE -DSQLITE_DISABLE_INTRINSIC -DSQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS \
+	--package-name multiwriter
+CCGO_WIN_FLAGS := -D_FILE_OFFSET_BITS=64 -D__USE_MINGW_ANSI_STDIO=1
+CCGO_TARGETS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64
 
 ccgo:
-	cd ccgo && ccgo -ignore-link-errors --prefix-external X -I ../src -I ../third_party/sqlite \
-		-D_GNU_SOURCE -DMW_CCGO -DMW_LOADABLE -DSQLITE_DISABLE_INTRINSIC -DSQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS \
-		--package-name multiwriter -o multiwriter_linux_amd64.go ../src/*.c
-	@if [ -n "$(MINGW_CC)" ]; then \
-		cd ccgo && ccgo --goos windows --goarch amd64 --cpp $(MINGW_CC) -map gcc=$(MINGW_CC) \
-			-ignore-link-errors --prefix-external X -I ../src -I ../third_party/sqlite \
-			-DMW_CCGO -DMW_LOADABLE -D_FILE_OFFSET_BITS=64 -D__USE_MINGW_ANSI_STDIO=1 \
-			-DSQLITE_DISABLE_INTRINSIC -DSQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS \
-			--package-name multiwriter -o multiwriter_windows_amd64.go ../src/*.c; \
+	@set -e; if [ -n "$(CLANG)" ]; then \
+		mkdir -p $(CCGO_BIN); \
+		for t in x86_64-linux-gnu aarch64-linux-gnu x86_64-apple-darwin arm64-apple-darwin x86_64-w64-mingw32 aarch64-w64-mingw32; do \
+			ln -sf $(CLANG) $(CCGO_BIN)/$$t-clang; \
+		done; \
+	fi
+	@set -e; if [ -n "$(LINUX_AMD64_CC)" ]; then \
+		(cd ccgo && ccgo --goos linux --goarch amd64 --cpp $(LINUX_AMD64_CC) -map gcc=$(LINUX_AMD64_CC),cc=$(LINUX_AMD64_CC) \
+			$(CCGO_COMMON) -D_GNU_SOURCE -o multiwriter_linux_amd64.go ../src/*.c); \
+	elif [ "$(HOSTOS)" = "linux" ] && [ "$(shell uname -m)" = "x86_64" ]; then \
+		(cd ccgo && ccgo --goos linux --goarch amd64 $(CCGO_COMMON) -D_GNU_SOURCE -o multiwriter_linux_amd64.go ../src/*.c); \
+	elif [ -n "$(CLANG)" ]; then \
+		(cd ccgo && ccgo --goos linux --goarch amd64 --cpp $(CCGO_BIN)/x86_64-linux-gnu-clang \
+			-map clang=$(CCGO_BIN)/x86_64-linux-gnu-clang,cc=$(CCGO_BIN)/x86_64-linux-gnu-clang,gcc=$(CCGO_BIN)/x86_64-linux-gnu-clang \
+			$(CCGO_COMMON) -D_GNU_SOURCE -o multiwriter_linux_amd64.go ../src/*.c); \
+	fi
+	@set -e; if [ -n "$(LINUX_ARM64_CC)" ]; then \
+		(cd ccgo && ccgo --goos linux --goarch arm64 --cpp $(LINUX_ARM64_CC) -map gcc=$(LINUX_ARM64_CC),cc=$(LINUX_ARM64_CC) \
+			$(CCGO_COMMON) -D_GNU_SOURCE -o multiwriter_linux_arm64.go ../src/*.c); \
+	elif [ "$(HOSTOS)" = "linux" ] && [ "$(shell uname -m)" = "aarch64" ]; then \
+		(cd ccgo && ccgo --goos linux --goarch arm64 $(CCGO_COMMON) -D_GNU_SOURCE -o multiwriter_linux_arm64.go ../src/*.c); \
+	elif [ -n "$(CLANG)" ]; then \
+		(cd ccgo && ccgo --goos linux --goarch arm64 --cpp $(CCGO_BIN)/aarch64-linux-gnu-clang \
+			-map clang=$(CCGO_BIN)/aarch64-linux-gnu-clang,cc=$(CCGO_BIN)/aarch64-linux-gnu-clang,gcc=$(CCGO_BIN)/aarch64-linux-gnu-clang \
+			$(CCGO_COMMON) -D_GNU_SOURCE -o multiwriter_linux_arm64.go ../src/*.c); \
+	fi
+	@set -e; if [ -n "$(CLANG)" ]; then \
+		(cd ccgo && ccgo --goos darwin --goarch amd64 --cpp $(CCGO_BIN)/x86_64-apple-darwin-clang \
+			-map clang=$(CCGO_BIN)/x86_64-apple-darwin-clang,cc=$(CCGO_BIN)/x86_64-apple-darwin-clang,gcc=$(CCGO_BIN)/x86_64-apple-darwin-clang \
+			$(DARWIN_INC_FLAGS) $(CCGO_COMMON) -DMW_NO_FUTEX -o multiwriter_darwin_amd64.go ../src/*.c); \
+		(cd ccgo && ccgo --goos darwin --goarch arm64 --cpp $(CCGO_BIN)/arm64-apple-darwin-clang \
+			-map clang=$(CCGO_BIN)/arm64-apple-darwin-clang,cc=$(CCGO_BIN)/arm64-apple-darwin-clang,gcc=$(CCGO_BIN)/arm64-apple-darwin-clang \
+			$(DARWIN_INC_FLAGS) $(CCGO_COMMON) -DMW_NO_FUTEX -o multiwriter_darwin_arm64.go ../src/*.c); \
+	fi
+	@set -e; if [ -n "$(MINGW_CC)" ]; then \
+		(cd ccgo && ccgo --goos windows --goarch amd64 --cpp $(MINGW_CC) -map gcc=$(MINGW_CC),cc=$(MINGW_CC) \
+			$(CCGO_COMMON) $(CCGO_WIN_FLAGS) -o multiwriter_windows_amd64.go ../src/*.c); \
+	elif [ -n "$(CLANG)" ] && [ -n "$(MINGW_INC)" ]; then \
+		(cd ccgo && ccgo --goos windows --goarch amd64 --cpp $(CCGO_BIN)/x86_64-w64-mingw32-clang \
+			-map clang=$(CCGO_BIN)/x86_64-w64-mingw32-clang,cc=$(CCGO_BIN)/x86_64-w64-mingw32-clang,gcc=$(CCGO_BIN)/x86_64-w64-mingw32-clang \
+			-isystem $(MINGW_INC) \
+			$(CCGO_COMMON) $(CCGO_WIN_FLAGS) -o multiwriter_windows_amd64.go ../src/*.c); \
+	fi
+	@set -e; if [ -n "$(MINGW_ARM64_CC)" ]; then \
+		(cd ccgo && ccgo --goos windows --goarch arm64 --cpp $(MINGW_ARM64_CC) -map gcc=$(MINGW_ARM64_CC),cc=$(MINGW_ARM64_CC),clang=$(MINGW_ARM64_CC) \
+			$(CCGO_COMMON) $(CCGO_WIN_FLAGS) -o multiwriter_windows_arm64.go ../src/*.c); \
+	elif [ -n "$(CLANG)" ] && [ -n "$(MINGW_INC)" ]; then \
+		(cd ccgo && ccgo --goos windows --goarch arm64 --cpp $(CCGO_BIN)/aarch64-w64-mingw32-clang \
+			-map clang=$(CCGO_BIN)/aarch64-w64-mingw32-clang,cc=$(CCGO_BIN)/aarch64-w64-mingw32-clang,gcc=$(CCGO_BIN)/aarch64-w64-mingw32-clang \
+			-isystem $(MINGW_INC) \
+			$(CCGO_COMMON) $(CCGO_WIN_FLAGS) -o multiwriter_windows_arm64.go ../src/*.c); \
 	fi
 	cd ccgo && go test -race ./...
-	cd ccgo && GOOS=windows GOARCH=amd64 go test -c -o /dev/null .
+	@set -e; for target in $(CCGO_TARGETS); do \
+		goos=$${target%/*}; goarch=$${target#*/}; \
+		echo "== ccgo build check $$goos/$$goarch"; \
+		(cd ccgo && GOOS=$$goos GOARCH=$$goarch go test -c -o /dev/null .); \
+	done
 
 bench: $(DIST)/mw_bench$(EXE)
 $(BUILD)/b_mw_bench.o: bench/mw_bench.c $(HEADERS)

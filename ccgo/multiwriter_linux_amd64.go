@@ -1,4 +1,4 @@
-// Code generated for linux/amd64 by 'ccgo -ignore-link-errors --prefix-external X -I ../src -I ../third_party/sqlite -D_GNU_SOURCE -DMW_CCGO -DMW_LOADABLE -DSQLITE_DISABLE_INTRINSIC -DSQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS --package-name multiwriter -o multiwriter_linux_amd64.go ../src/multiwriter_boot.c ../src/multiwriter_btree.c ../src/multiwriter_catalog.c ../src/multiwriter_compact.c ../src/multiwriter_db.c ../src/multiwriter_lane.c ../src/multiwriter_log.c ../src/multiwriter_mp.c ../src/multiwriter_os_win.c ../src/multiwriter_pages.c ../src/multiwriter_rebase.c ../src/multiwriter_reloc.c ../src/multiwriter_rowdiff.c ../src/multiwriter_seglog.c ../src/multiwriter_shared.c ../src/multiwriter_shidx.c ../src/multiwriter_tx.c ../src/multiwriter_vfs.c', DO NOT EDIT.
+// Code generated for linux/amd64 by 'ccgo --goos linux --goarch amd64 --cpp /usr/bin/x86_64-linux-gnu-gcc -map gcc=/usr/bin/x86_64-linux-gnu-gcc,cc=/usr/bin/x86_64-linux-gnu-gcc -ignore-link-errors --prefix-external X -I include/ccgo -I ../src -I ../third_party/sqlite -DMW_CCGO -DMW_LOADABLE -DSQLITE_DISABLE_INTRINSIC -DSQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS --package-name multiwriter -D_GNU_SOURCE -o multiwriter_linux_amd64.go ../src/multiwriter_boot.c ../src/multiwriter_btree.c ../src/multiwriter_catalog.c ../src/multiwriter_compact.c ../src/multiwriter_db.c ../src/multiwriter_lane.c ../src/multiwriter_log.c ../src/multiwriter_mp.c ../src/multiwriter_os_win.c ../src/multiwriter_pages.c ../src/multiwriter_rebase.c ../src/multiwriter_reloc.c ../src/multiwriter_rowdiff.c ../src/multiwriter_seglog.c ../src/multiwriter_shared.c ../src/multiwriter_shidx.c ../src/multiwriter_tx.c ../src/multiwriter_vfs.c', DO NOT EDIT.
 
 //go:build linux && amd64
 
@@ -19,7 +19,6 @@ var _ unsafe.Pointer
 const ATOMIC_BOOL_LOCK_FREE = "__GCC_ATOMIC_BOOL_LOCK_FREE"
 const ATOMIC_CHAR16_T_LOCK_FREE = "__GCC_ATOMIC_CHAR16_T_LOCK_FREE"
 const ATOMIC_CHAR32_T_LOCK_FREE = "__GCC_ATOMIC_CHAR32_T_LOCK_FREE"
-const ATOMIC_CHAR8_T_LOCK_FREE = "__GCC_ATOMIC_CHAR8_T_LOCK_FREE"
 const ATOMIC_CHAR_LOCK_FREE = "__GCC_ATOMIC_CHAR_LOCK_FREE"
 const ATOMIC_INT_LOCK_FREE = "__GCC_ATOMIC_INT_LOCK_FREE"
 const ATOMIC_LLONG_LOCK_FREE = "__GCC_ATOMIC_LLONG_LOCK_FREE"
@@ -903,7 +902,6 @@ const __STDC_IEC_60559_COMPLEX__ = 201404
 const __STDC_ISO_10646__ = 201706
 const __STDC_UTF_16__ = 1
 const __STDC_UTF_32__ = 1
-const __STDC_VERSION_STDATOMIC_H__ = 202311
 const __STDC_VERSION__ = 202311
 const __STDC__ = 1
 const __UINT16_MAX__ = 0xffff
@@ -1860,6 +1858,8 @@ type __ptcb = struct {
 	F__next uintptr
 }
 
+type memory_order1 = int32
+
 type memory_order = int32
 
 const memory_order_relaxed = 0
@@ -1893,46 +1893,6 @@ type atomic_llong = int64
 
 type atomic_ullong = uint64
 
-type atomic_char8_t = uint8
-
-type atomic_char16_t = uint16
-
-type atomic_char32_t = uint32
-
-type atomic_wchar_t = int32
-
-type atomic_int_least8_t = int8
-
-type atomic_uint_least8_t = uint8
-
-type atomic_int_least16_t = int16
-
-type atomic_uint_least16_t = uint16
-
-type atomic_int_least32_t = int32
-
-type atomic_uint_least32_t = uint32
-
-type atomic_int_least64_t = int64
-
-type atomic_uint_least64_t = uint64
-
-type atomic_int_fast8_t = int8
-
-type atomic_uint_fast8_t = uint8
-
-type atomic_int_fast16_t = int64
-
-type atomic_uint_fast16_t = uint64
-
-type atomic_int_fast32_t = int64
-
-type atomic_uint_fast32_t = uint64
-
-type atomic_int_fast64_t = int64
-
-type atomic_uint_fast64_t = uint64
-
 type atomic_intptr_t = int64
 
 type atomic_uintptr_t = uint64
@@ -1940,14 +1900,6 @@ type atomic_uintptr_t = uint64
 type atomic_size_t = uint64
 
 type atomic_ptrdiff_t = int64
-
-type atomic_intmax_t = int64
-
-type atomic_uintmax_t = uint64
-
-type atomic_flag = struct {
-	F__val uint8
-}
 
 func sql_version(tls *libc.TLS, ctx uintptr, argc int32, argv uintptr) {
 	_ = argc
@@ -1971,12 +1923,12 @@ func mw_load_mu_init(tls *libc.TLS) {
 func load(tls *libc.TLS, db uintptr, err uintptr, api uintptr, make_default int32) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2 uintptr
 	var rc, vrc, want, v1, v2 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+8 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, rc, vrc, want, v1, v2
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_av at bp+8 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, rc, vrc, want, v1, v2
 	if make_default != 0 {
 		v1 = int32(2)
 	} else {
@@ -1984,8 +1936,8 @@ func load(tls *libc.TLS, db uintptr, err uintptr, api uintptr, make_default int3
 	}
 	want = v1
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&mw_loaded_mode))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = uintptr(unsafe.Pointer(&mw_loaded_mode))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if v2 < want {
@@ -1995,8 +1947,8 @@ func load(tls *libc.TLS, db uintptr, err uintptr, api uintptr, make_default int3
 			Xsqlite3_api = api
 		}
 		{
-			__atomic_load_ptr1 = uintptr(unsafe.Pointer(&mw_loaded_mode))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+			__mw_ap1 = uintptr(unsafe.Pointer(&mw_loaded_mode))
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 		if v1 < want {
@@ -2009,9 +1961,9 @@ func load(tls *libc.TLS, db uintptr, err uintptr, api uintptr, make_default int3
 				return vrc
 			}
 			{
-				__atomic_store_ptr = uintptr(unsafe.Pointer(&mw_loaded_mode))
+				__mw_ap2 = uintptr(unsafe.Pointer(&mw_loaded_mode))
 				*(*int32)(__ccgo_ptr(bp + 8)) = want
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_release))
+				libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, int32(memory_order_release))
 			}
 		}
 		libc.Xpthread_mutex_unlock(tls, uintptr(unsafe.Pointer(&mw_load_mu)))
@@ -5050,13 +5002,13 @@ func fk_graph(tls *libc.TLS, c uintptr) {
 func Xmw_cat_build(tls *libc.TLS, lane uintptr) (r1 uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, c, p1, r uintptr
+	var __mw_ap, c, p1, r uintptr
 	var i, i1, v1 int32
 	var pgsz uint32_t
 	var rows srows
-	var _ /* __atomic_store_tmp at bp+0 */ int32
+	var _ /* __mw_av at bp+0 */ int32
 	var _ /* scratch at bp+8 */ uintptr
-	_, _, _, _, _, _, _, _, _ = __atomic_store_ptr, c, i, i1, p1, pgsz, r, rows, v1
+	_, _, _, _, _, _, _, _, _ = __mw_ap, c, i, i1, p1, pgsz, r, rows, v1
 	pgsz = libc.Uint32FromInt32((*mw_store)(unsafe.Pointer((*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fstore)).Fpgsz)
 	rows = srows{}
 	c = libc.Xcalloc(tls, uint64(1), uint64(40))
@@ -5064,9 +5016,9 @@ func Xmw_cat_build(tls *libc.TLS, lane uintptr) (r1 uintptr) {
 		return libc.UintptrFromInt32(0)
 	}
 	{
-		__atomic_store_ptr = c + 32
+		__mw_ap = c + 32
 		*(*int32)(__ccgo_ptr(bp)) = int32(1)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_RELAXED))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_RELAXED))
 	}
 	(*mw_cat)(unsafe.Pointer(c)).Frebasable = libc.BoolUint8(true1 != 0)
 	p1 = libc.Xmalloc(tls, uint64(pgsz))
@@ -5378,7 +5330,7 @@ func Xmw_db_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
 	var T, base, du, t, t0, t01, v63, v64 uint64_t
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, c, c1, c11, c2, mu, mu1, mu11, mu2, no, order, page, prep, q, run, st, v3, v8 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, c, c1, c11, c2, mu, mu1, mu11, mu2, no, order, page, prep, q, run, st, v3, v8 uintptr
 	var capg, detached, first, h1, h2, head, i1, npg, pgno, pgno1, size_pages, v7 uint32_t
 	var drop, e, e1, e2, hi, hi1, k, k1, lo, lo1, mid, mid1, n2, rc, v1, v18, v22, v24, v25 int32
 	var h, pgsz, v20 size_t
@@ -5388,13 +5340,13 @@ func Xmw_db_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	var v2 bool
 	var v21 off_t
 	var v26 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+48 */ int32
-	var _ /* __atomic_load_tmp at bp+56 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+64 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+48 */ int32
+	var _ /* __mw_ar at bp+56 */ uint64_t
+	var _ /* __mw_ar at bp+64 */ uint64_t
 	var _ /* local at bp+16 */ mw_compact_result
 	var _ /* part at bp+8 */ size_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = T, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, base, c, c1, c11, c2, capg, detached, drop, du, e, e1, e2, first, h, h1, h2, have, head, hi, hi1, i, i1, k, k1, lo, lo1, mid, mid1, mu, mu1, mu11, mu2, n2, no, npg, order, page, pgno, pgno1, pgsz, prep, q, rc, run, size_pages, st, t, t0, t01, w, w1, v1, v18, v2, v20, v21, v22, v24, v25, v26, v27, v3, v63, v64, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = T, __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, base, c, c1, c11, c2, capg, detached, drop, du, e, e1, e2, first, h, h1, h2, have, head, hi, hi1, i, i1, k, k1, lo, lo1, mid, mid1, mu, mu1, mu11, mu2, n2, no, npg, order, page, pgno, pgno1, pgsz, prep, q, rc, run, size_pages, st, t, t0, t01, w, w1, v1, v18, v2, v20, v21, v22, v24, v25, v26, v27, v3, v63, v64, v7, v8
 	if (*mw_db)(unsafe.Pointer(db)).Fmp_req != 0 {
 		return Xmw_shared_compact(tls, db, out)
 	}
@@ -5405,8 +5357,8 @@ func Xmw_db_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	st = (*mw_db)(unsafe.Pointer(db)).Fstore
 	if v2 = !(st != 0); !v2 {
 		{
-			__atomic_load_ptr1 = db + 3408
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 3408
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 48))
 		}
 	}
@@ -5652,8 +5604,8 @@ _4:
 			v21 = libc.Int64FromUint32(first-libc.Uint32FromInt32(1)) * libc.Int64FromUint64(pgsz)
 			*(*size_t)(__ccgo_ptr(bp + 8)) = uint64(0)
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v24 = *(*int32)(__ccgo_ptr(bp))
 			}
 			if v24 != 0 {
@@ -5765,8 +5717,8 @@ done_pages:
 	}
 	if v2 = rc == SQLITE_OK && size_pages != 0; v2 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v22 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v22 != 0 {
@@ -5792,8 +5744,8 @@ done_pages:
 	}
 	if v2 = rc == SQLITE_OK; v2 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v22 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v22 != 0 {
@@ -6003,14 +5955,14 @@ _61:
 		*(*int32)(__ccgo_ptr(st + 26688)) -= drop
 	}
 	{
-		__atomic_load_ptr2 = db + 3416
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = db + 3416
+		libc.X__atomic_loadUint64(tls, __mw_ap2, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v63 = *(*uint64_t)(__ccgo_ptr(bp + 56))
 	}
 	if v2 = v63 == T; v2 {
 		{
-			__atomic_load_ptr3 = db + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap3 = db + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap3, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v64 = *(*uint64_t)(__ccgo_ptr(bp + 64))
 		}
 	}
@@ -6018,8 +5970,8 @@ _61:
 		Xmw_log_rewrite_abort(tls, prep)
 		prep = libc.UintptrFromInt32(0)
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v22 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v22 != 0 {
@@ -6074,24 +6026,24 @@ done:
 func compactor_main(tls *libc.TLS, arg uintptr) (r uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, db2, e, v11, v5, v8 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, db2, e, v11, v5, v8 uintptr
 	var by_size uint8
 	var i uint32
 	var m1, t, t0, v1, v16, v6 uint64_t
 	var mb, ms, v, v2, v3, v4 int32
 	var v18 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+32 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+32 */ int32
+	var _ /* __mw_ar at bp+8 */ int32
+	var _ /* __mw_av at bp+4 */ int32
 	var _ /* until at bp+16 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, by_size, db2, e, i, m1, mb, ms, t, t0, v, v1, v11, v16, v18, v2, v3, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, by_size, db2, e, i, m1, mb, ms, t, t0, v, v1, v11, v16, v18, v2, v3, v4, v5, v6, v8
 	db2 = arg
 	for {
 		libc.Xpthread_mutex_lock(tls, db2+11752)
 		{
-			__atomic_load_ptr1 = db2 + 11696
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = db2 + 11696
+			libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32)(__ccgo_ptr(bp + 8))
 		}
 		if !(v2 != 0) {
@@ -6112,8 +6064,8 @@ func compactor_main(tls *libc.TLS, arg uintptr) (r uintptr) {
 		}
 		libc.Xpthread_mutex_unlock(tls, db2+11752)
 		{
-			__atomic_load_ptr2 = db2 + 11696
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap3 = db2 + 11696
+			libc.X__atomic_loadInt32(tls, __mw_ap3, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32)(__ccgo_ptr(bp + 32))
 		}
 		if v2 != 0 {
@@ -6166,8 +6118,8 @@ func compactor_main(tls *libc.TLS, arg uintptr) (r uintptr) {
 		_7:
 			v11 = uintptr(unsafe.Pointer(&ovr))
 			{
-				__atomic_load_ptr = v11
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = v11
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v2 = *(*int32)(__ccgo_ptr(bp))
 			}
 			v = v2
@@ -6180,9 +6132,9 @@ func compactor_main(tls *libc.TLS, arg uintptr) (r uintptr) {
 				}
 				v = v3
 				{
-					__atomic_store_ptr = v11
+					__mw_ap1 = v11
 					*(*int32)(__ccgo_ptr(bp + 4)) = v
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+					libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 				}
 			}
 			v4 = v
@@ -6225,9 +6177,9 @@ func Xmw_db_compactor_kick(tls *libc.TLS, db uintptr) {
 func Xmw_db_compactor_start(tls *libc.TLS, db uintptr, interval_ms int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ int32
+	_ = __mw_ap
 	(*(*func(*libc.TLS, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_enter})))(tls, (*mw_db)(unsafe.Pointer(db)).Fmu) // (two first opens at once must not both start a thread)
 	if (*mw_db)(unsafe.Pointer(db)).Fcompactor_running != 0 {
 		if interval_ms > 0 {
@@ -6238,9 +6190,9 @@ func Xmw_db_compactor_start(tls *libc.TLS, db uintptr, interval_ms int32) {
 	}
 	(*mw_db)(unsafe.Pointer(db)).Fcompact_interval_ms = interval_ms
 	{
-		__atomic_store_ptr = db + 11696
+		__mw_ap = db + 11696
 		*(*int32)(__ccgo_ptr(bp)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if libc.Xpthread_create(tls, db+11680, libc.UintptrFromInt32(0), __ccgo_fp(compactor_main), db) == 0 {
 		(*mw_db)(unsafe.Pointer(db)).Fcompactor_running = libc.BoolUint8(true1 != 0)
@@ -6251,16 +6203,16 @@ func Xmw_db_compactor_start(tls *libc.TLS, db uintptr, interval_ms int32) {
 func Xmw_db_compactor_stop(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ int32
+	_ = __mw_ap
 	if !((*mw_db)(unsafe.Pointer(db)).Fcompactor_running != 0) {
 		return
 	}
 	{
-		__atomic_store_ptr = db + 11696
+		__mw_ap = db + 11696
 		*(*int32)(__ccgo_ptr(bp)) = int32(1)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	libc.Xpthread_mutex_lock(tls, db+11752)
 	libc.Xpthread_cond_broadcast(tls, db+11792)
@@ -6313,15 +6265,15 @@ var mw_atfork_done int32
 func Xmw_db_acquire(tls *libc.TLS, path uintptr, mode int32, mp uint8, err uintptr) (r uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, db, g, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, db, g, v4 uintptr
 	var i, v2, v3 int32
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+28 */ int32
-	var _ /* __atomic_store_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, db, g, i, v2, v3, v4
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ uint32_t
+	var _ /* __mw_av at bp+28 */ int32
+	var _ /* __mw_av at bp+32 */ uint64_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, db, g, i, v2, v3, v4
 	*(*int32)(__ccgo_ptr(err)) = int32(SQLITE_NOMEM)
 	g = (*(*func(*libc.TLS, int32) uintptr)(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_alloc})))(tls, int32(SQLITE_MUTEX_STATIC_MAIN))
 	(*(*func(*libc.TLS, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_enter})))(tls, g)
@@ -6382,24 +6334,24 @@ func Xmw_db_acquire(tls *libc.TLS, path uintptr, mode int32, mp uint8, err uintp
 				(*mw_db)(unsafe.Pointer(db)).Fmode = mode
 				(*mw_db)(unsafe.Pointer(db)).Fmp_req = mp
 				{
-					__atomic_store_ptr = db + 48
+					__mw_ap = db + 48
 					*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromInt32(libc.Int32FromInt32(1))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_RELAXED))
+					libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_RELAXED))
 				} // epoch 1 = the state found on disk at first open
 				{
-					__atomic_store_ptr1 = db + 64
+					__mw_ap1 = db + 64
 					*(*uint64_t)(__ccgo_ptr(bp + 8)) = libc.Uint64FromInt32(libc.Int32FromInt32(1))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_RELAXED))
+					libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_RELAXED))
 				}
 				{
-					__atomic_store_ptr2 = db + 72
+					__mw_ap2 = db + 72
 					*(*uint64_t)(__ccgo_ptr(bp + 16)) = libc.Uint64FromInt32(libc.Int32FromInt32(1))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_RELAXED))
+					libc.X__atomic_storeUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_RELAXED))
 				}
 				{
-					__atomic_store_ptr3 = db + 80
+					__mw_ap3 = db + 80
 					*(*uint32_t)(__ccgo_ptr(bp + 24)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+24, libc.Int32FromInt32(__ATOMIC_RELAXED))
+					libc.X__atomic_storeUint32(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_RELAXED))
 				}
 				(*mw_db)(unsafe.Pointer(db)).Flogfd = -int32(1)
 				(*mw_db)(unsafe.Pointer(db)).Fmp_lockfd = -int32(1)
@@ -6428,14 +6380,14 @@ func Xmw_db_acquire(tls *libc.TLS, path uintptr, mode int32, mp uint8, err uintp
 					libc.Xpthread_mutex_init(tls, (*mw_db)(unsafe.Pointer(db)).Fvis+uintptr(i)*104, libc.UintptrFromInt32(0))
 					libc.Xpthread_cond_init(tls, (*mw_db)(unsafe.Pointer(db)).Fvis+uintptr(i)*104+40, libc.UintptrFromInt32(0))
 					{
-						__atomic_store_ptr4 = (*mw_db)(unsafe.Pointer(db)).Fvis + uintptr(i)*104 + 88
+						__mw_ap4 = (*mw_db)(unsafe.Pointer(db)).Fvis + uintptr(i)*104 + 88
 						*(*int32)(__ccgo_ptr(bp + 28)) = 0
-						libc.X__atomic_storeInt32(tls, __atomic_store_ptr4, bp+28, libc.Int32FromInt32(__ATOMIC_RELAXED))
+						libc.X__atomic_storeInt32(tls, __mw_ap4, bp+28, libc.Int32FromInt32(__ATOMIC_RELAXED))
 					}
 					{
-						__atomic_store_ptr5 = (*mw_db)(unsafe.Pointer(db)).Fvis + uintptr(i)*104 + 96
+						__mw_ap5 = (*mw_db)(unsafe.Pointer(db)).Fvis + uintptr(i)*104 + 96
 						*(*uint64_t)(__ccgo_ptr(bp + 32)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-						libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+32, libc.Int32FromInt32(__ATOMIC_RELAXED))
+						libc.X__atomic_storeUint64(tls, __mw_ap5, bp+32, libc.Int32FromInt32(__ATOMIC_RELAXED))
 					}
 					goto _5
 				_5:
@@ -6500,23 +6452,23 @@ func Xmw_sidecar_path(tls *libc.TLS, dbpath uintptr, suffix uintptr) (r uintptr)
 func Xmw_db_release(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, e, g, pp, pp1, v2 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, e, g, pp, pp1, v2 uintptr
 	var clean uint8
 	var i, i1, i2, tries, us, v, v1, v5, v6 int32
 	var v14, v17, v9 bool
 	var v15, v16, v20 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+12 */ int32
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ int32
-	var _ /* __atomic_load_tmp at bp+72 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+80 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+88 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+12 */ int32
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ int32
+	var _ /* __mw_ar at bp+72 */ uint64_t
+	var _ /* __mw_ar at bp+80 */ uint64_t
+	var _ /* __mw_ar at bp+88 */ uint64_t
+	var _ /* __mw_av at bp+4 */ int32
 	var _ /* r at bp+40 */ mw_compact_result
 	var _ /* sole at bp+8 */ uint8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, clean, e, g, i, i1, i2, pp, pp1, tries, us, v, v1, v14, v15, v16, v17, v2, v20, v5, v6, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, clean, e, g, i, i1, i2, pp, pp1, tries, us, v, v1, v14, v15, v16, v17, v2, v20, v5, v6, v9
 	if !(db != 0) {
 		return
 	}
@@ -6550,8 +6502,8 @@ func Xmw_db_release(tls *libc.TLS, db uintptr) {
 		(*(*func(*libc.TLS, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_leave})))(tls, g)
 		v2 = uintptr(unsafe.Pointer(&d))
 		{
-			__atomic_load_ptr = v2
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = v2
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v1 = *(*int32)(__ccgo_ptr(bp))
 		}
 		v = v1
@@ -6564,9 +6516,9 @@ func Xmw_db_release(tls *libc.TLS, db uintptr) {
 			}
 			v = v5
 			{
-				__atomic_store_ptr = v2
+				__mw_ap1 = v2
 				*(*int32)(__ccgo_ptr(bp + 4)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			}
 		}
 		v6 = v
@@ -6608,20 +6560,20 @@ func Xmw_db_release(tls *libc.TLS, db uintptr) {
 			for {
 				if v9 = *(*uint8)(__ccgo_ptr(bp + 8)) != 0 && tries < int32(3) && (*mw_db)(unsafe.Pointer(db)).Fstore != 0 && (*mw_db)(unsafe.Pointer(db)).Fix != 0 && (*mw_db)(unsafe.Pointer(db)).Fsl != 0; v9 {
 					{
-						__atomic_load_ptr1 = db + 3408
-						libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						__mw_ap2 = db + 3408
+						libc.X__atomic_loadInt32(tls, __mw_ap2, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						v1 = *(*int32)(__ccgo_ptr(bp + 12))
 					}
 				}
 				if v14 = v9 && !(v1 != 0); v14 {
 					{
-						__atomic_load_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 32
-						libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						__mw_ap3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 32
+						libc.X__atomic_loadUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						v15 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 					}
 					{
-						__atomic_load_ptr3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 16
-						libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						__mw_ap4 = (*mw_db)(unsafe.Pointer(db)).Fshm + 16
+						libc.X__atomic_loadUint64(tls, __mw_ap4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						v16 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 					}
 				}
@@ -6644,28 +6596,28 @@ func Xmw_db_release(tls *libc.TLS, db uintptr) {
 		}
 		if v9 = *(*uint8)(__ccgo_ptr(bp + 8)) != 0 && (*mw_db)(unsafe.Pointer(db)).Fstore != 0 && (*mw_db)(unsafe.Pointer(db)).Flogfd >= 0; v9 {
 			{
-				__atomic_load_ptr4 = db + 3408
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap5 = db + 3408
+				libc.X__atomic_loadInt32(tls, __mw_ap5, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*int32)(__ccgo_ptr(bp + 32))
 			}
 		}
 		if v9 && !(v1 != 0) {
 			if v14 = Xmw_db_compact(tls, db, bp+40) == SQLITE_OK; v14 {
 				{
-					__atomic_load_ptr5 = db + 48
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap6 = db + 48
+					libc.X__atomic_loadUint64(tls, __mw_ap6, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v15 = *(*uint64_t)(__ccgo_ptr(bp + 72))
 				}
 			}
 			if v17 = v14 && (*mw_db)(unsafe.Pointer(db)).Fbase_epoch == v15; v17 {
 				{
-					__atomic_load_ptr6 = db + 3416
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap7 = db + 3416
+					libc.X__atomic_loadUint64(tls, __mw_ap7, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v16 = *(*uint64_t)(__ccgo_ptr(bp + 80))
 				}
 				{
-					__atomic_load_ptr7 = db + 48
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap8 = db + 48
+					libc.X__atomic_loadUint64(tls, __mw_ap8, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v20 = *(*uint64_t)(__ccgo_ptr(bp + 88))
 				}
 			}
@@ -7340,7 +7292,6 @@ func multirow_insert(tls *libc.TLS, sql uintptr) (r uint8) {
 		}
 		v3 = v1
 		goto _4
-		goto _2
 	_2:
 	}
 _4:
@@ -7376,7 +7327,6 @@ _4:
 			}
 			v3 = v1
 			goto _9
-			goto _7
 		_7:
 		}
 	_9:
@@ -7405,7 +7355,6 @@ _4:
 				}
 				v8 = v6
 				goto _13
-				goto _11
 			_11:
 			}
 		_13:
@@ -7424,13 +7373,13 @@ _4:
 func stmt_is_point(tls *libc.TLS, lane uintptr, st uintptr, sql uintptr) (r uint8) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, c, head, next, v1, v3, v5, v7 uintptr
+	var __mw_ap, c, head, next, v1, v3, v5, v7 uintptr
 	var gen uint64_t
 	var i, slot, v12 int32
 	var point uint8
 	var v10 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, c, gen, head, i, next, point, slot, v1, v10, v12, v3, v5, v7
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, c, gen, head, i, next, point, slot, v1, v10, v12, v3, v5, v7
 	v1 = sql
 	for {
 		for int32(*(*int8)(__ccgo_ptr(v1))) == int32(' ') || int32(*(*int8)(__ccgo_ptr(v1))) == int32('\t') || int32(*(*int8)(__ccgo_ptr(v1))) == int32('\n') || int32(*(*int8)(__ccgo_ptr(v1))) == int32('\r') || int32(*(*int8)(__ccgo_ptr(v1))) == int32('\f') {
@@ -7454,7 +7403,6 @@ func stmt_is_point(tls *libc.TLS, lane uintptr, st uintptr, sql uintptr) (r uint
 		}
 		v3 = v1
 		goto _4
-		goto _2
 	_2:
 	}
 _4:
@@ -7485,7 +7433,6 @@ _4:
 			}
 			v7 = v5
 			goto _8
-			goto _6
 		_6:
 		}
 	_8:
@@ -7509,8 +7456,8 @@ _4:
 		libc.Xmemset(tls, c, 0, uint64(RD_CACHE)*libc.Uint64FromInt64(24))
 	}
 	{
-		__atomic_load_ptr = (*mw_lane)(unsafe.Pointer(lane)).Fdb + 80
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = (*mw_lane)(unsafe.Pointer(lane)).Fdb + 80
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v10 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	// The answer depends on the schema (the same text of an UPDATE ... WHERE email = ? is one row while a UNIQUE index exists and a scan of the table after it is dropped): it is kept for the
@@ -7585,7 +7532,6 @@ func stmt_kind(tls *libc.TLS, sql uintptr) (r int32) {
 			}
 			v3 = v1
 			goto _4
-			goto _2
 		_2:
 		}
 	_4:
@@ -7652,7 +7598,6 @@ func stmt_reads(tls *libc.TLS, sql uintptr) (r uint8) {
 		}
 		v3 = v1
 		goto _4
-		goto _2
 	_2:
 	}
 _4:
@@ -7681,7 +7626,6 @@ _4:
 			}
 			v3 = v1
 			goto _8
-			goto _6
 		_6:
 		}
 	_8:
@@ -7725,7 +7669,6 @@ func Xmw_lane_stmt_note(tls *libc.TLS, lane uintptr, n uintptr) {
 				}
 				v3 = v1
 				goto _4
-				goto _2
 			_2:
 			}
 		_4:
@@ -7856,15 +7799,15 @@ func lane_can_rebase(tls *libc.TLS, lane uintptr, pg1 uintptr, snapshot_cookie u
 func short_starve(tls *libc.TLS, lane uintptr) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v11 uintptr
+	var __mw_ap, __mw_ap1, e, v11 uintptr
 	var v, v1, v2, v3, v4, v6, v7 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, v, v1, v11, v2, v3, v4, v6, v7
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, v, v1, v11, v2, v3, v4, v6, v7
 	v11 = uintptr(unsafe.Pointer(&c))
 	{
-		__atomic_load_ptr = v11
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v11
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -7877,9 +7820,9 @@ func short_starve(tls *libc.TLS, lane uintptr) (r int32) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v11
+			__mw_ap1 = v11
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -7905,15 +7848,15 @@ var c = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func long_starve(tls *libc.TLS) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, e, v1 uintptr
 	var v, v2, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, v, v1, v2, v3, v4
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, v, v1, v2, v3, v4
 	v1 = uintptr(unsafe.Pointer(&c1))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -7926,9 +7869,9 @@ func long_starve(tls *libc.TLS) (r int32) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -7945,19 +7888,19 @@ var c1 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func lane_publish(tls *libc.TLS, lane uintptr) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, db uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, db uintptr
 	var i, rc, v2 int32
 	var v5 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, db, i, rc, v2, v5
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_ar at bp+8 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, db, i, rc, v2, v5
 	db = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	for {
 		libc.X__atomic_fetch_addInt32(tls, db+3208, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		{
-			__atomic_load_ptr = db + 3212
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = db + 3212
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if !(v2 != 0) {
@@ -7968,8 +7911,8 @@ func lane_publish(tls *libc.TLS, lane uintptr) (r int32) {
 		for {
 			if v5 = i < int32(5000); v5 {
 				{
-					__atomic_load_ptr1 = db + 3212
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap1 = db + 3212
+					libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v2 = *(*int32)(__ccgo_ptr(bp + 4))
 				}
 			}
@@ -7986,8 +7929,8 @@ func lane_publish(tls *libc.TLS, lane uintptr) (r int32) {
 	_1:
 	}
 	{
-		__atomic_load_ptr2 = db + 3408
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = db + 3408
+		libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*int32)(__ccgo_ptr(bp + 8))
 	}
 	if v2 != 0 && !((*mw_db)(unsafe.Pointer(db)).Fmp != 0) {
@@ -8001,31 +7944,31 @@ func lane_publish(tls *libc.TLS, lane uintptr) (r int32) {
 func lane_publish_inner(tls *libc.TLS, lane uintptr) (r int32) {
 	bp := tls.Alloc(2208)
 	defer tls.Free(2208)
-	var __atomic_exchange_ptr, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, db, imgs, pg1, ro, w, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, db, imgs, pg1, ro, w, v4 uintptr
 	var cookie, snap_size uint32_t
 	var d, tp0, tr0, tw0 uint64_t
 	var fs size_t
 	var i, i1, i2, i3, i4, i5, nro, o, rc, rr, v, v1, v6 int32
 	var long_tx, mp_hold, starving, v11 uint8
 	var v14 uint64
-	var _ /* __atomic_exchange_tmp at bp+12 */ int32
-	var _ /* __atomic_exchange_val at bp+8 */ int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+2176 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+2184 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+12 */ int32
+	var _ /* __mw_av at bp+2176 */ uint64_t
+	var _ /* __mw_av at bp+2184 */ uint64_t
+	var _ /* __mw_av at bp+4 */ int32
+	var _ /* __mw_av at bp+8 */ int32
 	var _ /* bp at bp+2160 */ timespec
 	var _ /* epoch at bp+2136 */ uint64_t
 	var _ /* line at bp+16 */ [2048]int8
 	var _ /* t1 at bp+2144 */ timespec
 	var _ /* v at bp+2064 */ mw_validate
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_exchange_ptr, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, cookie, d, db, fs, i, i1, i2, i3, i4, i5, imgs, long_tx, mp_hold, nro, o, pg1, rc, ro, rr, snap_size, starving, tp0, tr0, tw0, v, w, v1, v11, v14, v4, v6
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, cookie, d, db, fs, i, i1, i2, i3, i4, i5, imgs, long_tx, mp_hold, nro, o, pg1, rc, ro, rr, snap_size, starving, tp0, tr0, tw0, v, w, v1, v11, v14, v4, v6
 	db = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	if !((*mw_lane)(unsafe.Pointer(lane)).Fsnapshot_held != 0) {
 		{
-			__atomic_exchange_ptr = uintptr(unsafe.Pointer(&said))
+			__mw_ap2 = uintptr(unsafe.Pointer(&said))
 			*(*int32)(__ccgo_ptr(bp + 8)) = int32(1)
-			libc.X__atomic_exchangeInt32(tls, __atomic_exchange_ptr, bp+8, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_exchangeInt32(tls, __mw_ap2, bp+8, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 12))
 		}
 		if !(v1 != 0) {
@@ -8122,17 +8065,17 @@ func lane_publish_inner(tls *libc.TLS, lane uintptr) (r int32) {
 	}
 	v4 = uintptr(unsafe.Pointer(&tr))
 	{
-		__atomic_load_ptr = v4
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v4
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v1
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+1661) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v4
+			__mw_ap1 = v4
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v11 = libc.BoolUint8(v != 0)
@@ -8276,15 +8219,15 @@ _12:
 		}
 		if pg1 != 0 && uint32(*(*uint8_t)(__ccgo_ptr(pg1 + 40)))<<int32(24)|uint32(*(*uint8_t)(__ccgo_ptr(pg1 + 41)))<<int32(16)|uint32(*(*uint8_t)(__ccgo_ptr(pg1 + 42)))<<int32(8)|uint32(*(*uint8_t)(__ccgo_ptr(pg1 + 43))) != cookie { // schema change
 			{
-				__atomic_store_ptr1 = db + 88
+				__mw_ap3 = db + 88
 				*(*uint64_t)(__ccgo_ptr(bp + 2176)) = *(*uint64_t)(__ccgo_ptr(bp + 2136))
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+2176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap3, bp+2176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			if (*mw_db)(unsafe.Pointer(db)).Fmp != 0 {
 				{
-					__atomic_store_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 48
+					__mw_ap4 = (*mw_db)(unsafe.Pointer(db)).Fshm + 48
 					*(*uint64_t)(__ccgo_ptr(bp + 2184)) = *(*uint64_t)(__ccgo_ptr(bp + 2136))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+2184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint64(tls, __mw_ap4, bp+2184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 			}
 			libc.X__atomic_fetch_addUint32(tls, db+80, libc.Uint32FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
@@ -8906,11 +8849,11 @@ func rs_mark(tls *libc.TLS, lane uintptr, pgno uint32_t) {
 func lane_snapshot(tls *libc.TLS, lane uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, v2 uintptr
+	var __mw_ap, v2 uintptr
 	var v1, v5 uint64
 	var v3, v6 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _, _, _, _, _ = __atomic_load_ptr, v1, v2, v3, v5, v6
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _, _, _, _, _ = __mw_ap, v1, v2, v3, v5, v6
 	if (*mw_lane)(unsafe.Pointer(lane)).Fsnapshot_held != 0 {
 		v1 = (*mw_lane)(unsafe.Pointer(lane)).Ftx.Fsnapshot_epoch
 	} else {
@@ -8919,8 +8862,8 @@ func lane_snapshot(tls *libc.TLS, lane uintptr) (r uint64_t) {
 			v5 = Xmw_shared_visible_epoch(tls, v2)
 		} else {
 			{
-				__atomic_load_ptr = v2 + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap = v2 + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v6 = *(*uint64_t)(__ccgo_ptr(bp))
 			}
 			v5 = v6
@@ -8939,15 +8882,15 @@ func lane_snapshot(tls *libc.TLS, lane uintptr) (r uint64_t) {
 func lm_read(tls *libc.TLS, pf uintptr, buf uintptr, n int32, off sqlite3_int64) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, dst, lane, st uintptr
+	var __mw_ap, __mw_ap1, dst, lane, st uintptr
 	var o sqlite3_int64
 	var pgno, poff, take uint32_t
 	var rc, remaining, sr, v3, v4, v6, v7 int32
 	var snap, v1 uint64_t
 	var v2 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, dst, lane, o, pgno, poff, rc, remaining, snap, sr, st, take, v1, v2, v3, v4, v6, v7
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, dst, lane, o, pgno, poff, rc, remaining, snap, sr, st, take, v1, v2, v3, v4, v6, v7
 	lane = (*mw_file)(unsafe.Pointer(pf)).Flane
 	mw_tls_lane_set(tls, lane)
 	Xmw_ev(tls, int32(MW_EV_READ), pf, off, int64(n), int32(2))
@@ -8955,8 +8898,8 @@ func lm_read(tls *libc.TLS, pf uintptr, buf uintptr, n int32, off sqlite3_int64)
 	snap = lane_snapshot(tls, lane)
 	if v2 = (*mw_lane)(unsafe.Pointer(lane)).Fspec != 0; v2 {
 		{
-			__atomic_load_ptr1 = (*mw_lane)(unsafe.Pointer(lane)).Fdb + 11616
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = (*mw_lane)(unsafe.Pointer(lane)).Fdb + 11616
+			libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 	}
@@ -8982,8 +8925,8 @@ func lm_read(tls *libc.TLS, pf uintptr, buf uintptr, n int32, off sqlite3_int64)
 		}
 		if sr == 0 {
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v7 = *(*int32)(__ccgo_ptr(bp))
 			}
 			if v7 != 0 {
@@ -9670,14 +9613,14 @@ var fault_left [16]int32
 func Xmw_fault_arm(tls *libc.TLS, f mw_fault_t, nth int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ int32
+	_ = __mw_ap
 	if f > 0 && f < int32(MW_FAULT_COUNT) {
 		{
-			__atomic_store_ptr = uintptr(unsafe.Pointer(&fault_left)) + uintptr(f)*4
+			__mw_ap = uintptr(unsafe.Pointer(&fault_left)) + uintptr(f)*4
 			*(*int32)(__ccgo_ptr(bp)) = nth
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 }
@@ -9685,19 +9628,19 @@ func Xmw_fault_arm(tls *libc.TLS, f mw_fault_t, nth int32) {
 func Xmw_fault_disarm_all(tls *libc.TLS) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
+	var __mw_ap uintptr
 	var i int32
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_, _ = __atomic_store_ptr, i
+	var _ /* __mw_av at bp+0 */ int32
+	_, _ = __mw_ap, i
 	i = 0
 	for {
 		if !(i < int32(MW_FAULT_COUNT)) {
 			break
 		}
 		{
-			__atomic_store_ptr = uintptr(unsafe.Pointer(&fault_left)) + uintptr(i)*4
+			__mw_ap = uintptr(unsafe.Pointer(&fault_left)) + uintptr(i)*4
 			*(*int32)(__ccgo_ptr(bp)) = 0
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		goto _1
 	_1:
@@ -9709,13 +9652,13 @@ func Xmw_fault_disarm_all(tls *libc.TLS) {
 func fault_fires(tls *libc.TLS, f mw_fault_t) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var left, v1 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	_, _, _ = __atomic_load_ptr, left, v1
+	var _ /* __mw_ar at bp+0 */ int32
+	_, _, _ = __mw_ap, left, v1
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&fault_left)) + uintptr(f)*4
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&fault_left)) + uintptr(f)*4
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*int32)(__ccgo_ptr(bp))
 	}
 	left = v1
@@ -9731,18 +9674,18 @@ func fault_fires(tls *libc.TLS, f mw_fault_t) (r uint8) {
 func fault_stall(tls *libc.TLS, f mw_fault_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, e, v1 uintptr
 	var us, v, v2, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, us, v, v1, v2, v3, v4
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, us, v, v1, v2, v3, v4
 	if !(fault_fires(tls, f) != 0) {
 		return
 	}
 	v1 = uintptr(unsafe.Pointer(&d1))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -9755,9 +9698,9 @@ func fault_stall(tls *libc.TLS, f mw_fault_t) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -9798,11 +9741,11 @@ func Xmw_format_check(tls *libc.TLS, what uintptr, path uintptr, magic uintptr, 
 func Xmw_fault_hit(tls *libc.TLS, f mw_fault_t) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, e, v1 uintptr
 	var us, v, v2, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, us, v, v1, v2, v3, v4
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, us, v, v1, v2, v3, v4
 	if !(fault_fires(tls, f) != 0) {
 		return libc.BoolUint8(false1 != 0)
 	}
@@ -9811,8 +9754,8 @@ func Xmw_fault_hit(tls *libc.TLS, f mw_fault_t) (r uint8) {
 	} // crash point: die right here, no cleanup
 	v1 = uintptr(unsafe.Pointer(&d2))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -9825,9 +9768,9 @@ func Xmw_fault_hit(tls *libc.TLS, f mw_fault_t) (r uint8) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -9846,13 +9789,13 @@ var d2 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func Xmw_set_fullfsync(tls *libc.TLS, on int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ int32
+	_ = __mw_ap
 	{
-		__atomic_store_ptr = uintptr(unsafe.Pointer(&Xmw_fullfsync))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_fullfsync))
 		*(*int32)(__ccgo_ptr(bp)) = libc.BoolInt32(on != 0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
@@ -9867,93 +9810,93 @@ var io_fired int32
 func Xmw_io_fault_arm(tls *libc.TLS, kinds int32, nth int64, err int32, sticky int32, shortw int32) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7 uintptr
 	var v1 int32
-	var _ /* __atomic_store_tmp at bp+0 */ int64
-	var _ /* __atomic_store_tmp at bp+12 */ int32
-	var _ /* __atomic_store_tmp at bp+16 */ int32
-	var _ /* __atomic_store_tmp at bp+20 */ int32
-	var _ /* __atomic_store_tmp at bp+24 */ int32
-	var _ /* __atomic_store_tmp at bp+32 */ int64
-	var _ /* __atomic_store_tmp at bp+40 */ int32
-	var _ /* __atomic_store_tmp at bp+8 */ int32
-	_, _, _, _, _, _, _, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, v1
+	var _ /* __mw_av at bp+0 */ int64
+	var _ /* __mw_av at bp+12 */ int32
+	var _ /* __mw_av at bp+16 */ int32
+	var _ /* __mw_av at bp+20 */ int32
+	var _ /* __mw_av at bp+24 */ int32
+	var _ /* __mw_av at bp+32 */ int64
+	var _ /* __mw_av at bp+40 */ int32
+	var _ /* __mw_av at bp+8 */ int32
+	_, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, v1
 	{
-		__atomic_store_ptr = uintptr(unsafe.Pointer(&io_calls))
+		__mw_ap = uintptr(unsafe.Pointer(&io_calls))
 		*(*int64)(__ccgo_ptr(bp)) = int64(libc.Int32FromInt32(0))
-		libc.X__atomic_storeInt64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr1 = uintptr(unsafe.Pointer(&io_fired))
+		__mw_ap1 = uintptr(unsafe.Pointer(&io_fired))
 		*(*int32)(__ccgo_ptr(bp + 8)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr2 = uintptr(unsafe.Pointer(&io_kinds))
+		__mw_ap2 = uintptr(unsafe.Pointer(&io_kinds))
 		*(*int32)(__ccgo_ptr(bp + 12)) = kinds
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap2, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr3 = uintptr(unsafe.Pointer(&io_err))
+		__mw_ap3 = uintptr(unsafe.Pointer(&io_err))
 		if err != 0 {
 			v1 = err
 		} else {
 			v1 = int32(EIO)
 		}
 		*(*int32)(__ccgo_ptr(bp + 16)) = v1
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr4 = uintptr(unsafe.Pointer(&io_sticky))
+		__mw_ap4 = uintptr(unsafe.Pointer(&io_sticky))
 		*(*int32)(__ccgo_ptr(bp + 20)) = libc.BoolInt32(sticky != 0 || shortw != 0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr4, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap4, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr5 = uintptr(unsafe.Pointer(&io_short))
+		__mw_ap5 = uintptr(unsafe.Pointer(&io_short))
 		*(*int32)(__ccgo_ptr(bp + 24)) = shortw
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr5, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap5, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr6 = uintptr(unsafe.Pointer(&io_left))
+		__mw_ap6 = uintptr(unsafe.Pointer(&io_left))
 		*(*int64)(__ccgo_ptr(bp + 32)) = nth
-		libc.X__atomic_storeInt64(tls, __atomic_store_ptr6, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt64(tls, __mw_ap6, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr7 = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		__mw_ap7 = uintptr(unsafe.Pointer(&Xmw_io_armed))
 		*(*int32)(__ccgo_ptr(bp + 40)) = int32(1)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr7, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap7, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
 func Xmw_io_fault_disarm(tls *libc.TLS) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _ = __mw_ap, __mw_ap1
 	{
-		__atomic_store_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
 		*(*int32)(__ccgo_ptr(bp)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr1 = uintptr(unsafe.Pointer(&io_fired))
+		__mw_ap1 = uintptr(unsafe.Pointer(&io_fired))
 		*(*int32)(__ccgo_ptr(bp + 4)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
 func Xmw_io_fault_calls(tls *libc.TLS) (r int64) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var v1 int64
-	var _ /* __atomic_load_tmp at bp+0 */ int64
-	_, _ = __atomic_load_ptr, v1
+	var _ /* __mw_ar at bp+0 */ int64
+	_, _ = __mw_ap, v1
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&io_calls))
-		libc.X__atomic_loadInt64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = uintptr(unsafe.Pointer(&io_calls))
+		libc.X__atomic_loadInt64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*int64)(__ccgo_ptr(bp))
 	}
 	return v1
@@ -9962,20 +9905,20 @@ func Xmw_io_fault_calls(tls *libc.TLS) (r int64) {
 func Xmw_io_fault(tls *libc.TLS, kind int32, partial uintptr) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_store_ptr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6 uintptr
 	var v1, v2, v3, v4, v5 int32
 	var v8 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+12 */ int32
-	var _ /* __atomic_load_tmp at bp+20 */ int32
-	var _ /* __atomic_load_tmp at bp+24 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	var _ /* __atomic_store_tmp at bp+16 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_store_ptr, v1, v2, v3, v4, v5, v8
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+12 */ int32
+	var _ /* __mw_ar at bp+20 */ int32
+	var _ /* __mw_ar at bp+24 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_ar at bp+8 */ int32
+	var _ /* __mw_av at bp+16 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, v1, v2, v3, v4, v5, v8
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&io_kinds))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = uintptr(unsafe.Pointer(&io_kinds))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if !(kind&v1 != 0) {
@@ -9983,14 +9926,14 @@ func Xmw_io_fault(tls *libc.TLS, kind int32, partial uintptr) (r int32) {
 	}
 	libc.X__atomic_fetch_addInt64(tls, uintptr(unsafe.Pointer(&io_calls)), int64(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	{
-		__atomic_load_ptr1 = uintptr(unsafe.Pointer(&io_fired))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap1 = uintptr(unsafe.Pointer(&io_fired))
+		libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*int32)(__ccgo_ptr(bp + 4))
 	}
 	if v1 != 0 {
 		{
-			__atomic_load_ptr2 = uintptr(unsafe.Pointer(&io_sticky))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = uintptr(unsafe.Pointer(&io_sticky))
+			libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*int32)(__ccgo_ptr(bp + 8))
 		}
 		if v3 != 0 {
@@ -9998,8 +9941,8 @@ func Xmw_io_fault(tls *libc.TLS, kind int32, partial uintptr) (r int32) {
 				v4 = int32(ENOMEM)
 			} else {
 				{
-					__atomic_load_ptr3 = uintptr(unsafe.Pointer(&io_err))
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap3 = uintptr(unsafe.Pointer(&io_err))
+					libc.X__atomic_loadInt32(tls, __mw_ap3, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v5 = *(*int32)(__ccgo_ptr(bp + 12))
 				}
 				v4 = v5
@@ -10014,14 +9957,14 @@ func Xmw_io_fault(tls *libc.TLS, kind int32, partial uintptr) (r int32) {
 		return 0
 	}
 	{
-		__atomic_store_ptr = uintptr(unsafe.Pointer(&io_fired))
+		__mw_ap4 = uintptr(unsafe.Pointer(&io_fired))
 		*(*int32)(__ccgo_ptr(bp + 16)) = int32(1)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap4, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if v8 = partial != 0; v8 {
 		{
-			__atomic_load_ptr4 = uintptr(unsafe.Pointer(&io_short))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap5 = uintptr(unsafe.Pointer(&io_short))
+			libc.X__atomic_loadInt32(tls, __mw_ap5, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 20))
 		}
 	}
@@ -10032,8 +9975,8 @@ func Xmw_io_fault(tls *libc.TLS, kind int32, partial uintptr) (r int32) {
 		v1 = int32(ENOMEM)
 	} else {
 		{
-			__atomic_load_ptr5 = uintptr(unsafe.Pointer(&io_err))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr5, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap6 = uintptr(unsafe.Pointer(&io_err))
+			libc.X__atomic_loadInt32(tls, __mw_ap6, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32)(__ccgo_ptr(bp + 24))
 		}
 		v1 = v2
@@ -10122,15 +10065,15 @@ _2:
 func pwrite_all(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, p1, v2 uintptr
+	var __mw_ap, p1, v2 uintptr
 	var e, v1, v5, v7, v8 int32
 	var h, v3 size_t
 	var w, w1, v10 ssize_t
 	var v4 off_t
 	var v9 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
 	var _ /* part at bp+8 */ size_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, e, h, p1, w, w1, v1, v10, v2, v3, v4, v5, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, e, h, p1, w, w1, v1, v10, v2, v3, v4, v5, v7, v8, v9
 	p1 = buf
 	for n1 > uint64(0) {
 		v1 = fd1
@@ -10139,8 +10082,8 @@ func pwrite_all(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (r
 		v4 = off1
 		*(*size_t)(__ccgo_ptr(bp + 8)) = uint64(0)
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v8 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v8 != 0 {
@@ -10199,16 +10142,16 @@ func pwrite_all(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (r
 func pread_all(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (r1 int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, p1 uintptr
+	var __mw_ap, p1 uintptr
 	var e, v1, v3, v4 int32
 	var r, v5 ssize_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, e, p1, r, v1, v3, v4, v5
+	var _ /* __mw_ar at bp+0 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, e, p1, r, v1, v3, v4, v5
 	p1 = buf
 	for n1 > uint64(0) {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v4 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v4 != 0 {
@@ -10257,12 +10200,12 @@ func hdr_cksum(tls *libc.TLS, h unsafe.Pointer) (r uint64_t) {
 func hdr_write(tls *libc.TLS, db uintptr, pgsz uint32_t, base uint64_t, salt uint64_t) (r int32) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var e, rc, v1, v3, v4, v5, v7 int32
 	var v9 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
 	var _ /* h at bp+8 */ log_hdr
-	_, _, _, _, _, _, _, _, _ = __atomic_load_ptr, e, rc, v1, v3, v4, v5, v7, v9
+	_, _, _, _, _, _, _, _, _ = __mw_ap, e, rc, v1, v3, v4, v5, v7, v9
 	libc.Xmemset(tls, bp+8, 0, uint64(64))
 	libc.Xmemcpy(tls, bp+8, __ccgo_ts+2489, uint64(8))
 	(*(*log_hdr)(__ccgo_ptr(bp + 8))).Fversion = uint32(1)
@@ -10274,8 +10217,8 @@ func hdr_write(tls *libc.TLS, db uintptr, pgsz uint32_t, base uint64_t, salt uin
 	rc = pwrite_all(tls, (*mw_db)(unsafe.Pointer(db)).Flogfd, bp+8, uint64(64), 0)
 	if v9 = rc == SQLITE_OK; v9 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v4 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v4 != 0 {
@@ -10481,22 +10424,22 @@ func log_replay(tls *libc.TLS, db uintptr, st uintptr, pgsz int32, base uint64_t
 func Xmw_log_open(tls *libc.TLS, db uintptr, pgsz int32) (r int32) {
 	bp := tls.Alloc(416)
 	defer tls.Free(416)
-	var __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, st, v1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, st, v1 uintptr
 	var base, last, limit, v13 uint64_t
 	var e, e1, frc, rc, rc1, v10, v5, v6, v7, v9 int32
 	var off off_t
 	var valid uint8
 	var v2 mode_t
 	var v4 uint32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+360 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+368 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+376 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+384 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+360 */ uint64_t
+	var _ /* __mw_av at bp+368 */ uint64_t
+	var _ /* __mw_av at bp+376 */ uint64_t
+	var _ /* __mw_av at bp+384 */ uint64_t
 	var _ /* h at bp+296 */ log_hdr
 	var _ /* sb at bp+152 */ stat
 	var _ /* sb at bp+8 */ stat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, base, e, e1, frc, last, limit, off, rc, rc1, st, valid, v1, v10, v13, v2, v4, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, base, e, e1, frc, last, limit, off, rc, rc1, st, valid, v1, v10, v13, v2, v4, v5, v6, v7, v9
 	(*mw_db)(unsafe.Pointer(db)).Flogpath = (*(*func(*libc.TLS, uintptr, uintptr) uintptr)(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmprintf})))(tls, __ccgo_ts+2498, libc.VaList(bp+400, (*mw_db)(unsafe.Pointer(db)).Fpath))
 	if !((*mw_db)(unsafe.Pointer(db)).Flogpath != 0) {
 		return int32(SQLITE_NOMEM)
@@ -10552,8 +10495,8 @@ _3:
 	if !(valid != 0) { // new log (empty, or a header that was being written): start empty from the real file
 		(*(*func(*libc.TLS, int32, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Frandomness})))(tls, int32(8), db+440)
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v7 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v7 != 0 {
@@ -10589,14 +10532,14 @@ _3:
 	}
 	(*mw_db)(unsafe.Pointer(db)).Fbase_epoch = base
 	{
-		__atomic_store_ptr = db + 48
+		__mw_ap1 = db + 48
 		*(*uint64_t)(__ccgo_ptr(bp + 360)) = base
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+360, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap1, bp+360, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr1 = db + 3416
+		__mw_ap2 = db + 3416
 		*(*uint64_t)(__ccgo_ptr(bp + 368)) = base
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+368, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap2, bp+368, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	v13 = base
 	(*mw_db)(unsafe.Pointer(db)).Fsynced_upto = v13
@@ -10618,8 +10561,8 @@ _3:
 	}
 	if limit == uint64(0xffffffffffffffff) && (*(*stat)(__ccgo_ptr(bp + 152))).Fst_size > off { // drop the torn tail (only the first process); durably: a record of it that survived a power failure could otherwise rejoin the log behind new commits that reuse its epochs
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v7 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v7 != 0 {
@@ -10643,8 +10586,8 @@ _3:
 			return int32(SQLITE_IOERR)
 		}
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v7 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v7 != 0 {
@@ -10677,14 +10620,14 @@ _3:
 	Xmw_log_remap(tls, db)
 	libc.Xpthread_mutex_unlock(tls, st+26640)
 	{
-		__atomic_store_ptr2 = db + 48
+		__mw_ap3 = db + 48
 		*(*uint64_t)(__ccgo_ptr(bp + 376)) = last
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+376, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap3, bp+376, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr3 = db + 3416
+		__mw_ap4 = db + 3416
 		*(*uint64_t)(__ccgo_ptr(bp + 384)) = last
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+384, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap4, bp+384, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	v13 = last
 	(*mw_db)(unsafe.Pointer(db)).Fsynced_upto = v13
@@ -10746,26 +10689,26 @@ func Xmw_db_recover(tls *libc.TLS, db uintptr) (r int32) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var D, E, V, last, v26, v8 uint64_t
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, nst, old, v25 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, nst, old, v25 uintptr
 	var e, e1, i, i1, rc, v1, v3, v5, v7, v9 int32
 	var off off_t
 	var v2 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+12 */ int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+16 */ int32
-	var _ /* __atomic_load_tmp at bp+20 */ int32
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+24 */ int32
-	var _ /* __atomic_store_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+48 */ int32
-	var _ /* __atomic_store_tmp at bp+52 */ int32
+	var _ /* __mw_ad at bp+12 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+16 */ int32
+	var _ /* __mw_ar at bp+20 */ int32
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_av at bp+24 */ int32
+	var _ /* __mw_av at bp+40 */ uint64_t
+	var _ /* __mw_av at bp+48 */ int32
+	var _ /* __mw_av at bp+52 */ int32
 	var _ /* expect at bp+8 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = D, E, V, __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, e, e1, i, i1, last, nst, off, old, rc, v1, v2, v25, v26, v3, v5, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = D, E, V, __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, e, e1, i, i1, last, nst, off, old, rc, v1, v2, v25, v26, v3, v5, v7, v8, v9
 	if v2 = (*mw_db)(unsafe.Pointer(db)).Fmp != 0 || (*mw_db)(unsafe.Pointer(db)).Fmp_req != 0 || (*mw_db)(unsafe.Pointer(db)).Flogfd < 0 || !((*mw_db)(unsafe.Pointer(db)).Fstore != 0); !v2 {
 		{
-			__atomic_load_ptr1 = db + 544
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 544
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 	}
@@ -10774,9 +10717,9 @@ func Xmw_db_recover(tls *libc.TLS, db uintptr) (r int32) {
 	}
 	*(*int32)(__ccgo_ptr(bp + 8)) = 0
 	{
-		__atomic_compare_exchange_ptr = db + 3212
+		__mw_ap2 = db + 3212
 		*(*int32)(__ccgo_ptr(bp + 12)) = int32(1)
-		v1 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+8, bp+12, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v1 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap2, bp+8, bp+12, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if !(v1 != 0) {
 		return int32(SQLITE_BUSY)
@@ -10786,8 +10729,8 @@ func Xmw_db_recover(tls *libc.TLS, db uintptr) (r int32) {
 	for {
 		if v2 = i < int32(3000); v2 {
 			{
-				__atomic_load_ptr2 = db + 3208
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap3 = db + 3208
+				libc.X__atomic_loadInt32(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*int32)(__ccgo_ptr(bp + 16))
 			}
 		}
@@ -10801,15 +10744,15 @@ func Xmw_db_recover(tls *libc.TLS, db uintptr) (r int32) {
 		i = i + 1
 	}
 	{
-		__atomic_load_ptr3 = db + 3208
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap4 = db + 3208
+		libc.X__atomic_loadInt32(tls, __mw_ap4, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*int32)(__ccgo_ptr(bp + 20))
 	}
 	if v1 > int32(1) {
 		{
-			__atomic_store_ptr = db + 3212
+			__mw_ap5 = db + 3212
 			*(*int32)(__ccgo_ptr(bp + 24)) = 0
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap5, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		return rc
 	}
@@ -10818,8 +10761,8 @@ func Xmw_db_recover(tls *libc.TLS, db uintptr) (r int32) {
 	old = (*mw_db)(unsafe.Pointer(db)).Fstore
 	nst = libc.UintptrFromInt32(0)
 	{
-		__atomic_load_ptr4 = db + 48
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap6 = db + 48
+		libc.X__atomic_loadUint64(tls, __mw_ap6, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v8 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 	}
 	V = v8
@@ -10831,8 +10774,8 @@ func Xmw_db_recover(tls *libc.TLS, db uintptr) (r int32) {
 		goto out
 	}
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v5 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if v5 != 0 {
@@ -10856,8 +10799,8 @@ _14:
 		goto out
 	}
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v5 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if v5 != 0 {
@@ -10927,9 +10870,9 @@ _20:
 	libc.AtomicStoreNUint64(db+448, E, libc.Int32FromInt32(__ATOMIC_RELAXED))
 	Xmw_spec_forget(tls, db) // (the speculative snapshots above V read commits that are gone: refused, see spec_gen)
 	{
-		__atomic_store_ptr1 = db + 3416
+		__mw_ap7 = db + 3416
 		*(*uint64_t)(__ccgo_ptr(bp + 40)) = V
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap7, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	libc.Xpthread_mutex_unlock(tls, nst+26640)
 	libc.Xpthread_mutex_lock(tls, db+504)
@@ -10942,9 +10885,9 @@ _20:
 	libc.Xpthread_mutex_unlock(tls, db+504)
 	Xmw_log_stage_reset(tls, db, E)
 	{
-		__atomic_store_ptr2 = db + 3408
+		__mw_ap8 = db + 3408
 		*(*int32)(__ccgo_ptr(bp + 48)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap8, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	rc = SQLITE_OK
 	goto out
@@ -10954,9 +10897,9 @@ out:
 	libc.Xpthread_mutex_unlock(tls, db+11704)
 	Xmw_db_wake_all_visibility(tls, db)
 	{
-		__atomic_store_ptr3 = db + 3212
+		__mw_ap9 = db + 3212
 		*(*int32)(__ccgo_ptr(bp + 52)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr3, bp+52, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap9, bp+52, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	return rc
 }
@@ -10972,12 +10915,12 @@ out:
 func Xmw_log_remap(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(160)
 	defer tls.Free(160)
-	var __atomic_load_ptr, m, v6 uintptr
+	var __mw_ap, m, v6 uintptr
 	var e, v2, v4, v5 int32
 	var v1 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
 	var _ /* sb at bp+8 */ stat
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, e, m, v1, v2, v4, v5, v6
+	_, _, _, _, _, _, _, _ = __mw_ap, e, m, v1, v2, v4, v5, v6
 	(*mw_db)(unsafe.Pointer(db)).Flogsync_off = uint64(0)
 	(*mw_db)(unsafe.Pointer(db)).Flogsync_low1 = uint64(0)
 	log_unmap(tls, db)
@@ -10988,8 +10931,8 @@ func Xmw_log_remap(tls *libc.TLS, db uintptr) {
 	}
 	(*mw_db)(unsafe.Pointer(db)).Flogfile_size = v1
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v5 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if v5 != 0 {
@@ -11028,23 +10971,23 @@ func Xmw_log_prefill_bg(tls *libc.TLS, db uintptr) {
 func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int32) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_store_ptr, __atomic_store_ptr1, e1, v7 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, e1, v7 uintptr
 	var e, e2, fd1, rc, us, v, v1, v10, v14, v16, v17, v18, v8, v9 int32
 	var have, need, want, v3, v4 uint64_t
 	var v2 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+12 */ int32
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_store_ptr, __atomic_store_ptr1, e, e1, e2, fd1, have, need, rc, us, v, want, v1, v10, v14, v16, v17, v18, v2, v3, v4, v7, v8, v9
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+12 */ int32
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_av at bp+40 */ uint64_t
+	var _ /* __mw_av at bp+8 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, e, e1, e2, fd1, have, need, rc, us, v, want, v1, v10, v14, v16, v17, v18, v2, v3, v4, v7, v8, v9
 	if v2 = (*mw_db)(unsafe.Pointer(db)).Fmp != 0; !v2 {
 		{
-			__atomic_load_ptr2 = db + 544
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+12, int32(memory_order_acquire))
+			__mw_ap3 = db + 544
+			libc.X__atomic_loadInt32(tls, __mw_ap3, bp+12, int32(memory_order_acquire))
 			v1 = *(*int32)(__ccgo_ptr(bp + 12))
 		}
 	}
@@ -11053,8 +10996,8 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 	}
 	need = uint64(uint64(libc.AtomicLoadNUint64(db+448, libc.Int32FromInt32(__ATOMIC_RELAXED))+record_size) + libc.Uint64FromUint64(2)<<libc.Int32FromInt32(20)) // (log_off read without its lock: a little behind at worst, the slack covers it)
 	{
-		__atomic_load_ptr3 = db + 480
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+16, int32(memory_order_acquire))
+		__mw_ap4 = db + 480
+		libc.X__atomic_loadUint64(tls, __mw_ap4, bp+16, int32(memory_order_acquire))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 	}
 	if need <= v3 {
@@ -11062,8 +11005,8 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 	}
 	libc.Xpthread_mutex_lock(tls, db+504)
 	{
-		__atomic_load_ptr4 = db + 480
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap5 = db + 480
+		libc.X__atomic_loadUint64(tls, __mw_ap5, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 	}
 	have = v3
@@ -11074,8 +11017,8 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 	rc = SQLITE_OK
 	if v2 = (*mw_db)(unsafe.Pointer(db)).Flogfd >= 0; v2 {
 		{
-			__atomic_load_ptr5 = db + 480
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap6 = db + 480
+			libc.X__atomic_loadUint64(tls, __mw_ap6, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 		}
 	}
@@ -11083,8 +11026,8 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 		fd1 = (*mw_db)(unsafe.Pointer(db)).Flogfd
 		v7 = uintptr(unsafe.Pointer(&dly))
 		{
-			__atomic_load_ptr1 = v7
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+			__mw_ap1 = v7
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 		v = v1
@@ -11097,9 +11040,9 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 			}
 			v = v8
 			{
-				__atomic_store_ptr = v7
+				__mw_ap2 = v7
 				*(*int32)(__ccgo_ptr(bp + 8)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 			}
 		}
 		v9 = v
@@ -11112,8 +11055,8 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 		v3 = have
 		v4 = want
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v9 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v9 != 0 {
@@ -11159,9 +11102,9 @@ func Xmw_log_ensure_room(tls *libc.TLS, db uintptr, record_size uint64_t) (r int
 			rc = v17
 		} else {
 			{
-				__atomic_store_ptr1 = db + 480
+				__mw_ap7 = db + 480
 				*(*uint64_t)(__ccgo_ptr(bp + 40)) = want
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap7, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 	}
@@ -11174,20 +11117,20 @@ var dly = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func Xmw_log_reserve_space(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(160)
 	defer tls.Free(160)
-	var __atomic_load_ptr, __atomic_load_ptr1 uintptr
+	var __mw_ap, __mw_ap1 uintptr
 	var e, v1, v3, v5, v6 int32
 	var need, size uint64_t
 	var v2 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
 	var _ /* cur at bp+8 */ stat
-	_, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, e, need, size, v1, v2, v3, v5, v6
+	_, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, need, size, v1, v2, v3, v5, v6
 	// Only the mapped log grows ahead of time. A staged log grows by append: extending a file with ftruncate and then writing into the hole makes the file system
 	// allocate blocks inside every write (measured: group sync 70-290 us against 40-50 us when the file simply grows, 2 writers 5-11k against 17k tx/s).
 	if v2 = !((*mw_db)(unsafe.Pointer(db)).Flogmap != 0); !v2 {
 		{
-			__atomic_load_ptr1 = db + 544
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 544
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 	}
@@ -11205,8 +11148,8 @@ func Xmw_log_reserve_space(tls *libc.TLS, db uintptr) {
 	size = uint64((need + libc.Uint64FromUint64(32)<<libc.Int32FromInt32(20) - uint64(1)) / (libc.Uint64FromUint64(32) << libc.Int32FromInt32(20)) * (libc.Uint64FromUint64(32) << libc.Int32FromInt32(20)))
 	if v2 = size > libc.Uint64FromUint64(1)<<libc.Int32FromInt32(30); !v2 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v5 != 0 {
@@ -11347,17 +11290,17 @@ func stage_alloc(tls *libc.TLS, db uintptr) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var R uint64_t
-	var __atomic_load_ptr, m, v5 uintptr
+	var __mw_ap, m, v5 uintptr
 	var e, v1, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	_, _, _, _, _, _, _, _ = R, __atomic_load_ptr, e, m, v1, v3, v4, v5
+	var _ /* __mw_ar at bp+0 */ int32
+	_, _, _, _, _, _, _, _ = R, __mw_ap, e, m, v1, v3, v4, v5
 	if (*mw_db)(unsafe.Pointer(db)).Fstage_buf != 0 {
 		return libc.BoolUint8(true1 != 0)
 	}
 	R = uint64(libc.Uint64FromUint64(8) << libc.Int32FromInt32(20))
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v4 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if v4 != 0 {
@@ -11392,24 +11335,24 @@ _6:
 func staged_mode(tls *libc.TLS, db uintptr, sync int32) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2 uintptr
 	var m, v1 int32
 	var on uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+8 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, m, on, v1
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_av at bp+8 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, m, on, v1
 	{
-		__atomic_load_ptr = db + 544
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = db + 544
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*int32)(__ccgo_ptr(bp))
 	}
 	m = v1
 	if m == 0 {
 		libc.Xpthread_mutex_lock(tls, db+504)
 		{
-			__atomic_load_ptr1 = db + 544
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 544
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 		m = v1
@@ -11422,9 +11365,9 @@ func staged_mode(tls *libc.TLS, db uintptr, sync int32) (r uint8) {
 			}
 			m = v1
 			{
-				__atomic_store_ptr = db + 544
+				__mw_ap2 = db + 544
 				*(*int32)(__ccgo_ptr(bp + 8)) = m
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_release))
+				libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, int32(memory_order_release))
 			}
 		}
 		libc.Xpthread_mutex_unlock(tls, db+504)
@@ -11462,15 +11405,15 @@ func ring_write_file(tls *libc.TLS, db uintptr, from uint64_t, len1 uint64_t) (r
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
 	var R, pos uint64_t
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var e, v2, v3, v5, v6 int32
 	var first size_t
 	var w, v7 ssize_t
 	var v1 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
 	var _ /* iov at bp+16 */ [2]iovec
 	var _ /* part at bp+8 */ size_t
-	_, _, _, _, _, _, _, _, _, _, _, _ = R, __atomic_load_ptr, e, first, pos, w, v1, v2, v3, v5, v6, v7
+	_, _, _, _, _, _, _, _, _, _, _, _ = R, __mw_ap, e, first, pos, w, v1, v2, v3, v5, v6, v7
 	for len1 != 0 {
 		R = (*mw_db)(unsafe.Pointer(db)).Fstage_r
 		pos = from & (R - uint64(1))
@@ -11497,8 +11440,8 @@ func ring_write_file(tls *libc.TLS, db uintptr, from uint64_t, len1 uint64_t) (r
 		}
 		*(*size_t)(__ccgo_ptr(bp + 8)) = uint64(0)
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v6 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v6 != 0 {
@@ -11547,15 +11490,15 @@ func ring_write_file(tls *libc.TLS, db uintptr, from uint64_t, len1 uint64_t) (r
 func enospc_wait_ms(tls *libc.TLS) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, e, v1 uintptr
 	var v, v2, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, v, v1, v2, v3, v4
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, v, v1, v2, v3, v4
 	v1 = uintptr(unsafe.Pointer(&c2))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -11568,9 +11511,9 @@ func enospc_wait_ms(tls *libc.TLS) (r int32) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -11603,25 +11546,25 @@ func ring_write_retry(tls *libc.TLS, db uintptr, from uint64_t, len1 uint64_t) (
 func nosync_group_vis_on(tls *libc.TLS) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var v, v2 int32
 	var v3 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, v, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, v, v1, v2, v3
 	v1 = uintptr(unsafe.Pointer(&c3))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+2567) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v3 = libc.BoolUint8(v != 0)
@@ -11635,25 +11578,25 @@ var c3 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func pipeline_on(tls *libc.TLS) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var v, v2 int32
 	var v3 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, v, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, v, v1, v2, v3
 	v1 = uintptr(unsafe.Pointer(&c4))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+2587) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v3 = libc.BoolUint8(v != 0)
@@ -11667,19 +11610,19 @@ var c4 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func stage_flush(tls *libc.TLS, db uintptr, publish uint8) (r int32) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4 uintptr
 	var from, hi, hi_epoch, vis_from, v3 uint64_t
 	var rc, v4 int32
 	var wake_vis uint8
 	var v1 atomic_int
 	var v2 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ atomic_int
-	var _ /* __atomic_store_tmp at bp+0 */ int32
+	var _ /* __mw_ad at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ int32
+	var _ /* __mw_ar at bp+4 */ atomic_int
+	var _ /* __mw_av at bp+0 */ int32
 	var _ /* cur at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, from, hi, hi_epoch, rc, vis_from, wake_vis, v1, v2, v3, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, from, hi, hi_epoch, rc, vis_from, wake_vis, v1, v2, v3, v4
 	libc.Xpthread_mutex_lock(tls, db+504)
 	if (*mw_db)(unsafe.Pointer(db)).Fsync_running != 0 || (*mw_db)(unsafe.Pointer(db)).Fstage_writing != 0 || !(pipeline_on(tls) != 0) && (*mw_db)(unsafe.Pointer(db)).Fstage_fsyncing != 0 || (*mw_db)(unsafe.Pointer(db)).Fwritten_end <= (*mw_db)(unsafe.Pointer(db)).Fflushed_off {
 		libc.Xpthread_mutex_unlock(tls, db+504)
@@ -11698,9 +11641,9 @@ func stage_flush(tls *libc.TLS, db uintptr, publish uint8) (r int32) {
 		(*mw_db)(unsafe.Pointer(db)).Fflushed_epoch = hi_epoch
 	} else {
 		{
-			__atomic_store_ptr = db + 3408
+			__mw_ap = db + 3408
 			*(*int32)(__ccgo_ptr(bp)) = int32(1)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	libc.Xpthread_cond_broadcast(tls, db+640)
@@ -11708,15 +11651,15 @@ func stage_flush(tls *libc.TLS, db uintptr, publish uint8) (r int32) {
 	vis_from = uint64(0)
 	if v2 = rc == SQLITE_OK && publish != 0 && nosync_group_vis_on(tls) != 0 && leader_vis_on(tls) != 0; v2 {
 		{
-			__atomic_load_ptr = db + 720
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 720
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*atomic_int)(__ccgo_ptr(bp + 4))
 		}
 	}
 	if v2 && !(v1 != 0) {
 		{
-			__atomic_load_ptr1 = db + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+16, int32(memory_order_acquire))
+			__mw_ap2 = db + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, int32(memory_order_acquire))
 			v3 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 		// synchronous=off/normal: "visible" only needs the record in the file. Everything up to hi_epoch is installed and written (the prefix is contiguous), so the
@@ -11726,9 +11669,9 @@ func stage_flush(tls *libc.TLS, db uintptr, publish uint8) (r int32) {
 		for {
 			if v2 = *(*uint64_t)(__ccgo_ptr(bp + 8)) < hi_epoch; v2 {
 				{
-					__atomic_compare_exchange_ptr = db + 48
+					__mw_ap3 = db + 48
 					*(*uint64_t)(__ccgo_ptr(bp + 24)) = hi_epoch
-					v4 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp+8, bp+24, libc.Int32FromInt32(1), int32(memory_order_release), int32(memory_order_acquire))
+					v4 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap3, bp+8, bp+24, libc.Int32FromInt32(1), int32(memory_order_release), int32(memory_order_acquire))
 				}
 			}
 			if !(v2 && !(v4 != 0)) {
@@ -11738,8 +11681,8 @@ func stage_flush(tls *libc.TLS, db uintptr, publish uint8) (r int32) {
 		__atomic_thread_fence(tls, int32(memory_order_seq_cst))
 		if v2 = vis_from < hi_epoch; v2 {
 			{
-				__atomic_load_ptr2 = db + 56
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap4 = db + 56
+				libc.X__atomic_loadInt32(tls, __mw_ap4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v4 = *(*int32)(__ccgo_ptr(bp + 32))
 			}
 		}
@@ -11755,10 +11698,10 @@ func stage_flush(tls *libc.TLS, db uintptr, publish uint8) (r int32) {
 func Xmw_log_stage_reset(tls *libc.TLS, db uintptr, off uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
+	var __mw_ap uintptr
 	var v1, v2 uint64_t
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_, _, _ = __atomic_store_ptr, v1, v2
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_, _, _ = __mw_ap, v1, v2
 	libc.Xpthread_mutex_lock(tls, db+504)
 	v2 = off
 	(*mw_db)(unsafe.Pointer(db)).Fsynced_off = v2
@@ -11766,9 +11709,9 @@ func Xmw_log_stage_reset(tls *libc.TLS, db uintptr, off uint64_t) {
 	(*mw_db)(unsafe.Pointer(db)).Fflushed_off = v1
 	(*mw_db)(unsafe.Pointer(db)).Fwritten_end = v1
 	{
-		__atomic_store_ptr = db + 480
+		__mw_ap = db + 480
 		*(*uint64_t)(__ccgo_ptr(bp)) = off
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	} // (the file was cut or replaced: whatever was reserved is gone)
 	v1 = (*mw_db)(unsafe.Pointer(db)).Fwritten_upto
 	(*mw_db)(unsafe.Pointer(db)).Fsynced_upto = v1
@@ -11783,15 +11726,15 @@ func Xmw_log_stage_reset(tls *libc.TLS, db uintptr, off uint64_t) {
 func stage_wait_written(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var rc, v1 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	_, _, _ = __atomic_load_ptr, rc, v1
+	var _ /* __mw_ar at bp+0 */ int32
+	_, _, _ = __mw_ap, rc, v1
 	libc.Xpthread_mutex_lock(tls, db+504)
 	for (*mw_db)(unsafe.Pointer(db)).Fflushed_epoch < epoch {
 		{
-			__atomic_load_ptr = db + 3408
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = db + 3408
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v1 != 0 {
@@ -11881,16 +11824,16 @@ func append_staged(tls *libc.TLS, db uintptr, off uint64_t, epoch uint64_t, dbsi
 	bp := tls.Alloc(112)
 	defer tls.Free(112)
 	var R, before, end, pos, size uint64_t
-	var __atomic_load_ptr, __atomic_store_ptr, buf, p uintptr
+	var __mw_ap, __mw_ap1, buf, p uintptr
 	var big uint8
 	var body, pgsz size_t
 	var i, i1, i2, rc, rc1, waited, v2, v3 int32
-	var _ /* __atomic_load_tmp at bp+104 */ int32
-	var _ /* __atomic_store_tmp at bp+108 */ atomic_int
+	var _ /* __mw_ar at bp+104 */ int32
+	var _ /* __mw_av at bp+108 */ atomic_int
 	var _ /* c at bp+40 */ rec_hdr
 	var _ /* ck at bp+80 */ ckstream
 	var _ /* r at bp+0 */ rec_hdr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = R, __atomic_load_ptr, __atomic_store_ptr, before, big, body, buf, end, i, i1, i2, p, pgsz, pos, rc, rc1, size, waited, v2, v3
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = R, __mw_ap, __mw_ap1, before, big, body, buf, end, i, i1, i2, p, pgsz, pos, rc, rc1, size, waited, v2, v3
 	pgsz = libc.Uint64FromInt32((*mw_store)(unsafe.Pointer((*mw_db)(unsafe.Pointer(db)).Fstore)).Fpgsz)
 	body = libc.Uint64FromInt32(n)*(uint64(4)+pgsz) + uint64(ext_len)
 	size = uint64(REC_HDR_SIZE) + body
@@ -11941,8 +11884,8 @@ func append_staged(tls *libc.TLS, db uintptr, off uint64_t, epoch uint64_t, dbsi
 			break
 		}
 		{
-			__atomic_load_ptr = db + 3408
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+104, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = db + 3408
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp+104, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*int32)(__ccgo_ptr(bp + 104))
 		}
 		if v3 != 0 {
@@ -12045,9 +11988,9 @@ func append_staged(tls *libc.TLS, db uintptr, off uint64_t, epoch uint64_t, dbsi
 	// 3. join the prefix
 	if sync != 0 {
 		{
-			__atomic_store_ptr = db + 720
+			__mw_ap1 = db + 720
 			*(*atomic_int)(__ccgo_ptr(bp + 108)) = libc.Int32FromInt32(1)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+108, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+108, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	libc.Xpthread_mutex_lock(tls, db+504)
@@ -12069,25 +12012,25 @@ func append_staged(tls *libc.TLS, db uintptr, off uint64_t, epoch uint64_t, dbsi
 func leader_vis_on(tls *libc.TLS) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var v, v2 int32
 	var v3 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, v, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, v, v1, v2, v3
 	v1 = uintptr(unsafe.Pointer(&c5))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+2602) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v3 = libc.BoolUint8(v != 0)
@@ -12104,21 +12047,21 @@ var c5 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) (r int32) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_store_ptr, __atomic_store_ptr1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6 uintptr
 	var can_sync, can_write, did_io, pipe, wake_vis uint8
 	var e, frc, rc, stage, wakes, wrc, v1, v4, v5, v7, v8, v9 int32
 	var from, hi, hi_epoch, target, target_epoch, tc0, tw, tw0, v13 uint64_t
 	var v15 bool
 	var v2 uint64
-	var _ /* __atomic_compare_exchange_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_load_tmp at bp+40 */ int32
-	var _ /* __atomic_store_tmp at bp+12 */ int32
-	var _ /* __atomic_store_tmp at bp+8 */ int32
+	var _ /* __mw_ad at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_ar at bp+40 */ int32
+	var _ /* __mw_av at bp+12 */ int32
+	var _ /* __mw_av at bp+8 */ int32
 	var _ /* cur at bp+16 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_store_ptr, __atomic_store_ptr1, can_sync, can_write, did_io, e, frc, from, hi, hi_epoch, pipe, rc, stage, target, target_epoch, tc0, tw, tw0, wake_vis, wakes, wrc, v1, v13, v15, v2, v4, v5, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, can_sync, can_write, did_io, e, frc, from, hi, hi_epoch, pipe, rc, stage, target, target_epoch, tc0, tw, tw0, wake_vis, wakes, wrc, v1, v13, v15, v2, v4, v5, v7, v8, v9
 	rc = SQLITE_OK
 	did_io = libc.BoolUint8(false1 != 0)
 	wakes = 0
@@ -12128,8 +12071,8 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 	// offsets restart, while a commit whose epoch the group leader has just made visible is still on its way out of this loop)
 	for (*mw_db)(unsafe.Pointer(db)).Fsynced_off < my_end && (*mw_db)(unsafe.Pointer(db)).Fsynced_upto < my_epoch {
 		{
-			__atomic_load_ptr1 = db + 3408
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 3408
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 		if v1 != 0 {
@@ -12171,9 +12114,9 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 			did_io = libc.BoolUint8(true1 != 0)
 			if wrc != SQLITE_OK {
 				{
-					__atomic_store_ptr = db + 3408
+					__mw_ap2 = db + 3408
 					*(*int32)(__ccgo_ptr(bp + 8)) = int32(1)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				rc = libc.Int32FromInt32(SQLITE_IOERR) | libc.Int32FromInt32(3)<<libc.Int32FromInt32(8)
 				libc.Xpthread_cond_broadcast(tls, db+640)
@@ -12199,8 +12142,8 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 				v1 = -int32(1)
 			} else {
 				{
-					__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+					__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+					libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 					v7 = *(*int32)(__ccgo_ptr(bp))
 				}
 				if v7 != 0 {
@@ -12237,9 +12180,9 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 			did_io = libc.BoolUint8(true1 != 0)
 			if frc != 0 {
 				{
-					__atomic_store_ptr1 = db + 3408
+					__mw_ap3 = db + 3408
 					*(*int32)(__ccgo_ptr(bp + 12)) = int32(1)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap3, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				rc = libc.Int32FromInt32(SQLITE_IOERR) | libc.Int32FromInt32(4)<<libc.Int32FromInt32(8)
 				libc.Xpthread_cond_broadcast(tls, db+640)
@@ -12258,8 +12201,8 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 			wake_vis = libc.BoolUint8(false1 != 0)
 			if leader_vis_on(tls) != 0 {
 				{
-					__atomic_load_ptr2 = db + 48
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+24, int32(memory_order_acquire))
+					__mw_ap4 = db + 48
+					libc.X__atomic_loadUint64(tls, __mw_ap4, bp+24, int32(memory_order_acquire))
 					v13 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 				}
 				// Every epoch up to target_epoch is durable and installed (the prefix is contiguous): publish them all now. Without this each committer of the group makes
@@ -12268,9 +12211,9 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 				for {
 					if v15 = *(*uint64_t)(__ccgo_ptr(bp + 16)) < target_epoch; v15 {
 						{
-							__atomic_compare_exchange_ptr = db + 48
+							__mw_ap5 = db + 48
 							*(*uint64_t)(__ccgo_ptr(bp + 32)) = target_epoch
-							v1 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp+16, bp+32, libc.Int32FromInt32(1), int32(memory_order_release), int32(memory_order_acquire))
+							v1 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap5, bp+16, bp+32, libc.Int32FromInt32(1), int32(memory_order_release), int32(memory_order_acquire))
 						}
 					}
 					if !(v15 && !(v1 != 0)) {
@@ -12278,8 +12221,8 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 					}
 				}
 				{
-					__atomic_load_ptr3 = db + 56
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap6 = db + 56
+					libc.X__atomic_loadInt32(tls, __mw_ap6, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v1 = *(*int32)(__ccgo_ptr(bp + 40))
 				}
 				wake_vis = libc.BoolUint8(v1 > 0)
@@ -12326,16 +12269,16 @@ func sync_staged(tls *libc.TLS, db uintptr, my_epoch uint64_t, my_end uint64_t) 
 func stage_drained(tls *libc.TLS, db uintptr) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var done uint8
 	var v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _, _ = __atomic_load_ptr, done, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _, _ = __mw_ap, done, v1
 	stage_flush(tls, db, libc.BoolUint8(false1 != 0))
 	libc.Xpthread_mutex_lock(tls, db+504)
 	{
-		__atomic_load_ptr = db + 3416
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = db + 3416
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	done = libc.BoolUint8((*mw_db)(unsafe.Pointer(db)).Fwritten_upto >= v1 && (*mw_db)(unsafe.Pointer(db)).Fflushed_off >= libc.AtomicLoadNUint64(db+448, libc.Int32FromInt32(__ATOMIC_RELAXED)))
@@ -12461,15 +12404,15 @@ func Xmw_log_append(tls *libc.TLS, db uintptr, off uint64_t, epoch uint64_t, dbs
 func Xmw_log_sync(tls *libc.TLS, db uintptr, epoch uint64_t, my_end uint64_t) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, map1, v3 uintptr
+	var __mw_ap, __mw_ap1, map1, v3 uintptr
 	var e, e1, fd2, frc, rc, v1, v4, v6, v7, v8 int32
 	var from, hi, lo, mine, need, to, v2 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, e, e1, fd2, frc, from, hi, lo, map1, mine, need, rc, to, v1, v2, v3, v4, v6, v7, v8
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, e1, fd2, frc, from, hi, lo, map1, mine, need, rc, to, v1, v2, v3, v4, v6, v7, v8
 	{
-		__atomic_load_ptr1 = db + 544
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_acquire))
+		__mw_ap1 = db + 544
+		libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, int32(memory_order_acquire))
 		v1 = *(*int32)(__ccgo_ptr(bp + 4))
 	}
 	if v1 == int32(2) {
@@ -12507,8 +12450,8 @@ func Xmw_log_sync(tls *libc.TLS, db uintptr, epoch uint64_t, my_end uint64_t) (r
 					} // (records past the mapping were pwritten: fsync covers them)
 					if to > from {
 						{
-							__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-							libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+							__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+							libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 							v6 = *(*int32)(__ccgo_ptr(bp))
 						}
 						if v6 != 0 {
@@ -12544,8 +12487,8 @@ func Xmw_log_sync(tls *libc.TLS, db uintptr, epoch uint64_t, my_end uint64_t) (r
 				}
 				if frc == 0 {
 					{
-						__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-						libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+						__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+						libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 						v6 = *(*int32)(__ccgo_ptr(bp))
 					}
 					if v6 != 0 {
@@ -12614,11 +12557,11 @@ func Xmw_log_set_base(tls *libc.TLS, db uintptr, base_epoch uint64_t) (r int32) 
 func wake_vis_range(tls *libc.TLS, db uintptr, from uint64_t, to uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, sl uintptr
+	var __mw_ap, sl uintptr
 	var e uint64_t
 	var v2 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	_, _, _, _ = __atomic_load_ptr, e, sl, v2
+	var _ /* __mw_ar at bp+0 */ int32
+	_, _, _, _ = __mw_ap, e, sl, v2
 	if to-from >= uint64(MW_VIS_SLOTS) {
 		Xmw_db_wake_all_visibility(tls, db)
 		return
@@ -12630,8 +12573,8 @@ func wake_vis_range(tls *libc.TLS, db uintptr, from uint64_t, to uint64_t) {
 		}
 		sl = (*mw_db)(unsafe.Pointer(db)).Fvis + uintptr(e%uint64(MW_VIS_SLOTS))*104
 		{
-			__atomic_load_ptr = sl + 88
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = sl + 88
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v2 == 0 {
@@ -12668,26 +12611,26 @@ func Xmw_db_wake_all_visibility(tls *libc.TLS, db uintptr) {
 func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, me, next uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, me, next uintptr
 	var spin, v8 int32
 	var tvp0, tvs0, v1 uint64_t
 	var v3 bool
 	var v4 uint64
-	var _ /* __atomic_compare_exchange_tmp at bp+72 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ int32
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+56 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+80 */ int32
+	var _ /* __mw_ad at bp+72 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ int32
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+40 */ uint64_t
+	var _ /* __mw_ar at bp+48 */ uint64_t
+	var _ /* __mw_ar at bp+56 */ int32
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_ar at bp+80 */ int32
 	var _ /* expect at bp+64 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, me, next, spin, tvp0, tvs0, v1, v3, v4, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, me, next, spin, tvp0, tvs0, v1, v3, v4, v8
 	{
-		__atomic_load_ptr = db + 48
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = db + 48
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	if v1 >= epoch {
@@ -12695,8 +12638,8 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 	} // (already visible: the sync leader publishes the whole group it made durable)
 	if v3 = Xmw_timing_on != 0; v3 {
 		{
-			__atomic_load_ptr1 = db + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_acquire))
+			__mw_ap1 = db + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_acquire))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 	}
@@ -12715,8 +12658,8 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 	for {
 		if v3 = spin < int32(20000); v3 {
 			{
-				__atomic_load_ptr2 = db + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, int32(memory_order_acquire))
+				__mw_ap2 = db + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, int32(memory_order_acquire))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 			}
 		}
@@ -12725,8 +12668,8 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 		}
 		if v3 = spin&int32(1023) == int32(1023); v3 {
 			{
-				__atomic_load_ptr3 = db + 3408
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap3 = db + 3408
+				libc.X__atomic_loadInt32(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v8 = *(*int32)(__ccgo_ptr(bp + 24))
 			}
 		}
@@ -12740,8 +12683,8 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 	}
 	if v3 = Xmw_timing_on != 0; v3 {
 		{
-			__atomic_load_ptr4 = db + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+32, int32(memory_order_acquire))
+			__mw_ap4 = db + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap4, bp+32, int32(memory_order_acquire))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 		}
 	}
@@ -12754,8 +12697,8 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 		}
 	}
 	{
-		__atomic_load_ptr5 = db + 48
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+40, int32(memory_order_acquire))
+		__mw_ap5 = db + 48
+		libc.X__atomic_loadUint64(tls, __mw_ap5, bp+40, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp + 40))
 	}
 	if v1 < epoch-uint64(1) {
@@ -12777,16 +12720,16 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 		libc.Xpthread_mutex_lock(tls, me)
 		for {
 			{
-				__atomic_load_ptr6 = db + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+48, int32(memory_order_acquire))
+				__mw_ap6 = db + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap6, bp+48, int32(memory_order_acquire))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 48))
 			}
 			if !(v1 < epoch-uint64(1)) {
 				break
 			}
 			{
-				__atomic_load_ptr7 = db + 3408
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr7, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap7 = db + 3408
+				libc.X__atomic_loadInt32(tls, __mw_ap7, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v8 = *(*int32)(__ccgo_ptr(bp + 56))
 			}
 			if v8 != 0 {
@@ -12806,16 +12749,16 @@ func Xmw_db_make_visible(tls *libc.TLS, db uintptr, epoch uint64_t) (r int32) {
 	}
 	*(*uint64_t)(__ccgo_ptr(bp + 64)) = epoch - uint64(1)
 	{
-		__atomic_compare_exchange_ptr = db + 48
+		__mw_ap8 = db + 48
 		*(*uint64_t)(__ccgo_ptr(bp + 72)) = epoch
-		v8 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp+64, bp+72, libc.Int32FromInt32(0), int32(memory_order_release), int32(memory_order_relaxed))
+		v8 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap8, bp+64, bp+72, libc.Int32FromInt32(0), int32(memory_order_release), int32(memory_order_relaxed))
 	}
 	_ = v8                                                  // (fails only if a leader already published it)
 	__atomic_thread_fence(tls, int32(memory_order_seq_cst)) // store(epoch) before load(waiters): no lost wake-up
 	next = (*mw_db)(unsafe.Pointer(db)).Fvis + uintptr((epoch+uint64(1))%uint64(MW_VIS_SLOTS))*104
 	{
-		__atomic_load_ptr8 = next + 88
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr8, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap9 = next + 88
+		libc.X__atomic_loadInt32(tls, __mw_ap9, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v8 = *(*int32)(__ccgo_ptr(bp + 80))
 	}
 	if v8 > 0 { // wake the successor only if it parked
@@ -12912,21 +12855,21 @@ func Xmw_log_rewrite_prepare(tls *libc.TLS, db uintptr, base_epoch uint64_t) (r 
 	bp := tls.Alloc(240)
 	defer tls.Free(240)
 	var E, b2, bound, first, v9 uint64_t
-	var __atomic_load_ptr, __atomic_load_ptr1, p, v3 uintptr
+	var __mw_ap, __mw_ap1, p, v3 uintptr
 	var e, rc, round, v1, v10, v12, v13, v7 int32
 	var small uint8
 	var v2 bool
 	var v4 mode_t
 	var v6 uint32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+152 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+152 */ int32
 	var _ /* h at bp+160 */ log_hdr
 	var _ /* sb at bp+8 */ stat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = E, __atomic_load_ptr, __atomic_load_ptr1, b2, bound, e, first, p, rc, round, small, v1, v10, v12, v13, v2, v3, v4, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = E, __mw_ap, __mw_ap1, b2, bound, e, first, p, rc, round, small, v1, v10, v12, v13, v2, v3, v4, v6, v7, v9
 	if v2 = (*mw_db)(unsafe.Pointer(db)).Fmp != 0 || (*mw_db)(unsafe.Pointer(db)).Fmp_req != 0 || (*mw_db)(unsafe.Pointer(db)).Flogfd < 0 || !((*mw_db)(unsafe.Pointer(db)).Fstore != 0); !v2 {
 		{
-			__atomic_load_ptr1 = db + 544
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+152, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 544
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+152, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 152))
 		}
 	}
@@ -13019,8 +12962,8 @@ _5:
 	}
 	if v2 = rc == SQLITE_OK; v2 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v10 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v10 != 0 {
@@ -13063,7 +13006,7 @@ _5:
 func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep uintptr) (r int32) {
 	bp := tls.Alloc(256)
 	defer tls.Free(256)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, e2, st, tmp, v8 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, e2, st, tmp, v8 uintptr
 	var done uint8
 	var e, e1, i, nfd, rc, spin, us, v, v12, v13, v15, v4, v6 int32
 	var end, out, pos, tail_off, v3 uint64_t
@@ -13072,15 +13015,15 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 	var v11 uint32
 	var v5 bool
 	var v9 mode_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+152 */ int32
-	var _ /* __atomic_load_tmp at bp+160 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+168 */ int32
-	var _ /* __atomic_load_tmp at bp+172 */ int32
-	var _ /* __atomic_store_tmp at bp+156 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+152 */ int32
+	var _ /* __mw_ar at bp+160 */ uint64_t
+	var _ /* __mw_ar at bp+168 */ int32
+	var _ /* __mw_ar at bp+172 */ int32
+	var _ /* __mw_av at bp+156 */ int32
 	var _ /* h at bp+176 */ log_hdr
 	var _ /* sb at bp+8 */ stat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, done, e, e1, e2, end, i, nfd, out, pos, rc, shift, spin, st, tail_off, tmp, us, v, v1, v11, v12, v13, v15, v3, v4, v5, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, done, e, e1, e2, end, i, nfd, out, pos, rc, shift, spin, st, tail_off, tmp, us, v, v1, v11, v12, v13, v15, v3, v4, v5, v6, v8, v9
 	st = (*mw_db)(unsafe.Pointer(db)).Fstore
 	if prep != 0 {
 		v1 = (*mw_log_prep)(unsafe.Pointer(prep)).Ftail_off
@@ -13103,16 +13046,16 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 		}
 		libc.Xpthread_mutex_lock(tls, db+504)
 		{
-			__atomic_load_ptr2 = db + 3416
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+160, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap3 = db + 3416
+			libc.X__atomic_loadUint64(tls, __mw_ap3, bp+160, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*uint64_t)(__ccgo_ptr(bp + 160))
 		}
 		done = libc.BoolUint8((*mw_db)(unsafe.Pointer(db)).Fwritten_upto >= v3)
 		libc.Xpthread_mutex_unlock(tls, db+504)
 		if v5 = done != 0; v5 {
 			{
-				__atomic_load_ptr3 = db + 544
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+168, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap4 = db + 544
+				libc.X__atomic_loadInt32(tls, __mw_ap4, bp+168, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v4 = *(*int32)(__ccgo_ptr(bp + 168))
 			}
 		}
@@ -13121,8 +13064,8 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 		} else {
 			if v5 = !(done != 0); v5 {
 				{
-					__atomic_load_ptr4 = db + 544
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+172, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap5 = db + 544
+					libc.X__atomic_loadInt32(tls, __mw_ap5, bp+172, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v4 = *(*int32)(__ccgo_ptr(bp + 172))
 				}
 			}
@@ -13212,8 +13155,8 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 	}
 	if v5 = rc == SQLITE_OK; v5 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v12 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v12 != 0 {
@@ -13242,8 +13185,8 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 	}
 	if v5 = rc == SQLITE_OK; v5 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v12 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v12 != 0 {
@@ -13285,8 +13228,8 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 	log_unmap(tls, db)
 	v8 = uintptr(unsafe.Pointer(&dly1))
 	{
-		__atomic_load_ptr1 = v8
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+152, int32(memory_order_relaxed))
+		__mw_ap1 = v8
+		libc.X__atomic_loadInt32(tls, __mw_ap1, bp+152, int32(memory_order_relaxed))
 		v4 = *(*int32)(__ccgo_ptr(bp + 152))
 	}
 	v = v4
@@ -13299,9 +13242,9 @@ func Xmw_log_rewrite_tail(tls *libc.TLS, db uintptr, base_epoch uint64_t, prep u
 		}
 		v = v6
 		{
-			__atomic_store_ptr = v8
+			__mw_ap2 = v8
 			*(*int32)(__ccgo_ptr(bp + 156)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+156, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap2, bp+156, int32(memory_order_relaxed))
 		}
 	}
 	v12 = v
@@ -14604,10 +14547,8 @@ func fcntl_lock(tls *libc.TLS, fd int32, byte1 off_t, type1 int32, wait uint8) (
 			goto _1
 		}
 		return -int32(1)
-		goto _1
 	_1:
 	}
-	return r
 }
 
 // C documentation
@@ -14634,11 +14575,11 @@ func proc_locked(tls *libc.TLS, db uintptr, i int32) (r uint8) {
 func pid_alive(tls *libc.TLS, db uintptr, pid int32_t) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var i int32
 	var v2 int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32_t
-	_, _, _ = __atomic_load_ptr, i, v2
+	var _ /* __mw_ar at bp+0 */ int32_t
+	_, _, _ = __mw_ap, i, v2
 	if pid <= 0 {
 		return libc.BoolUint8(false1 != 0)
 	}
@@ -14651,8 +14592,8 @@ func pid_alive(tls *libc.TLS, db uintptr, pid int32_t) (r uint8) {
 			break
 		}
 		{
-			__atomic_load_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i)*16
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i)*16
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32_t)(__ccgo_ptr(bp))
 		}
 		if v2 == pid && proc_locked(tls, db, i) != 0 {
@@ -14675,27 +14616,27 @@ func pid_alive(tls *libc.TLS, db uintptr, pid int32_t) (r uint8) {
 func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(128)
 	defer tls.Free(128)
-	var __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr10, __atomic_compare_exchange_ptr2, __atomic_compare_exchange_ptr3, __atomic_compare_exchange_ptr4, __atomic_compare_exchange_ptr5, __atomic_compare_exchange_ptr6, __atomic_compare_exchange_ptr7, __atomic_compare_exchange_ptr8, __atomic_compare_exchange_ptr9, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, sh uintptr
 	var i, i1, i2, i3, v3 int32
 	var me, v2 int32_t
 	var v4 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+104 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+116 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+44 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+52 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+60 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+64 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+72 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+8 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+80 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+88 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+96 */ int32_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32_t
-	var _ /* __atomic_store_tmp at bp+108 */ int32
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ int64_t
-	var _ /* __atomic_store_tmp at bp+32 */ int32_t
-	var _ /* __atomic_store_tmp at bp+36 */ int32_t
+	var _ /* __mw_ad at bp+104 */ int32_t
+	var _ /* __mw_ad at bp+116 */ int32_t
+	var _ /* __mw_ad at bp+44 */ int32_t
+	var _ /* __mw_ad at bp+52 */ int32_t
+	var _ /* __mw_ad at bp+60 */ int32_t
+	var _ /* __mw_ad at bp+64 */ int32_t
+	var _ /* __mw_ad at bp+72 */ int32_t
+	var _ /* __mw_ad at bp+8 */ int32_t
+	var _ /* __mw_ad at bp+80 */ int32_t
+	var _ /* __mw_ad at bp+88 */ int32_t
+	var _ /* __mw_ad at bp+96 */ int32_t
+	var _ /* __mw_ar at bp+4 */ int32_t
+	var _ /* __mw_av at bp+108 */ int32
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ int64_t
+	var _ /* __mw_av at bp+32 */ int32_t
+	var _ /* __mw_av at bp+36 */ int32_t
 	var _ /* d at bp+48 */ int32_t
 	var _ /* o at bp+40 */ int32_t
 	var _ /* p at bp+0 */ int32_t
@@ -14706,7 +14647,7 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 	var _ /* t at bp+76 */ int32_t
 	var _ /* t at bp+84 */ int32_t
 	var _ /* t at bp+92 */ int32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr10, __atomic_compare_exchange_ptr2, __atomic_compare_exchange_ptr3, __atomic_compare_exchange_ptr4, __atomic_compare_exchange_ptr5, __atomic_compare_exchange_ptr6, __atomic_compare_exchange_ptr7, __atomic_compare_exchange_ptr8, __atomic_compare_exchange_ptr9, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, i, i1, i2, i3, me, sh, v2, v3, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, i, i1, i2, i3, me, sh, v2, v3, v4
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	me = libc.Xgetpid(tls)
 	i = 0
@@ -14715,38 +14656,38 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 			break
 		}
 		{
-			__atomic_load_ptr = sh + 39944 + uintptr(i)*32
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = sh + 39944 + uintptr(i)*32
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32_t)(__ccgo_ptr(bp + 4))
 		}
 		*(*int32_t)(__ccgo_ptr(bp)) = v2
 		if v4 = *(*int32_t)(__ccgo_ptr(bp)) == me; v4 {
 			{
-				__atomic_compare_exchange_ptr = sh + 39944 + uintptr(i)*32
+				__mw_ap1 = sh + 39944 + uintptr(i)*32
 				*(*int32_t)(__ccgo_ptr(bp + 8)) = -(me + libc.Int32FromInt32(1))
-				v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap1, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if v4 && v3 != 0 {
 			{
-				__atomic_store_ptr = sh + 39944 + uintptr(i)*32 + 8
+				__mw_ap2 = sh + 39944 + uintptr(i)*32 + 8
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = uint64(^libc.Uint64FromUint64(0))
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr1 = sh + 39944 + uintptr(i)*32 + 16
+				__mw_ap3 = sh + 39944 + uintptr(i)*32 + 16
 				*(*int64_t)(__ccgo_ptr(bp + 24)) = int64(libc.Int32FromInt32(0))
-				libc.X__atomic_storeInt64(tls, __atomic_store_ptr1, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt64(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr2 = sh + 39944 + uintptr(i)*32 + 24
+				__mw_ap4 = sh + 39944 + uintptr(i)*32 + 24
 				*(*int32_t)(__ccgo_ptr(bp + 32)) = libc.Int32FromInt32(0)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr3 = sh + 39944 + uintptr(i)*32
+				__mw_ap5 = sh + 39944 + uintptr(i)*32
 				*(*int32_t)(__ccgo_ptr(bp + 36)) = libc.Int32FromInt32(0)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr3, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap5, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		goto _1
@@ -14758,18 +14699,18 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 	// there, and appends a second record for it). It is left held by nobody that is alive (-2: no process has that pid), so that the first to lock it steals it and repairs.
 	*(*int32_t)(__ccgo_ptr(bp + 40)) = me
 	{
-		__atomic_compare_exchange_ptr1 = sh + 56
+		__mw_ap6 = sh + 56
 		*(*int32_t)(__ccgo_ptr(bp + 44)) = -libc.Int32FromInt32(2)
-		v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr1, bp+40, bp+44, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap6, bp+40, bp+44, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if v3 != 0 {
 		(*mw_db)(unsafe.Pointer(db)).Fmp_stale_owner = libc.BoolUint8(true1 != 0)
 	} // (the repair also runs when the database is open)
 	*(*int32_t)(__ccgo_ptr(bp + 48)) = me
 	{
-		__atomic_compare_exchange_ptr2 = sh + 17264
+		__mw_ap7 = sh + 17264
 		*(*int32_t)(__ccgo_ptr(bp + 52)) = libc.Int32FromInt32(0)
-		v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr2, bp+48, bp+52, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap7, bp+48, bp+52, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	_ = v3
 	i1 = 0
@@ -14779,16 +14720,16 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 		}
 		*(*int32_t)(__ccgo_ptr(bp + 56)) = me
 		{
-			__atomic_compare_exchange_ptr3 = sh + 4192 + uintptr(i1)*4
+			__mw_ap8 = sh + 4192 + uintptr(i1)*4
 			*(*int32_t)(__ccgo_ptr(bp + 60)) = libc.Int32FromInt32(0)
-			v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr3, bp+56, bp+60, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap8, bp+56, bp+60, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		_ = v3
 		*(*int32_t)(__ccgo_ptr(bp + 56)) = me
 		{
-			__atomic_compare_exchange_ptr4 = sh + 12400 + uintptr(i1)*4
+			__mw_ap9 = sh + 12400 + uintptr(i1)*4
 			*(*int32_t)(__ccgo_ptr(bp + 64)) = libc.Int32FromInt32(0)
-			v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr4, bp+56, bp+64, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap9, bp+56, bp+64, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		_ = v3
 		goto _7
@@ -14803,9 +14744,9 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 		}
 		*(*int32_t)(__ccgo_ptr(bp + 68)) = me
 		{
-			__atomic_compare_exchange_ptr5 = sh + 17008 + uintptr(i2)*4
+			__mw_ap10 = sh + 17008 + uintptr(i2)*4
 			*(*int32_t)(__ccgo_ptr(bp + 72)) = libc.Int32FromInt32(0)
-			v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr5, bp+68, bp+72, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap10, bp+68, bp+72, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		_ = v3
 		goto _10
@@ -14820,9 +14761,9 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 		}
 		*(*int32_t)(__ccgo_ptr(bp + 76)) = me
 		{
-			__atomic_compare_exchange_ptr6 = sh + 19344 + uintptr(i3)*4
+			__mw_ap11 = sh + 19344 + uintptr(i3)*4
 			*(*int32_t)(__ccgo_ptr(bp + 80)) = libc.Int32FromInt32(0)
-			v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr6, bp+76, bp+80, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap11, bp+76, bp+80, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		_ = v3
 		goto _12
@@ -14834,36 +14775,36 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 	// that is "alive" here (this one) is waited for by all and reaped by none: the database was hung until it ended.
 	*(*int32_t)(__ccgo_ptr(bp + 84)) = me
 	{
-		__atomic_compare_exchange_ptr7 = sh + 23508
+		__mw_ap12 = sh + 23508
 		*(*int32_t)(__ccgo_ptr(bp + 88)) = libc.Int32FromInt32(0)
-		v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr7, bp+84, bp+88, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap12, bp+84, bp+88, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	_ = v3
 	*(*int32_t)(__ccgo_ptr(bp + 92)) = me
 	{
-		__atomic_compare_exchange_ptr8 = sh + 72
+		__mw_ap13 = sh + 72
 		*(*int32_t)(__ccgo_ptr(bp + 96)) = libc.Int32FromInt32(0)
-		v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr8, bp+92, bp+96, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap13, bp+92, bp+96, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	_ = v3
 	*(*int32_t)(__ccgo_ptr(bp + 100)) = me
 	{
-		__atomic_compare_exchange_ptr9 = sh + 20372
+		__mw_ap14 = sh + 20372
 		*(*int32_t)(__ccgo_ptr(bp + 104)) = libc.Int32FromInt32(0)
-		v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr9, bp+100, bp+104, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap14, bp+100, bp+104, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if v3 != 0 {
 		{
-			__atomic_store_ptr4 = sh + 20368
+			__mw_ap15 = sh + 20368
 			*(*int32)(__ccgo_ptr(bp + 108)) = 0
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr4, bp+108, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap15, bp+108, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	*(*int32_t)(__ccgo_ptr(bp + 112)) = me
 	{
-		__atomic_compare_exchange_ptr10 = sh + 23536
+		__mw_ap16 = sh + 23536
 		*(*int32_t)(__ccgo_ptr(bp + 116)) = libc.Int32FromInt32(0)
-		v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr10, bp+112, bp+116, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap16, bp+112, bp+116, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	_ = v3
 }
@@ -14871,7 +14812,7 @@ func mp_drop_own_stale(tls *libc.TLS, db uintptr) {
 func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 	bp := tls.Alloc(672)
 	defer tls.Free(672)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, m, v2 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, m, v2 uintptr
 	var attempt, e, e1, i, i1, v12, v14, v15, v6 int32
 	var first uint8
 	var len1 size_t
@@ -14879,18 +14820,18 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 	var v18, v26 bool
 	var v25 uint32_t
 	var v3 mode_t
-	var _ /* __atomic_load_tmp at bp+288 */ int32
-	var _ /* __atomic_load_tmp at bp+584 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+588 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+608 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+616 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+624 */ int32_t
+	var _ /* __mw_ar at bp+288 */ int32
+	var _ /* __mw_ar at bp+584 */ uint32_t
+	var _ /* __mw_ar at bp+588 */ uint32_t
+	var _ /* __mw_av at bp+608 */ uint64_t
+	var _ /* __mw_av at bp+616 */ uint64_t
+	var _ /* __mw_av at bp+624 */ int32_t
 	var _ /* a at bp+0 */ stat
 	var _ /* b at bp+144 */ stat
 	var _ /* fs at bp+440 */ stat
 	var _ /* sb at bp+296 */ stat
 	var _ /* ts at bp+592 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, attempt, e, e1, first, i, i1, len1, m, v12, v14, v15, v18, v2, v25, v26, v3, v5, v6
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, attempt, e, e1, first, i, i1, len1, m, v12, v14, v15, v18, v2, v25, v26, v3, v5, v6
 	(*mw_db)(unsafe.Pointer(db)).Fmp_path = Xmw_sidecar_path(tls, (*mw_db)(unsafe.Pointer(db)).Fpath, __ccgo_ts+2648)
 	(*mw_db)(unsafe.Pointer(db)).Fmp_pubpath = Xmw_sidecar_path(tls, (*mw_db)(unsafe.Pointer(db)).Fpath, __ccgo_ts+2655)
 	if !((*mw_db)(unsafe.Pointer(db)).Fmp_path != 0) || !((*mw_db)(unsafe.Pointer(db)).Fmp_pubpath != 0) {
@@ -14959,8 +14900,8 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 		// (every failure from here on gives the files back: the flock on the header file is what the other processes wait for while the first one initialises it)
 		if v18 = libc.Uint64FromInt64((*(*stat)(__ccgo_ptr(bp + 440))).Fst_size) < len1; v18 {
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+288, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp+288, int32(memory_order_relaxed))
 				v14 = *(*int32)(__ccgo_ptr(bp + 288))
 			}
 			if v14 != 0 {
@@ -14989,8 +14930,8 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 			return int32(SQLITE_IOERR)
 		}
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+288, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp+288, int32(memory_order_relaxed))
 			v14 = *(*int32)(__ccgo_ptr(bp + 288))
 		}
 		if v14 != 0 {
@@ -15020,8 +14961,8 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 		}
 		if v18 = !(first != 0) && (*mw_shm)(unsafe.Pointer(m)).Fmagic != uint64(0x4d574d5031303031) && uint64((*mw_shm)(unsafe.Pointer(m)).Fmagic>>libc.Int32FromInt32(32)) == libc.Uint64FromUint64(0x4d574d5031303031)>>libc.Int32FromInt32(32); v18 {
 			{
-				__atomic_load_ptr1 = m + 8
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+584, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = m + 8
+				libc.X__atomic_loadUint32(tls, __mw_ap1, bp+584, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v25 = *(*uint32_t)(__ccgo_ptr(bp + 584))
 			}
 		}
@@ -15038,8 +14979,8 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 		if v26 = !(first != 0); v26 {
 			if v18 = (*mw_shm)(unsafe.Pointer(m)).Fmagic != uint64(0x4d574d5031303031); !v18 {
 				{
-					__atomic_load_ptr2 = m + 8
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+588, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap2 = m + 8
+					libc.X__atomic_loadUint32(tls, __mw_ap2, bp+588, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v25 = *(*uint32_t)(__ccgo_ptr(bp + 588))
 				}
 			}
@@ -15068,9 +15009,9 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 					break
 				}
 				{
-					__atomic_store_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(i)*32 + 8
+					__mw_ap3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(i)*32 + 8
 					*(*uint64_t)(__ccgo_ptr(bp + 608)) = uint64(^libc.Uint64FromUint64(0))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+608, libc.Int32FromInt32(__ATOMIC_RELAXED))
+					libc.X__atomic_storeUint64(tls, __mw_ap3, bp+608, libc.Int32FromInt32(__ATOMIC_RELAXED))
 				}
 				goto _30
 			_30:
@@ -15091,14 +15032,14 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 				goto _31
 			} // held by a live process: next entry
 			{
-				__atomic_store_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i1)*16 + 8
+				__mw_ap4 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i1)*16 + 8
 				*(*uint64_t)(__ccgo_ptr(bp + 616)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+616, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap4, bp+616, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i1)*16
+				__mw_ap5 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i1)*16
 				*(*int32_t)(__ccgo_ptr(bp + 624)) = libc.Xgetpid(tls)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+624, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap5, bp+624, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			(*mw_db)(unsafe.Pointer(db)).Fmp_proc = i1
 			goto _31
@@ -15120,7 +15061,6 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 			mp_drop_own_stale(tls, db)
 		}
 		return SQLITE_OK
-		goto _1
 	_1:
 		;
 		attempt = attempt + 1
@@ -15131,60 +15071,60 @@ func Xmw_mp_open(tls *libc.TLS, db uintptr) (r int32) {
 func Xmw_mp_finish_open(tls *libc.TLS, db uintptr) (r int32) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, sh uintptr
 	var v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+40 */ int64_t
-	var _ /* __atomic_store_tmp at bp+48 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, sh, v1
+	var _ /* __mw_ar at bp+56 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ uint64_t
+	var _ /* __mw_av at bp+32 */ uint64_t
+	var _ /* __mw_av at bp+40 */ int64_t
+	var _ /* __mw_av at bp+48 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, sh, v1
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	if (*mw_db)(unsafe.Pointer(db)).Fmp_first != 0 {
 		(*mw_shm)(unsafe.Pointer(sh)).Fpgsz = libc.Uint32FromInt32((*mw_store)(unsafe.Pointer((*mw_db)(unsafe.Pointer(db)).Fstore)).Fpgsz)
 		{
-			__atomic_store_ptr = sh + 16
+			__mw_ap = sh + 16
 			{
-				__atomic_load_ptr = db + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = db + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 			}
 			*(*uint64_t)(__ccgo_ptr(bp)) = v1
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr1 = sh + 32
+			__mw_ap2 = sh + 32
 			*(*uint64_t)(__ccgo_ptr(bp + 16)) = (*mw_db)(unsafe.Pointer(db)).Fbase_epoch
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr2 = sh + 40
+			__mw_ap3 = sh + 40
 			*(*uint64_t)(__ccgo_ptr(bp + 24)) = (*mw_db)(unsafe.Pointer(db)).Fbase_epoch
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr3 = sh + 48
+			__mw_ap4 = sh + 48
 			*(*uint64_t)(__ccgo_ptr(bp + 32)) = libc.Uint64FromInt32(libc.Int32FromInt32(1))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr4 = sh + 17272
+			__mw_ap5 = sh + 17272
 			*(*int64_t)(__ccgo_ptr(bp + 40)) = int64(libc.Int32FromInt32(0))
-			libc.X__atomic_storeInt64(tls, __atomic_store_ptr4, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt64(tls, __mw_ap5, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	{
-		__atomic_store_ptr5 = sh + 23560 + uintptr((*mw_db)(unsafe.Pointer(db)).Fmp_proc)*16 + 8
+		__mw_ap6 = sh + 23560 + uintptr((*mw_db)(unsafe.Pointer(db)).Fmp_proc)*16 + 8
 		{
-			__atomic_load_ptr1 = db + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap7 = db + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap7, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 56))
 		}
 		*(*uint64_t)(__ccgo_ptr(bp + 48)) = v1
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap6, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	return SQLITE_OK
 }
@@ -15192,24 +15132,24 @@ func Xmw_mp_finish_open(tls *libc.TLS, db uintptr) (r int32) {
 func Xmw_mp_close(tls *libc.TLS, db uintptr, sole uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ int32_t
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+8 */ int32_t
+	_, _ = __mw_ap, __mw_ap1
 	*(*uint8)(__ccgo_ptr(sole)) = libc.BoolUint8(false1 != 0)
 	if !((*mw_db)(unsafe.Pointer(db)).Fmp != 0) {
 		return
 	}
 	if (*mw_db)(unsafe.Pointer(db)).Fmp_proc >= 0 {
 		{
-			__atomic_store_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr((*mw_db)(unsafe.Pointer(db)).Fmp_proc)*16 + 8
+			__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr((*mw_db)(unsafe.Pointer(db)).Fmp_proc)*16 + 8
 			*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr((*mw_db)(unsafe.Pointer(db)).Fmp_proc)*16
+			__mw_ap1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr((*mw_db)(unsafe.Pointer(db)).Fmp_proc)*16
 			*(*int32_t)(__ccgo_ptr(bp + 8)) = libc.Int32FromInt32(0)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		fcntl_lock(tls, (*mw_db)(unsafe.Pointer(db)).Fmp_pubfd, libc.Int64FromInt32(1)<<libc.Int32FromInt32(20)+libc.Int64FromInt32(16)+int64((*mw_db)(unsafe.Pointer(db)).Fmp_proc), int32(F_UNLCK), libc.BoolUint8(false1 != 0))
 	}
@@ -15230,15 +15170,15 @@ func Xmw_mp_close(tls *libc.TLS, db uintptr, sole uintptr) {
 func mp_sleep_us(tls *libc.TLS) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, e, v1 uintptr
 	var v, v2, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, v, v1, v2, v3, v4
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, v, v1, v2, v3, v4
 	v1 = uintptr(unsafe.Pointer(&c6))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -15251,9 +15191,9 @@ func mp_sleep_us(tls *libc.TLS) (r int32) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -15270,17 +15210,17 @@ var c6 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func mp_crowded(tls *libc.TLS, db uintptr) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, e, v1 uintptr
 	var i, min_procs, n, v, v2, v3, v4 int32
 	var v7 int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ int32_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, e, i, min_procs, n, v, v1, v2, v3, v4, v7
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+8 */ int32_t
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, e, i, min_procs, n, v, v1, v2, v3, v4, v7
 	v1 = uintptr(unsafe.Pointer(&mp_c))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -15293,9 +15233,9 @@ func mp_crowded(tls *libc.TLS, db uintptr) (r uint8) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -15309,8 +15249,8 @@ _5:
 			break
 		}
 		{
-			__atomic_load_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i)*16
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+			__mw_ap2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23560 + uintptr(i)*16
+			libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 			v7 = *(*int32_t)(__ccgo_ptr(bp + 8))
 		}
 		if v7 > 0 {
@@ -15329,25 +15269,25 @@ var mp_c = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func mp_ticket_lock(tls *libc.TLS) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var v, v2 int32
 	var v3 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, v, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, v, v1, v2, v3
 	v1 = uintptr(unsafe.Pointer(&c7))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+2848) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v3 = libc.BoolUint8(v != 0)
@@ -15369,74 +15309,74 @@ var c7 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func take_ticket(tls *libc.TLS, db uintptr) (r uint64_t) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_store_ptr, __atomic_store_ptr1, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, sh uintptr
 	var me, pid, v5 int32_t
 	var nowns, stall_ns, stall_s, v2, v3 uint64_t
 	var v10, v8 bool
 	var v4 int32
-	var _ /* __atomic_compare_exchange_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_compare_exchange_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_compare_exchange_tmp at bp+64 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+44 */ int32_t
-	var _ /* __atomic_load_tmp at bp+60 */ int32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+40 */ int32_t
-	var _ /* __atomic_store_tmp at bp+56 */ int32_t
+	var _ /* __mw_ad at bp+32 */ uint64_t
+	var _ /* __mw_ad at bp+48 */ uint64_t
+	var _ /* __mw_ad at bp+64 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+44 */ int32_t
+	var _ /* __mw_ar at bp+60 */ int32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+40 */ int32_t
+	var _ /* __mw_av at bp+56 */ int32_t
 	var _ /* s at bp+0 */ uint64_t
 	var _ /* t at bp+16 */ uint64_t
 	var _ /* ts at bp+72 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_store_ptr, __atomic_store_ptr1, me, nowns, pid, sh, stall_ns, stall_s, v10, v2, v3, v4, v5, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, me, nowns, pid, sh, stall_ns, stall_s, v10, v2, v3, v4, v5, v8
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	me = libc.Xgetpid(tls)
 	stall_s = libc.Uint64FromUint64(0xffffffffffffffff)
 	stall_ns = uint64(0)
 	for {
 		{
-			__atomic_load_ptr = sh + 88
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, int32(memory_order_acquire))
+			__mw_ap = sh + 88
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp+8, int32(memory_order_acquire))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 		*(*uint64_t)(__ccgo_ptr(bp)) = v2
 		{
-			__atomic_load_ptr1 = sh + 80
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+24, int32(memory_order_relaxed))
+			__mw_ap1 = sh + 80
+			libc.X__atomic_loadUint64(tls, __mw_ap1, bp+24, int32(memory_order_relaxed))
 			v3 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 		}
 		*(*uint64_t)(__ccgo_ptr(bp + 16)) = v3
 		if *(*uint64_t)(__ccgo_ptr(bp + 16))-*(*uint64_t)(__ccgo_ptr(bp)) < uint64(1024) {
 			{
-				__atomic_compare_exchange_ptr = sh + 80
+				__mw_ap2 = sh + 80
 				*(*uint64_t)(__ccgo_ptr(bp + 32)) = *(*uint64_t)(__ccgo_ptr(bp + 16)) + libc.Uint64FromInt32(1)
-				v4 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp+16, bp+32, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v4 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap2, bp+16, bp+32, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			if v4 != 0 {
 				{
-					__atomic_store_ptr = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 16))%uint64(1024))*4
+					__mw_ap3 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 16))%uint64(1024))*4
 					*(*int32_t)(__ccgo_ptr(bp + 40)) = me
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap3, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				return *(*uint64_t)(__ccgo_ptr(bp + 16))
 			}
 			goto _1
 		}
 		{
-			__atomic_load_ptr2 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp))%uint64(1024))*4
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+44, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap4 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp))%uint64(1024))*4
+			libc.X__atomic_loadInt32(tls, __mw_ap4, bp+44, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v5 = *(*int32_t)(__ccgo_ptr(bp + 44))
 		}
 		pid = v5
 		if pid > 0 && pid != me && !(pid_alive(tls, db, pid) != 0) {
 			{
-				__atomic_compare_exchange_ptr1 = sh + 88
+				__mw_ap5 = sh + 88
 				*(*uint64_t)(__ccgo_ptr(bp + 48)) = *(*uint64_t)(__ccgo_ptr(bp)) + libc.Uint64FromInt32(1)
-				v4 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr1, bp, bp+48, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v4 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap5, bp, bp+48, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			if v4 != 0 {
 				{
-					__atomic_store_ptr1 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp))%uint64(1024))*4
+					__mw_ap6 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp))%uint64(1024))*4
 					*(*int32_t)(__ccgo_ptr(bp + 56)) = libc.Int32FromInt32(0)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+56, int32(memory_order_relaxed))
+					libc.X__atomic_storeInt32(tls, __mw_ap6, bp+56, int32(memory_order_relaxed))
 				}
 			}
 			goto _1
@@ -15449,16 +15389,16 @@ func take_ticket(tls *libc.TLS, db uintptr) (r uint64_t) {
 			} else {
 				if v8 = nowns-stall_ns > uint64(500000000); v8 {
 					{
-						__atomic_load_ptr3 = sh + 56
-						libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+60, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						__mw_ap7 = sh + 56
+						libc.X__atomic_loadInt32(tls, __mw_ap7, bp+60, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						v5 = *(*int32_t)(__ccgo_ptr(bp + 60))
 					}
 				}
 				if v10 = v8 && v5 == 0; v10 {
 					{
-						__atomic_compare_exchange_ptr2 = sh + 88
+						__mw_ap8 = sh + 88
 						*(*uint64_t)(__ccgo_ptr(bp + 64)) = *(*uint64_t)(__ccgo_ptr(bp)) + libc.Uint64FromInt32(1)
-						v4 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr2, bp, bp+64, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						v4 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap8, bp, bp+64, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					}
 				}
 				if v10 && v4 != 0 {
@@ -15475,13 +15415,12 @@ func take_ticket(tls *libc.TLS, db uintptr) (r uint64_t) {
 		goto _1
 	_1:
 	}
-	return r
 }
 
 func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(224)
 	defer tls.Free(224)
-	var __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_compare_exchange_ptr3, __atomic_compare_exchange_ptr4, __atomic_compare_exchange_ptr5, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, e, sh, v16 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, e, sh, v16 uintptr
 	var ahead, nowns, stall_ns, stall_s, t, v3 uint64_t
 	var chk, look uint8
 	var fast, v, v10, v4, v5 int32
@@ -15490,26 +15429,26 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 	var wk, v2 uint32_t
 	var v13 uint64
 	var v6 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+124 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+136 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+52 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+56 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+80 */ uint64_t
-	var _ /* __atomic_compare_exchange_tmp at bp+96 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+108 */ int32_t
-	var _ /* __atomic_load_tmp at bp+112 */ int32_t
-	var _ /* __atomic_load_tmp at bp+120 */ int32_t
-	var _ /* __atomic_load_tmp at bp+132 */ int32_t
-	var _ /* __atomic_load_tmp at bp+140 */ int32_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+60 */ int32_t
-	var _ /* __atomic_load_tmp at bp+64 */ int32_t
-	var _ /* __atomic_load_tmp at bp+92 */ int32_t
-	var _ /* __atomic_store_tmp at bp+104 */ int32_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+88 */ int32_t
+	var _ /* __mw_ad at bp+124 */ int32_t
+	var _ /* __mw_ad at bp+136 */ int32_t
+	var _ /* __mw_ad at bp+52 */ int32_t
+	var _ /* __mw_ad at bp+56 */ int32_t
+	var _ /* __mw_ad at bp+80 */ uint64_t
+	var _ /* __mw_ad at bp+96 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+108 */ int32_t
+	var _ /* __mw_ar at bp+112 */ int32_t
+	var _ /* __mw_ar at bp+120 */ int32_t
+	var _ /* __mw_ar at bp+132 */ int32_t
+	var _ /* __mw_ar at bp+140 */ int32_t
+	var _ /* __mw_ar at bp+24 */ uint32_t
+	var _ /* __mw_ar at bp+40 */ uint64_t
+	var _ /* __mw_ar at bp+60 */ int32_t
+	var _ /* __mw_ar at bp+64 */ int32_t
+	var _ /* __mw_ar at bp+92 */ int32_t
+	var _ /* __mw_av at bp+104 */ int32_t
+	var _ /* __mw_av at bp+4 */ int32
+	var _ /* __mw_av at bp+88 */ int32_t
 	var _ /* exp at bp+116 */ int32_t
 	var _ /* exp at bp+48 */ int32_t
 	var _ /* owner at bp+128 */ int32_t
@@ -15517,7 +15456,7 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 	var _ /* ss at bp+72 */ uint64_t
 	var _ /* ts at bp+144 */ timespec
 	var _ /* ts at bp+8 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_compare_exchange_ptr3, __atomic_compare_exchange_ptr4, __atomic_compare_exchange_ptr5, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, ahead, chk, e, fast, look, me, nowns, pid, polls, sh, spin, stall_ns, stall_s, t, v, wk, v10, v13, v16, v2, v3, v4, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, ahead, chk, e, fast, look, me, nowns, pid, polls, sh, spin, stall_ns, stall_s, t, v, wk, v10, v13, v16, v2, v3, v4, v5, v6, v7, v8
 	libc.Xpthread_mutex_lock(tls, db+3368)
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	me = libc.Xgetpid(tls)
@@ -15531,32 +15470,32 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 			chk = libc.BoolUint8(look != 0 || polls&uint32(31) == uint32(31))
 			look = libc.BoolUint8(false1 != 0)
 			{
-				__atomic_load_ptr1 = sh + 96 + uintptr(t%uint64(1024))*4
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+24, int32(memory_order_acquire))
+				__mw_ap2 = sh + 96 + uintptr(t%uint64(1024))*4
+				libc.X__atomic_loadUint32(tls, __mw_ap2, bp+24, int32(memory_order_acquire))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp + 24))
 			}
 			wk = v2
 			{
-				__atomic_load_ptr2 = sh + 88
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+40, int32(memory_order_acquire))
+				__mw_ap3 = sh + 88
+				libc.X__atomic_loadUint64(tls, __mw_ap3, bp+40, int32(memory_order_acquire))
 				v3 = *(*uint64_t)(__ccgo_ptr(bp + 40))
 			} // (sampled before the queue is looked at: a wake in between is not lost)
 			*(*uint64_t)(__ccgo_ptr(bp + 32)) = v3
 			if *(*uint64_t)(__ccgo_ptr(bp + 32)) == t {
 				*(*int32_t)(__ccgo_ptr(bp + 48)) = 0
 				{
-					__atomic_compare_exchange_ptr = sh + 56
+					__mw_ap4 = sh + 56
 					*(*int32_t)(__ccgo_ptr(bp + 52)) = me
-					v4 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+48, bp+52, libc.Int32FromInt32(0), int32(memory_order_acquire), int32(memory_order_relaxed))
+					v4 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap4, bp+48, bp+52, libc.Int32FromInt32(0), int32(memory_order_acquire), int32(memory_order_relaxed))
 				}
 				if v4 != 0 {
 					return
 				}
 				if v6 = *(*int32_t)(__ccgo_ptr(bp + 48)) != me && chk != 0 && !(pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp + 48))) != 0); v6 {
 					{
-						__atomic_compare_exchange_ptr1 = sh + 56
+						__mw_ap5 = sh + 56
 						*(*int32_t)(__ccgo_ptr(bp + 56)) = me
-						v4 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr1, bp+48, bp+56, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						v4 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap5, bp+48, bp+56, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					}
 				}
 				if v6 && v4 != 0 {
@@ -15571,8 +15510,8 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 				} else {
 					if *(*uint64_t)(__ccgo_ptr(bp + 32)) < t && chk != 0 {
 						{
-							__atomic_load_ptr3 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
-							libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+60, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							__mw_ap6 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
+							libc.X__atomic_loadInt32(tls, __mw_ap6, bp+60, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							v7 = *(*int32_t)(__ccgo_ptr(bp + 60))
 						}
 						pid = v7
@@ -15584,23 +15523,23 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 							} else {
 								if v6 = nowns-stall_ns > uint64(500000000); v6 {
 									{
-										__atomic_load_ptr4 = sh + 56
-										libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+										__mw_ap7 = sh + 56
+										libc.X__atomic_loadInt32(tls, __mw_ap7, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 										v7 = *(*int32_t)(__ccgo_ptr(bp + 64))
 									}
 								}
 								if v6 && v7 == 0 {
 									*(*uint64_t)(__ccgo_ptr(bp + 72)) = *(*uint64_t)(__ccgo_ptr(bp + 32))
 									{
-										__atomic_compare_exchange_ptr2 = sh + 88
+										__mw_ap8 = sh + 88
 										*(*uint64_t)(__ccgo_ptr(bp + 80)) = *(*uint64_t)(__ccgo_ptr(bp + 32)) + libc.Uint64FromInt32(1)
-										v4 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr2, bp+72, bp+80, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+										v4 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap8, bp+72, bp+80, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 									}
 									if v4 != 0 {
 										{
-											__atomic_store_ptr1 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
+											__mw_ap9 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
 											*(*int32_t)(__ccgo_ptr(bp + 88)) = libc.Int32FromInt32(0)
-											libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+88, int32(memory_order_relaxed))
+											libc.X__atomic_storeInt32(tls, __mw_ap9, bp+88, int32(memory_order_relaxed))
 										}
 									}
 									stall_s = libc.Uint64FromUint64(0xffffffffffffffff)
@@ -15612,22 +15551,22 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 						if pid > 0 && (pid != me && !(pid_alive(tls, db, pid) != 0)) {
 							if libc.Xgetenv(tls, __ccgo_ts+2864) != 0 {
 								{
-									__atomic_load_ptr5 = sh + 56
-									libc.X__atomic_loadInt32(tls, __atomic_load_ptr5, bp+92, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+									__mw_ap10 = sh + 56
+									libc.X__atomic_loadInt32(tls, __mw_ap10, bp+92, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 									v7 = *(*int32_t)(__ccgo_ptr(bp + 92))
 								}
 								libc.Xfprintf(tls, libc.Xstderr, __ccgo_ts+2873, libc.VaList(bp+168, me, *(*uint64_t)(__ccgo_ptr(bp + 32)), pid, v7))
 							}
 							{
-								__atomic_compare_exchange_ptr3 = sh + 88
+								__mw_ap11 = sh + 88
 								*(*uint64_t)(__ccgo_ptr(bp + 96)) = *(*uint64_t)(__ccgo_ptr(bp + 32)) + libc.Uint64FromInt32(1)
-								v4 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr3, bp+32, bp+96, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+								v4 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap11, bp+32, bp+96, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							}
 							if v4 != 0 {
 								{
-									__atomic_store_ptr2 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
+									__mw_ap12 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
 									*(*int32_t)(__ccgo_ptr(bp + 104)) = libc.Int32FromInt32(0)
-									libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+104, int32(memory_order_relaxed))
+									libc.X__atomic_storeInt32(tls, __mw_ap12, bp+104, int32(memory_order_relaxed))
 								}
 								look = libc.BoolUint8(true1 != 0)
 								goto _1
@@ -15644,21 +15583,21 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 			ahead = v13
 			if polls == uint32(3000) && libc.Xgetenv(tls, __ccgo_ts+2864) != 0 {
 				{
-					__atomic_load_ptr6 = sh + 56
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr6, bp+108, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap13 = sh + 56
+					libc.X__atomic_loadInt32(tls, __mw_ap13, bp+108, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v7 = *(*int32_t)(__ccgo_ptr(bp + 108))
 				}
 				{
-					__atomic_load_ptr7 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr7, bp+112, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap14 = sh + 4192 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 32))%uint64(1024))*4
+					libc.X__atomic_loadInt32(tls, __mw_ap14, bp+112, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v8 = *(*int32_t)(__ccgo_ptr(bp + 112))
 				}
 				libc.Xfprintf(tls, libc.Xstderr, __ccgo_ts+2924, libc.VaList(bp+168, me, t, *(*uint64_t)(__ccgo_ptr(bp + 32)), v7, v8, libc.Int32FromUint8((*mw_db)(unsafe.Pointer(db)).Fmp_req)))
 			}
 			v16 = uintptr(unsafe.Pointer(&fast_c))
 			{
-				__atomic_load_ptr = v16
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = v16
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v4 = *(*int32)(__ccgo_ptr(bp))
 			}
 			v = v4
@@ -15671,9 +15610,9 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 				}
 				v = v5
 				{
-					__atomic_store_ptr = v16
+					__mw_ap1 = v16
 					*(*int32)(__ccgo_ptr(bp + 4)) = v
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+					libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 				}
 			}
 			v10 = v
@@ -15706,15 +15645,15 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 	for {
 		*(*int32_t)(__ccgo_ptr(bp + 116)) = 0
 		{
-			__atomic_load_ptr8 = sh + 56
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr8, bp+120, int32(memory_order_relaxed))
+			__mw_ap15 = sh + 56
+			libc.X__atomic_loadInt32(tls, __mw_ap15, bp+120, int32(memory_order_relaxed))
 			v7 = *(*int32_t)(__ccgo_ptr(bp + 120))
 		}
 		if v6 = v7 == 0; v6 {
 			{
-				__atomic_compare_exchange_ptr4 = sh + 56
+				__mw_ap16 = sh + 56
 				*(*int32_t)(__ccgo_ptr(bp + 124)) = me
-				v4 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr4, bp+116, bp+124, libc.Int32FromInt32(0), int32(memory_order_acquire), int32(memory_order_relaxed))
+				v4 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap16, bp+116, bp+124, libc.Int32FromInt32(0), int32(memory_order_acquire), int32(memory_order_relaxed))
 			}
 		}
 		if v6 && v4 != 0 {
@@ -15722,24 +15661,24 @@ func Xmw_mp_lock(tls *libc.TLS, db uintptr) {
 		}
 		if spin&uint32(255) == uint32(255) {
 			{
-				__atomic_load_ptr9 = sh + 56
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr9, bp+132, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap17 = sh + 56
+				libc.X__atomic_loadInt32(tls, __mw_ap17, bp+132, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v7 = *(*int32_t)(__ccgo_ptr(bp + 132))
 			}
 			*(*int32_t)(__ccgo_ptr(bp + 128)) = v7
 			if v6 = *(*int32_t)(__ccgo_ptr(bp + 128)) != 0 && *(*int32_t)(__ccgo_ptr(bp + 128)) != me && !(pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp + 128))) != 0); v6 {
 				{
-					__atomic_compare_exchange_ptr5 = sh + 56
+					__mw_ap18 = sh + 56
 					*(*int32_t)(__ccgo_ptr(bp + 136)) = me
-					v4 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr5, bp+128, bp+136, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					v4 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap18, bp+128, bp+136, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 			}
 			if v6 && v4 != 0 {
 				Xmw_shared_repair(tls, db)
 			} // steal from a dead process
 			{
-				__atomic_load_ptr10 = sh + 56
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr10, bp+140, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap19 = sh + 56
+				libc.X__atomic_loadInt32(tls, __mw_ap19, bp+140, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v7 = *(*int32_t)(__ccgo_ptr(bp + 140))
 			}
 			if v7 == me {
@@ -15773,35 +15712,35 @@ var cap_c = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func Xmw_mp_unlock(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, sh, w uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, sh, w uintptr
 	var nt, s, v1 uint64_t
 	var v3 int32
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+0 */ int32_t
-	var _ /* __atomic_store_tmp at bp+16 */ int32_t
-	_, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, nt, s, sh, w, v1, v3
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+0 */ int32_t
+	var _ /* __mw_av at bp+16 */ int32_t
+	_, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, nt, s, sh, w, v1, v3
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_store_ptr = sh + 56
+		__mw_ap = sh + 56
 		*(*int32_t)(__ccgo_ptr(bp)) = libc.Int32FromInt32(0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, int32(memory_order_release))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, int32(memory_order_release))
 	}
 	if mp_ticket_lock(tls) != 0 {
 		{
 			{
-				__atomic_load_ptr = sh + 88
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, int32(memory_order_relaxed))
+				__mw_ap1 = sh + 88
+				libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 			}
-			__atomic_store_ptr1 = sh + 4192 + uintptr(v1%uint64(1024))*4
+			__mw_ap2 = sh + 4192 + uintptr(v1%uint64(1024))*4
 			*(*int32_t)(__ccgo_ptr(bp + 16)) = libc.Int32FromInt32(0)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+16, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap2, bp+16, int32(memory_order_relaxed))
 		} // (the slot of the ticket that is over: a stale pid, dead by now, must not get the ticket 1024 later skipped)
 		s = libc.Uint64FromInt32(libc.Int32FromUint64(libc.X__atomic_fetch_addUint64(tls, sh+88, libc.Uint64FromInt32(libc.Int32FromInt32(1)), int32(memory_order_release))) + int32(1))
 		{
-			__atomic_load_ptr1 = sh + 80
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+24, int32(memory_order_relaxed))
+			__mw_ap3 = sh + 80
+			libc.X__atomic_loadUint64(tls, __mw_ap3, bp+24, int32(memory_order_relaxed))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 		}
 		nt = v1
@@ -15834,18 +15773,18 @@ func Xmw_mp_reap_dead_slots(tls *libc.TLS, db uintptr) {
 func slot_reclaim_dead(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, sh uintptr
 	var i, v3 int32
 	var mark, v2 int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+8 */ int32_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32_t
-	var _ /* __atomic_store_tmp at bp+12 */ int32_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ int64_t
-	var _ /* __atomic_store_tmp at bp+32 */ int32_t
-	var _ /* __atomic_store_tmp at bp+36 */ int32_t
+	var _ /* __mw_ad at bp+8 */ int32_t
+	var _ /* __mw_ar at bp+4 */ int32_t
+	var _ /* __mw_av at bp+12 */ int32_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ int64_t
+	var _ /* __mw_av at bp+32 */ int32_t
+	var _ /* __mw_av at bp+36 */ int32_t
 	var _ /* pid at bp+0 */ int32_t
-	_, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, i, mark, sh, v2, v3
+	_, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, i, mark, sh, v2, v3
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	mark = -(libc.Xgetpid(tls) + int32(1))
 	i = 0
@@ -15854,8 +15793,8 @@ func slot_reclaim_dead(tls *libc.TLS, db uintptr) {
 			break
 		}
 		{
-			__atomic_load_ptr = sh + 39944 + uintptr(i)*32
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = sh + 39944 + uintptr(i)*32
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32_t)(__ccgo_ptr(bp + 4))
 		}
 		*(*int32_t)(__ccgo_ptr(bp)) = v2
@@ -15868,40 +15807,40 @@ func slot_reclaim_dead(tls *libc.TLS, db uintptr) {
 			goto _1
 		} // (a slot being cleaned by a live process is left to it)
 		{
-			__atomic_compare_exchange_ptr = sh + 39944 + uintptr(i)*32
+			__mw_ap1 = sh + 39944 + uintptr(i)*32
 			*(*int32_t)(__ccgo_ptr(bp + 8)) = mark
-			v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap1, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		if !(v3 != 0) {
 			goto _1
 		}
 		if *(*int32_t)(__ccgo_ptr(bp)) > 0 && pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp))) != 0 {
 			{
-				__atomic_store_ptr = sh + 39944 + uintptr(i)*32
+				__mw_ap2 = sh + 39944 + uintptr(i)*32
 				*(*int32_t)(__ccgo_ptr(bp + 12)) = *(*int32_t)(__ccgo_ptr(bp))
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap2, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			goto _1
 		}
 		{
-			__atomic_store_ptr1 = sh + 39944 + uintptr(i)*32 + 8
+			__mw_ap3 = sh + 39944 + uintptr(i)*32 + 8
 			*(*uint64_t)(__ccgo_ptr(bp + 16)) = uint64(^libc.Uint64FromUint64(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr2 = sh + 39944 + uintptr(i)*32 + 16
+			__mw_ap4 = sh + 39944 + uintptr(i)*32 + 16
 			*(*int64_t)(__ccgo_ptr(bp + 24)) = int64(libc.Int32FromInt32(0))
-			libc.X__atomic_storeInt64(tls, __atomic_store_ptr2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt64(tls, __mw_ap4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr3 = sh + 39944 + uintptr(i)*32 + 24
+			__mw_ap5 = sh + 39944 + uintptr(i)*32 + 24
 			*(*int32_t)(__ccgo_ptr(bp + 32)) = libc.Int32FromInt32(0)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr3, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap5, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr4 = sh + 39944 + uintptr(i)*32
+			__mw_ap6 = sh + 39944 + uintptr(i)*32
 			*(*int32_t)(__ccgo_ptr(bp + 36)) = libc.Int32FromInt32(0)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr4, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap6, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		goto _1
 	_1:
@@ -15913,14 +15852,14 @@ func slot_reclaim_dead(tls *libc.TLS, db uintptr) {
 func Xmw_mp_slot_alloc(tls *libc.TLS, db uintptr) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, sh uintptr
 	var i, pass, v3 int32
-	var _ /* __atomic_compare_exchange_tmp at bp+4 */ int32_t
-	var _ /* __atomic_store_tmp at bp+16 */ int64_t
-	var _ /* __atomic_store_tmp at bp+24 */ int32_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
+	var _ /* __mw_ad at bp+4 */ int32_t
+	var _ /* __mw_av at bp+16 */ int64_t
+	var _ /* __mw_av at bp+24 */ int32_t
+	var _ /* __mw_av at bp+8 */ uint64_t
 	var _ /* exp at bp+0 */ int32_t
-	_, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, i, pass, sh, v3
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, i, pass, sh, v3
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	pass = 0
 	for {
@@ -15934,25 +15873,25 @@ func Xmw_mp_slot_alloc(tls *libc.TLS, db uintptr) (r int32) {
 			}
 			*(*int32_t)(__ccgo_ptr(bp)) = 0
 			{
-				__atomic_compare_exchange_ptr = sh + 39944 + uintptr(i)*32
+				__mw_ap = sh + 39944 + uintptr(i)*32
 				*(*int32_t)(__ccgo_ptr(bp + 4)) = libc.Xgetpid(tls)
-				v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp, bp+4, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap, bp, bp+4, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			if v3 != 0 {
 				{
-					__atomic_store_ptr = sh + 39944 + uintptr(i)*32 + 8
+					__mw_ap1 = sh + 39944 + uintptr(i)*32 + 8
 					*(*uint64_t)(__ccgo_ptr(bp + 8)) = uint64(^libc.Uint64FromUint64(0))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				{
-					__atomic_store_ptr1 = sh + 39944 + uintptr(i)*32 + 16
+					__mw_ap2 = sh + 39944 + uintptr(i)*32 + 16
 					*(*int64_t)(__ccgo_ptr(bp + 16)) = int64(libc.Int32FromInt32(0))
-					libc.X__atomic_storeInt64(tls, __atomic_store_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				{
-					__atomic_store_ptr2 = sh + 39944 + uintptr(i)*32 + 24
+					__mw_ap3 = sh + 39944 + uintptr(i)*32 + 24
 					*(*int32_t)(__ccgo_ptr(bp + 24)) = libc.Int32FromInt32(0)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				} // (a slot that a dead process left in a write transaction would make a DDL of another wait the full 2 s)
 				return i
 			}
@@ -15973,28 +15912,28 @@ func Xmw_mp_slot_alloc(tls *libc.TLS, db uintptr) (r int32) {
 func Xmw_mp_slot_free(tls *libc.TLS, db uintptr, slot int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+16 */ int32_t
-	var _ /* __atomic_store_tmp at bp+8 */ int64_t
-	_, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2
+	var __mw_ap, __mw_ap1, __mw_ap2 uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+16 */ int32_t
+	var _ /* __mw_av at bp+8 */ int64_t
+	_, _, _ = __mw_ap, __mw_ap1, __mw_ap2
 	if slot < 0 {
 		return
 	}
 	{
-		__atomic_store_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(slot)*32 + 8
+		__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(slot)*32 + 8
 		*(*uint64_t)(__ccgo_ptr(bp)) = uint64(^libc.Uint64FromUint64(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(slot)*32 + 16
+		__mw_ap1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(slot)*32 + 16
 		*(*int64_t)(__ccgo_ptr(bp + 8)) = int64(libc.Int32FromInt32(0))
-		libc.X__atomic_storeInt64(tls, __atomic_store_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(slot)*32
+		__mw_ap2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr(slot)*32
 		*(*int32_t)(__ccgo_ptr(bp + 16)) = libc.Int32FromInt32(0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
@@ -16006,13 +15945,13 @@ func Xmw_mp_slot_free(tls *libc.TLS, db uintptr, slot int32) {
 func Xmw_mp_snapshot_register(tls *libc.TLS, lane uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_ = __mw_ap
 	{
-		__atomic_store_ptr = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 8
+		__mw_ap = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 8
 		*(*uint64_t)(__ccgo_ptr(bp)) = (*mw_lane)(unsafe.Pointer(lane)).Ftx.Fsnapshot_epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	} // seq_cst
 	__atomic_thread_fence(tls, int32(memory_order_seq_cst))
 }
@@ -16020,18 +15959,18 @@ func Xmw_mp_snapshot_register(tls *libc.TLS, lane uintptr) {
 func Xmw_mp_global_oldest(tls *libc.TLS, db uintptr) (r uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, sh uintptr
 	var i int32
 	var oldest, s, v1 uint64_t
 	var pid, v3 int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32_t
-	_, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, i, oldest, pid, s, sh, v1, v3
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ int32_t
+	_, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, i, oldest, pid, s, sh, v1, v3
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_load_ptr = sh + 16
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = sh + 16
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	oldest = v1
@@ -16041,8 +15980,8 @@ func Xmw_mp_global_oldest(tls *libc.TLS, db uintptr) (r uint64_t) {
 			break
 		}
 		{
-			__atomic_load_ptr1 = sh + 39944 + uintptr(i)*32
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = sh + 39944 + uintptr(i)*32
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*int32_t)(__ccgo_ptr(bp + 8))
 		}
 		pid = v3
@@ -16050,8 +15989,8 @@ func Xmw_mp_global_oldest(tls *libc.TLS, db uintptr) (r uint64_t) {
 			goto _2
 		}
 		{
-			__atomic_load_ptr2 = sh + 39944 + uintptr(i)*32 + 8
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = sh + 39944 + uintptr(i)*32 + 8
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 		s = v1
@@ -16090,29 +16029,29 @@ func Xmw_mp_compaction_unlock(tls *libc.TLS, db uintptr) {
 func Xmw_mp_compaction_target(tls *libc.TLS, db uintptr) (r uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, sh uintptr
+	var __mw_ap, __mw_ap1, sh uintptr
 	var t0, t1, v1 uint64_t
 	var v2 int32
 	var v3 bool
 	var v4 uint64
-	var _ /* __atomic_compare_exchange_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
+	var _ /* __mw_ad at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
 	var _ /* cur at bp+0 */ uint64_t
-	_, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, sh, t0, t1, v1, v2, v3, v4
+	_, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, sh, t0, t1, v1, v2, v3, v4
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	t0 = Xmw_mp_global_oldest(tls, db)
 	{
-		__atomic_load_ptr = sh + 40
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = sh + 40
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	*(*uint64_t)(__ccgo_ptr(bp)) = v1
 	for {
 		if v3 = t0 > *(*uint64_t)(__ccgo_ptr(bp)); v3 {
 			{
-				__atomic_compare_exchange_ptr = sh + 40
+				__mw_ap1 = sh + 40
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = t0
-				v2 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp, bp+16, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v2 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap1, bp, bp+16, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if !(v3 && !(v2 != 0)) {
@@ -16139,20 +16078,20 @@ func Xmw_mp_compaction_target(tls *libc.TLS, db uintptr) (r uint64_t) {
 func Xmw_mp_ddl_begin(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, sh uintptr
 	var busy uint8
 	var i, i1, k, v3 int32
 	var me, pid, v2, v5 int32_t
 	var v4 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+8 */ int32_t
-	var _ /* __atomic_load_tmp at bp+32 */ int32_t
-	var _ /* __atomic_load_tmp at bp+36 */ int32_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32_t
-	var _ /* __atomic_load_tmp at bp+40 */ int32_t
+	var _ /* __mw_ad at bp+8 */ int32_t
+	var _ /* __mw_ar at bp+32 */ int32_t
+	var _ /* __mw_ar at bp+36 */ int32_t
+	var _ /* __mw_ar at bp+4 */ int32_t
+	var _ /* __mw_ar at bp+40 */ int32_t
 	var _ /* cur at bp+0 */ int32_t
 	var _ /* ts at bp+16 */ timespec
 	var _ /* ts at bp+48 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, busy, i, i1, k, me, pid, sh, v2, v3, v4, v5
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, busy, i, i1, k, me, pid, sh, v2, v3, v4, v5
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	me = libc.Xgetpid(tls)
 	i = 0
@@ -16161,8 +16100,8 @@ func Xmw_mp_ddl_begin(tls *libc.TLS, db uintptr) {
 			break
 		}
 		{
-			__atomic_load_ptr = sh + 17264
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = sh + 17264
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32_t)(__ccgo_ptr(bp + 4))
 		} // <= ~2 s
 		*(*int32_t)(__ccgo_ptr(bp)) = v2
@@ -16171,9 +16110,9 @@ func Xmw_mp_ddl_begin(tls *libc.TLS, db uintptr) {
 		}
 		if v4 = *(*int32_t)(__ccgo_ptr(bp)) == 0 || !(pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp))) != 0); v4 {
 			{
-				__atomic_compare_exchange_ptr = sh + 17264
+				__mw_ap1 = sh + 17264
 				*(*int32_t)(__ccgo_ptr(bp + 8)) = me
-				v3 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v3 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap1, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if v4 && v3 != 0 {
@@ -16189,8 +16128,8 @@ func Xmw_mp_ddl_begin(tls *libc.TLS, db uintptr) {
 		i = i + 1
 	}
 	{
-		__atomic_load_ptr1 = sh + 17264
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = sh + 17264
+		libc.X__atomic_loadInt32(tls, __mw_ap2, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*int32_t)(__ccgo_ptr(bp + 32))
 	}
 	if v2 != me {
@@ -16208,15 +16147,15 @@ func Xmw_mp_ddl_begin(tls *libc.TLS, db uintptr) {
 				break
 			}
 			{
-				__atomic_load_ptr2 = sh + 39944 + uintptr(k)*32
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap3 = sh + 39944 + uintptr(k)*32
+				libc.X__atomic_loadInt32(tls, __mw_ap3, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v2 = *(*int32_t)(__ccgo_ptr(bp + 36))
 			}
 			pid = v2
 			if v4 = pid > 0 && pid != me; v4 {
 				{
-					__atomic_load_ptr3 = sh + 39944 + uintptr(k)*32 + 24
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap4 = sh + 39944 + uintptr(k)*32 + 24
+					libc.X__atomic_loadInt32(tls, __mw_ap4, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v5 = *(*int32_t)(__ccgo_ptr(bp + 40))
 				}
 			}
@@ -16245,16 +16184,16 @@ func Xmw_mp_ddl_begin(tls *libc.TLS, db uintptr) {
 func Xmw_mp_ddl_end(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_compare_exchange_ptr uintptr
+	var __mw_ap uintptr
 	var v1 int32
-	var _ /* __atomic_compare_exchange_tmp at bp+4 */ int32_t
+	var _ /* __mw_ad at bp+4 */ int32_t
 	var _ /* me at bp+0 */ int32_t
-	_, _ = __atomic_compare_exchange_ptr, v1
+	_, _ = __mw_ap, v1
 	*(*int32_t)(__ccgo_ptr(bp)) = libc.Xgetpid(tls)
 	{
-		__atomic_compare_exchange_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 17264
+		__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 17264
 		*(*int32_t)(__ccgo_ptr(bp + 4)) = libc.Int32FromInt32(0)
-		v1 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp, bp+4, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v1 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap, bp, bp+4, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	_ = v1
 }
@@ -16262,13 +16201,13 @@ func Xmw_mp_ddl_end(tls *libc.TLS, db uintptr) {
 func Xmw_mp_ddl_blocked(tls *libc.TLS, db uintptr) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var cur, v1 int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32_t
-	_, _, _ = __atomic_load_ptr, cur, v1
+	var _ /* __mw_ar at bp+0 */ int32_t
+	_, _, _ = __mw_ap, cur, v1
 	{
-		__atomic_load_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 17264
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 17264
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*int32_t)(__ccgo_ptr(bp))
 	}
 	cur = v1
@@ -16278,20 +16217,20 @@ func Xmw_mp_ddl_blocked(tls *libc.TLS, db uintptr) (r uint8) {
 func Xmw_mp_writing(tls *libc.TLS, lane uintptr, on uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
+	var __mw_ap uintptr
 	var v1 int32
-	var _ /* __atomic_store_tmp at bp+0 */ int32_t
-	_, _ = __atomic_store_ptr, v1
+	var _ /* __mw_av at bp+0 */ int32_t
+	_, _ = __mw_ap, v1
 	if (*mw_lane)(unsafe.Pointer(lane)).Fmp_slot >= 0 {
 		{
-			__atomic_store_ptr = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 24
+			__mw_ap = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 24
 			if on != 0 {
 				v1 = int32(1)
 			} else {
 				v1 = 0
 			}
 			*(*int32_t)(__ccgo_ptr(bp)) = v1
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 }
@@ -16306,14 +16245,14 @@ func Xmw_mp_writing(tls *libc.TLS, lane uintptr, on uint8) {
 func mp_ncpu(tls *libc.TLS) (r int64) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr uintptr
+	var __mw_ap, __mw_ap1 uintptr
 	var n, v1 int64
-	var _ /* __atomic_load_tmp at bp+0 */ int64
-	var _ /* __atomic_store_tmp at bp+8 */ int64
-	_, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, n, v1
+	var _ /* __mw_ar at bp+0 */ int64
+	var _ /* __mw_av at bp+8 */ int64
+	_, _, _, _ = __mw_ap, __mw_ap1, n, v1
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&ncpu))
-		libc.X__atomic_loadInt64(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&ncpu))
+		libc.X__atomic_loadInt64(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*int64)(__ccgo_ptr(bp))
 	}
 	n = v1
@@ -16323,9 +16262,9 @@ func mp_ncpu(tls *libc.TLS) (r int64) {
 			n = int64(1)
 		}
 		{
-			__atomic_store_ptr = uintptr(unsafe.Pointer(&ncpu))
+			__mw_ap1 = uintptr(unsafe.Pointer(&ncpu))
 			*(*int64)(__ccgo_ptr(bp + 8)) = n
-			libc.X__atomic_storeInt64(tls, __atomic_store_ptr, bp+8, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt64(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 		}
 	}
 	return n
@@ -16337,12 +16276,12 @@ var ncpu int64
 func mp_admit_cap(tls *libc.TLS, nprocs int32) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v5 uintptr
+	var __mw_ap, __mw_ap1, e, v5 uintptr
 	var big, small, v, v1, v10, v6, v7, v8 int32
 	var n, v11, v2, v3, v4 int64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, big, e, n, small, v, v1, v11, v10, v2, v3, v4, v5, v6, v7, v8
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, big, e, n, small, v, v1, v11, v10, v2, v3, v4, v5, v6, v7, v8
 	n = mp_ncpu(tls)
 	if n*int64(2) < int64(2) {
 		v11 = int64(2)
@@ -16368,8 +16307,8 @@ func mp_admit_cap(tls *libc.TLS, nprocs int32) (r int32) {
 	small = int32(v3)
 	v5 = uintptr(unsafe.Pointer(&c8))
 	{
-		__atomic_load_ptr = v5
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v5
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v6 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v6
@@ -16382,9 +16321,9 @@ func mp_admit_cap(tls *libc.TLS, nprocs int32) (r int32) {
 		}
 		v = v7
 		{
-			__atomic_store_ptr = v5
+			__mw_ap1 = v5
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v8 = v
@@ -16413,26 +16352,26 @@ var c8 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func adm_raise(tls *libc.TLS, a uintptr, v uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr uintptr
+	var __mw_ap, __mw_ap1 uintptr
 	var v1 uint64_t
 	var v2 int32
 	var v3 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
+	var _ /* __mw_ad at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
 	var _ /* cur at bp+0 */ uint64_t
-	_, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, v1, v2, v3
+	_, _, _, _, _ = __mw_ap, __mw_ap1, v1, v2, v3
 	{
-		__atomic_load_ptr = a
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = a
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	*(*uint64_t)(__ccgo_ptr(bp)) = v1
 	for {
 		if v3 = *(*uint64_t)(__ccgo_ptr(bp)) < v; v3 {
 			{
-				__atomic_compare_exchange_ptr = a
+				__mw_ap1 = a
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = v
-				v2 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp, bp+16, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v2 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap1, bp, bp+16, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if !(v3 && !(v2 != 0)) {
@@ -16449,15 +16388,15 @@ func adm_raise(tls *libc.TLS, a uintptr, v uint64_t) {
 func admit_wait_ns(tls *libc.TLS) (r int64) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v1 uintptr
+	var __mw_ap, __mw_ap1, e, v1 uintptr
 	var v, v2, v3, v4 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, v, v1, v2, v3, v4
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, v, v1, v2, v3, v4
 	v1 = uintptr(unsafe.Pointer(&c9))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -16470,9 +16409,9 @@ func admit_wait_ns(tls *libc.TLS) (r int64) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -16502,40 +16441,40 @@ func adm_wake_head(tls *libc.TLS, sh uintptr, h uint64_t) {
 func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 	bp := tls.Alloc(208)
 	defer tls.Free(208)
-	var __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, db, e, sh, v3 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, db, e, sh, v3 uintptr
 	var adm, ahead, t, tadm0, v14 uint64_t
 	var cap1, from, i, i1, i2, n, v, v1, v7, v8 int32
 	var me, pid1, v5 int32_t
 	var timeout_us1, w, v2 uint32_t
 	var v11 uint64
 	var v19 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+132 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+80 */ int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+112 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+120 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+128 */ int32_t
-	var _ /* __atomic_load_tmp at bp+136 */ int32_t
-	var _ /* __atomic_load_tmp at bp+24 */ int32
-	var _ /* __atomic_load_tmp at bp+28 */ int32_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+64 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+76 */ int32_t
-	var _ /* __atomic_load_tmp at bp+88 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+32 */ int32
-	var _ /* __atomic_store_tmp at bp+36 */ int32_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
+	var _ /* __mw_ad at bp+132 */ int32_t
+	var _ /* __mw_ad at bp+80 */ int32_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+112 */ uint64_t
+	var _ /* __mw_ar at bp+120 */ uint32_t
+	var _ /* __mw_ar at bp+128 */ int32_t
+	var _ /* __mw_ar at bp+136 */ int32_t
+	var _ /* __mw_ar at bp+24 */ int32
+	var _ /* __mw_ar at bp+28 */ int32_t
+	var _ /* __mw_ar at bp+56 */ uint32_t
+	var _ /* __mw_ar at bp+64 */ uint64_t
+	var _ /* __mw_ar at bp+76 */ int32_t
+	var _ /* __mw_ar at bp+88 */ uint64_t
+	var _ /* __mw_av at bp+32 */ int32
+	var _ /* __mw_av at bp+36 */ int32_t
+	var _ /* __mw_av at bp+4 */ int32
 	var _ /* exp at bp+72 */ int32_t
 	var _ /* now at bp+96 */ timespec
 	var _ /* pid at bp+124 */ int32_t
 	var _ /* t0 at bp+40 */ timespec
 	var _ /* ts at bp+8 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, adm, ahead, cap1, db, e, from, i, i1, i2, me, n, pid1, sh, t, tadm0, timeout_us1, v, w, v1, v11, v14, v19, v2, v3, v5, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, adm, ahead, cap1, db, e, from, i, i1, i2, me, n, pid1, sh, t, tadm0, timeout_us1, v, w, v1, v11, v14, v19, v2, v3, v5, v7, v8
 	db = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_load_ptr1 = db + 3292
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+24, int32(memory_order_relaxed))
+		__mw_ap2 = db + 3292
+		libc.X__atomic_loadInt32(tls, __mw_ap2, bp+24, int32(memory_order_relaxed))
 		v1 = *(*int32)(__ccgo_ptr(bp + 24))
 	}
 	cap1 = mp_admit_cap(tls, v1)
@@ -16553,8 +16492,8 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 				break
 			}
 			{
-				__atomic_load_ptr2 = sh + 23560 + uintptr(i)*16
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+28, int32(memory_order_relaxed))
+				__mw_ap3 = sh + 23560 + uintptr(i)*16
+				libc.X__atomic_loadInt32(tls, __mw_ap3, bp+28, int32(memory_order_relaxed))
 				v5 = *(*int32_t)(__ccgo_ptr(bp + 28))
 			}
 			if v5 > 0 {
@@ -16567,8 +16506,8 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 		}
 		v3 = uintptr(unsafe.Pointer(&from_c))
 		{
-			__atomic_load_ptr = v3
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = v3
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v1 = *(*int32)(__ccgo_ptr(bp))
 		}
 		v = v1
@@ -16581,9 +16520,9 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 			}
 			v = v7
 			{
-				__atomic_store_ptr = v3
+				__mw_ap1 = v3
 				*(*int32)(__ccgo_ptr(bp + 4)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			}
 		}
 		v8 = v
@@ -16591,9 +16530,9 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 	_10:
 		from = v8 // (below ~1.5 processes per core admission costs 10% and gains nothing)
 		{
-			__atomic_store_ptr1 = db + 3292
+			__mw_ap4 = db + 3292
 			*(*int32)(__ccgo_ptr(bp + 32)) = n
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+32, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap4, bp+32, int32(memory_order_relaxed))
 		}
 		(*mw_lane)(unsafe.Pointer(lane)).Fadm_crowded = libc.BoolUint8(n > cap1 && n > from)
 	}
@@ -16605,9 +16544,9 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 	me = libc.Xgetpid(tls)
 	t = libc.X__atomic_fetch_addUint64(tls, sh+8288, libc.Uint64FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	{
-		__atomic_store_ptr2 = sh + 12400 + uintptr(t%uint64(1024))*4
+		__mw_ap5 = sh + 12400 + uintptr(t%uint64(1024))*4
 		*(*int32_t)(__ccgo_ptr(bp + 36)) = me
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap5, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if Xmw_timing_on != 0 {
 		v11 = Xmw_stage_now(tls)
@@ -16618,14 +16557,14 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 	libc.Xclock_gettime(tls, int32(CLOCK_MONOTONIC), bp+40)
 	for {
 		{
-			__atomic_load_ptr3 = sh + 8304 + uintptr(t%uint64(1024))*4
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+56, int32(memory_order_acquire))
+			__mw_ap6 = sh + 8304 + uintptr(t%uint64(1024))*4
+			libc.X__atomic_loadUint32(tls, __mw_ap6, bp+56, int32(memory_order_acquire))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 56))
 		}
 		w = v2
 		{
-			__atomic_load_ptr4 = sh + 8296
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+64, int32(memory_order_acquire))
+			__mw_ap7 = sh + 8296
+			libc.X__atomic_loadUint64(tls, __mw_ap7, bp+64, int32(memory_order_acquire))
 			v14 = *(*uint64_t)(__ccgo_ptr(bp + 64))
 		} // (sampled before the conditions are checked: a wake in between is not lost)
 		adm = v14
@@ -16643,23 +16582,23 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 				}
 				*(*int32_t)(__ccgo_ptr(bp + 72)) = 0
 				{
-					__atomic_load_ptr5 = sh + 17008 + uintptr(i1)*4
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr5, bp+76, int32(memory_order_relaxed))
+					__mw_ap8 = sh + 17008 + uintptr(i1)*4
+					libc.X__atomic_loadInt32(tls, __mw_ap8, bp+76, int32(memory_order_relaxed))
 					v5 = *(*int32_t)(__ccgo_ptr(bp + 76))
 				}
 				if v19 = v5 == 0; v19 {
 					{
-						__atomic_compare_exchange_ptr = sh + 17008 + uintptr(i1)*4
+						__mw_ap9 = sh + 17008 + uintptr(i1)*4
 						*(*int32_t)(__ccgo_ptr(bp + 80)) = me
-						v1 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+72, bp+80, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						v1 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap9, bp+72, bp+80, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					}
 				}
 				if v19 && v1 != 0 {
 					adm_raise(tls, sh+8296, t+uint64(1))
 					(*mw_lane)(unsafe.Pointer(lane)).Fadm_slot = i1
 					{
-						__atomic_load_ptr6 = sh + 8288
-						libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+88, int32(memory_order_relaxed))
+						__mw_ap10 = sh + 8288
+						libc.X__atomic_loadUint64(tls, __mw_ap10, bp+88, int32(memory_order_relaxed))
 						v14 = *(*uint64_t)(__ccgo_ptr(bp + 88))
 					}
 					if v14 > t+uint64(1) {
@@ -16686,8 +16625,8 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 		if ((*(*timespec)(__ccgo_ptr(bp + 96))).Ftv_sec-(*(*timespec)(__ccgo_ptr(bp + 40))).Ftv_sec)*int64(1000000000)+((*(*timespec)(__ccgo_ptr(bp + 96))).Ftv_nsec-(*(*timespec)(__ccgo_ptr(bp + 40))).Ftv_nsec) > admit_wait_ns(tls) { // go ahead without a slot
 			adm_raise(tls, sh+8296, t+uint64(1))
 			{
-				__atomic_load_ptr7 = sh + 8288
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+112, int32(memory_order_relaxed))
+				__mw_ap11 = sh + 8288
+				libc.X__atomic_loadUint64(tls, __mw_ap11, bp+112, int32(memory_order_relaxed))
 				v14 = *(*uint64_t)(__ccgo_ptr(bp + 112))
 			}
 			if v14 > t+uint64(1) {
@@ -16713,8 +16652,8 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 		}
 		libc.Xsyscall(tls, int64(SYS_futex), libc.VaList(bp+152, sh+8304+uintptr(t%uint64(1024))*4, FUTEX_WAIT, w, bp+8, libc.UintptrFromInt32(0), 0))
 		{
-			__atomic_load_ptr8 = sh + 8304 + uintptr(t%uint64(1024))*4
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr8, bp+120, int32(memory_order_acquire))
+			__mw_ap12 = sh + 8304 + uintptr(t%uint64(1024))*4
+			libc.X__atomic_loadUint32(tls, __mw_ap12, bp+120, int32(memory_order_acquire))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 120))
 		}
 		if v2 != w {
@@ -16728,16 +16667,16 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 					break
 				}
 				{
-					__atomic_load_ptr9 = sh + 17008 + uintptr(i2)*4
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr9, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap13 = sh + 17008 + uintptr(i2)*4
+					libc.X__atomic_loadInt32(tls, __mw_ap13, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v5 = *(*int32_t)(__ccgo_ptr(bp + 128))
 				}
 				*(*int32_t)(__ccgo_ptr(bp + 124)) = v5
 				if *(*int32_t)(__ccgo_ptr(bp + 124)) > 0 && *(*int32_t)(__ccgo_ptr(bp + 124)) != me && !(pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp + 124))) != 0) {
 					{
-						__atomic_compare_exchange_ptr1 = sh + 17008 + uintptr(i2)*4
+						__mw_ap14 = sh + 17008 + uintptr(i2)*4
 						*(*int32_t)(__ccgo_ptr(bp + 132)) = libc.Int32FromInt32(0)
-						v1 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr1, bp+124, bp+132, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						v1 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap14, bp+124, bp+132, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					}
 					_ = v1
 				}
@@ -16749,8 +16688,8 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 		} else {
 			if ahead < uint64(8) {
 				{
-					__atomic_load_ptr10 = sh + 12400 + uintptr(adm%uint64(1024))*4
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr10, bp+136, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap15 = sh + 12400 + uintptr(adm%uint64(1024))*4
+					libc.X__atomic_loadInt32(tls, __mw_ap15, bp+136, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v5 = *(*int32_t)(__ccgo_ptr(bp + 136))
 				} // near the head: the head waiter may have died
 				pid1 = v5
@@ -16763,7 +16702,6 @@ func Xmw_mp_admit(tls *libc.TLS, lane uintptr) (r int32) {
 		goto _12
 	_12:
 	}
-	return r
 }
 
 var from_c = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
@@ -16771,19 +16709,19 @@ var from_c = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func Xmw_mp_admit_release(tls *libc.TLS, lane uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_store_ptr, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, sh uintptr
 	var ad, adm, tk, v4, v5 uint64_t
 	var busy, cap1, i, v1 int32
 	var v3 int32_t
 	var v6 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32_t
-	var _ /* __atomic_load_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ int32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_store_ptr, ad, adm, busy, cap1, i, sh, tk, v1, v3, v4, v5, v6
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32_t
+	var _ /* __mw_ar at bp+40 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+24 */ int32_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, ad, adm, busy, cap1, i, sh, tk, v1, v3, v4, v5, v6
 	if (*mw_lane)(unsafe.Pointer(lane)).Fadm_slot < 0 {
 		return
 	}
@@ -16793,8 +16731,8 @@ func Xmw_mp_admit_release(tls *libc.TLS, lane uintptr) {
 	if Xmw_timing_on != 0 {
 		busy = 0
 		{
-			__atomic_load_ptr = (*mw_lane)(unsafe.Pointer(lane)).Fdb + 3292
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = (*mw_lane)(unsafe.Pointer(lane)).Fdb + 3292
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp))
 		}
 		cap1 = mp_admit_cap(tls, v1)
@@ -16804,8 +16742,8 @@ func Xmw_mp_admit_release(tls *libc.TLS, lane uintptr) {
 				break
 			}
 			{
-				__atomic_load_ptr1 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 17008 + uintptr(i)*4
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 17008 + uintptr(i)*4
+				libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*int32_t)(__ccgo_ptr(bp + 4))
 			}
 			if v3 != 0 {
@@ -16819,14 +16757,14 @@ func Xmw_mp_admit_release(tls *libc.TLS, lane uintptr) {
 		Xmw_count_add(tls, int32(MW_C_ADM_BUSY), libc.Uint64FromInt32(busy))
 		Xmw_count_add(tls, int32(MW_C_ADM_SAMPLES), uint64(1))
 		{
-			__atomic_load_ptr2 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 8288
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 8288
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v4 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 		tk = v4
 		{
-			__atomic_load_ptr3 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 8296
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap3 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 8296
+			libc.X__atomic_loadUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v5 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 		ad = v5
@@ -16838,21 +16776,21 @@ func Xmw_mp_admit_release(tls *libc.TLS, lane uintptr) {
 		Xmw_count_add(tls, int32(MW_C_ADM_WAITERS), v6)
 	}
 	{
-		__atomic_store_ptr = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 17008 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fadm_slot)*4
+		__mw_ap4 = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm + 17008 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fadm_slot)*4
 		*(*int32_t)(__ccgo_ptr(bp + 24)) = libc.Int32FromInt32(0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+24, int32(memory_order_release))
+		libc.X__atomic_storeInt32(tls, __mw_ap4, bp+24, int32(memory_order_release))
 	}
 	(*mw_lane)(unsafe.Pointer(lane)).Fadm_slot = -int32(1)
 	sh = (*mw_db)(unsafe.Pointer((*mw_lane)(unsafe.Pointer(lane)).Fdb)).Fshm
 	{
-		__atomic_load_ptr4 = sh + 8296
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap5 = sh + 8296
+		libc.X__atomic_loadUint64(tls, __mw_ap5, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v4 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 	}
 	adm = v4
 	{
-		__atomic_load_ptr5 = sh + 8288
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap6 = sh + 8288
+		libc.X__atomic_loadUint64(tls, __mw_ap6, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v5 = *(*uint64_t)(__ccgo_ptr(bp + 40))
 	}
 	if v5 > adm {
@@ -16942,11 +16880,11 @@ func Xmw_store_create_light(tls *libc.TLS, pgsz int32, base_dbsize uint32_t) (r 
 func Xmw_store_free(tls *libc.TLS, st uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, blk, v2 uintptr
+	var __mw_ap, blk, v2 uintptr
 	var b, i uint32_t
 	var i1, j int32
-	var _ /* __atomic_load_tmp at bp+0 */ uintptr
-	_, _, _, _, _, _, _ = __atomic_load_ptr, b, blk, i, i1, j, v2
+	var _ /* __mw_ar at bp+0 */ uintptr
+	_, _, _, _, _, _, _ = __mw_ap, b, blk, i, i1, j, v2
 	if !(st != 0) {
 		return
 	}
@@ -16956,8 +16894,8 @@ func Xmw_store_free(tls *libc.TLS, st uintptr) {
 			break
 		}
 		{
-			__atomic_load_ptr = (*mw_store)(unsafe.Pointer(st)).Fdir + uintptr(b)*8
-			__atomic_loadUintptr(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = (*mw_store)(unsafe.Pointer(st)).Fdir + uintptr(b)*8
+			__atomic_loadUintptr(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uintptr)(__ccgo_ptr(bp))
 		}
 		blk = v2
@@ -17027,25 +16965,25 @@ func cmp_pg(tls *libc.TLS, a uintptr, b uintptr) (r int32) {
 func mw_debug_on(tls *libc.TLS) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var v, v2 int32
 	var v3 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, v, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, v, v1, v2, v3
 	v1 = uintptr(unsafe.Pointer(&c10))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+2864) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v3 = libc.BoolUint8(v != 0)
@@ -17067,20 +17005,20 @@ func stripe_of(tls *libc.TLS, st uintptr, pgno uint32_t) (r uintptr) {
 func chain_get(tls *libc.TLS, st uintptr, pgno uint32_t, create uint8) (r uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, blk, nb, v1 uintptr
+	var __mw_ap, __mw_ap1, blk, nb, v1 uintptr
 	var b uint32_t
 	var v2 int32
-	var _ /* __atomic_compare_exchange_tmp at bp+16 */ uintptr
-	var _ /* __atomic_load_tmp at bp+0 */ uintptr
+	var _ /* __mw_ad at bp+16 */ uintptr
+	var _ /* __mw_ar at bp+0 */ uintptr
 	var _ /* expected at bp+8 */ uintptr
-	_, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, b, blk, nb, v1, v2
+	_, _, _, _, _, _, _ = __mw_ap, __mw_ap1, b, blk, nb, v1, v2
 	b = pgno >> int32(MW_CHAIN_BLOCK_BITS)
 	if b >= libc.Uint32FromUint32(1)<<libc.Int32FromInt32(20) {
 		return libc.UintptrFromInt32(0)
 	}
 	{
-		__atomic_load_ptr = (*mw_store)(unsafe.Pointer(st)).Fdir + uintptr(b)*8
-		__atomic_loadUintptr(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = (*mw_store)(unsafe.Pointer(st)).Fdir + uintptr(b)*8
+		__atomic_loadUintptr(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uintptr)(__ccgo_ptr(bp))
 	}
 	blk = v1
@@ -17094,9 +17032,9 @@ func chain_get(tls *libc.TLS, st uintptr, pgno uint32_t, create uint8) (r uintpt
 		}
 		*(*uintptr)(__ccgo_ptr(bp + 8)) = libc.UintptrFromInt32(0)
 		{
-			__atomic_compare_exchange_ptr = (*mw_store)(unsafe.Pointer(st)).Fdir + uintptr(b)*8
+			__mw_ap1 = (*mw_store)(unsafe.Pointer(st)).Fdir + uintptr(b)*8
 			*(*uintptr)(__ccgo_ptr(bp + 16)) = nb
-			v2 = __atomic_compare_exchangeUintptr(tls, __atomic_compare_exchange_ptr, bp+8, bp+16, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v2 = __atomic_compare_exchangeUintptr(tls, __mw_ap1, bp+8, bp+16, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		if !(v2 != 0) {
 			libc.Xfree(tls, nb)
@@ -17209,17 +17147,17 @@ _2:
 func Xmw_store_cache_base(tls *libc.TLS, st uintptr, pgno uint32_t, image uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, c, copy1, mu, v2 uintptr
+	var __mw_ap, c, copy1, mu, v2 uintptr
 	var i uint32
 	var t, t0, v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _, _, _, _, _, _, _, _ = __atomic_load_ptr, c, copy1, i, mu, t, t0, v1, v2
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _, _, _, _, _, _, _, _ = __mw_ap, c, copy1, i, mu, t, t0, v1, v2
 	if (*mw_store)(unsafe.Pointer(st)).Fshared_db != 0 {
 		return
 	} // (shared mode: no private copies of anything)
 	{
-		__atomic_load_ptr = st + 39112
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = st + 39112
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	if v1+libc.Uint64FromInt32((*mw_store)(unsafe.Pointer(st)).Fpgsz) > (*mw_store)(unsafe.Pointer(st)).Fbase_limit {
@@ -17279,65 +17217,65 @@ _3:
 func size_note(tls *libc.TLS, st uintptr, epoch uint64_t, size uint32_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2 uintptr
 	var i uint32_t
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint32_t
-	_, _, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, i // (seq_mu held)
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+8 */ uint32_t
+	_, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, i // (seq_mu held)
 	i = uint32(epoch & libc.Uint64FromInt32(libc.Int32FromInt32(MW_SIZE_RING)-libc.Int32FromInt32(1)))
 	// The slot is emptied first: a reader whose snapshot is the epoch that the slot held a ring ago (1024 epochs behind) checks the epoch before and after it reads the size, and with the epoch
 	// still in place it could read the new size between the two. (An epoch that is 0 matches no snapshot.)
 	{
-		__atomic_store_ptr = st + 26696 + uintptr(i)*8
+		__mw_ap = st + 26696 + uintptr(i)*8
 		*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, int32(memory_order_relaxed))
 	}
 	__atomic_thread_fence(tls, int32(memory_order_release))
 	{
-		__atomic_store_ptr1 = st + 34888 + uintptr(i)*4
+		__mw_ap1 = st + 34888 + uintptr(i)*4
 		*(*uint32_t)(__ccgo_ptr(bp + 8)) = size
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+8, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint32(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 	}
 	{
-		__atomic_store_ptr2 = st + 26696 + uintptr(i)*8
+		__mw_ap2 = st + 26696 + uintptr(i)*8
 		*(*uint64_t)(__ccgo_ptr(bp + 16)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+16, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap2, bp+16, int32(memory_order_release))
 	}
 }
 
 func Xmw_store_dbsize(tls *libc.TLS, st uintptr, snap uint64_t) (r uint32_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, v4 uintptr
 	var best, hi, lo, mid int32
 	var i uint32
 	var i1, s, size, v2 uint32_t
 	var t, t0, v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, best, hi, i, i1, lo, mid, s, size, t, t0, v1, v2, v4
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint32_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, best, hi, i, i1, lo, mid, s, size, t, t0, v1, v2, v4
 	if (*mw_store)(unsafe.Pointer(st)).Fshared_db != 0 {
 		return Xmw_shared_dbsize(tls, (*mw_store)(unsafe.Pointer(st)).Fshared_db, snap)
 	}
 	i1 = uint32(snap & libc.Uint64FromInt32(libc.Int32FromInt32(MW_SIZE_RING)-libc.Int32FromInt32(1)))
 	{
-		__atomic_load_ptr = st + 26696 + uintptr(i1)*8
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = st + 26696 + uintptr(i1)*8
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	if v1 == snap {
 		{
-			__atomic_load_ptr1 = st + 34888 + uintptr(i1)*4
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+			__mw_ap1 = st + 34888 + uintptr(i1)*4
+			libc.X__atomic_loadUint32(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 8))
 		} // (lock-free: the slot still describes this epoch)
 		s = v2
 		__atomic_thread_fence(tls, int32(memory_order_acquire))
 		{
-			__atomic_load_ptr2 = st + 26696 + uintptr(i1)*8
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, int32(memory_order_relaxed))
+			__mw_ap2 = st + 26696 + uintptr(i1)*8
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, int32(memory_order_relaxed))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 		if v1 == snap {
@@ -17407,25 +17345,25 @@ _5:
 func Xmw_gate_enter(tls *libc.TLS, db uintptr, lane uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1 uintptr
+	var __mw_ap, __mw_ap1 uintptr
 	var spins uint32
 	var v2 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
 	var _ /* ts at bp+8 */ timespec
-	_, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, spins, v2
+	_, _, _, _ = __mw_ap, __mw_ap1, spins, v2
 	spins = uint32(0)
 	for {
 		{
-			__atomic_load_ptr = db + 724
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = db + 724
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v2 == 0 || lane != 0 && (*mw_db)(unsafe.Pointer(db)).Fgate_owner == lane {
 			libc.X__atomic_fetch_addInt32(tls, db+728, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST)) // (seq_cst: pairs with the closer's store/load order)
 			{
-				__atomic_load_ptr1 = db + 724
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = db + 724
+				libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v2 = *(*int32)(__ccgo_ptr(bp + 4))
 			}
 			if v2 == 0 || lane != 0 && (*mw_db)(unsafe.Pointer(db)).Fgate_owner == lane {
@@ -17455,36 +17393,36 @@ func Xmw_gate_exit(tls *libc.TLS, db uintptr) {
 func Xmw_gate_close(tls *libc.TLS, db uintptr, owner uintptr) {
 	bp := tls.Alloc(112)
 	defer tls.Free(112)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9 uintptr
 	var tg0, v3, v4, v5 uint64_t
 	var warned uint8
 	var v1 int32
 	var v6, v8 bool
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_load_tmp at bp+40 */ int32
-	var _ /* __atomic_load_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+64 */ int32
-	var _ /* __atomic_load_tmp at bp+72 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	var _ /* __atomic_load_tmp at bp+80 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, tg0, warned, v1, v3, v4, v5, v6, v8
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_ar at bp+40 */ int32
+	var _ /* __mw_ar at bp+48 */ uint64_t
+	var _ /* __mw_ar at bp+56 */ uint64_t
+	var _ /* __mw_ar at bp+64 */ int32
+	var _ /* __mw_ar at bp+72 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ int32
+	var _ /* __mw_ar at bp+80 */ uint64_t
+	var _ /* __mw_av at bp+0 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, tg0, warned, v1, v3, v4, v5, v6, v8
 	(*mw_db)(unsafe.Pointer(db)).Fgate_owner = owner
 	{
-		__atomic_store_ptr = db + 724
+		__mw_ap = db + 724
 		*(*int32)(__ccgo_ptr(bp)) = int32(1)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	tg0 = now_ns1(tls)
 	warned = libc.BoolUint8(false1 != 0)
 	for {
 		{
-			__atomic_load_ptr = db + 728
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 728
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 		if !(v1 > 0) {
@@ -17494,8 +17432,8 @@ func Xmw_gate_close(tls *libc.TLS, db uintptr, owner uintptr) {
 		if !(warned != 0) && now_ns1(tls)-tg0 > uint64(3000000000) && mw_debug_on(tls) != 0 {
 			warned = libc.BoolUint8(true1 != 0)
 			{
-				__atomic_load_ptr1 = db + 728
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap2 = db + 728
+				libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*int32)(__ccgo_ptr(bp + 8))
 			}
 			libc.Xfprintf(tls, libc.Xstderr, __ccgo_ts+3062, libc.VaList(bp+96, v1))
@@ -17507,26 +17445,26 @@ func Xmw_gate_close(tls *libc.TLS, db uintptr, owner uintptr) {
 	if !((*mw_db)(unsafe.Pointer(db)).Fmp != 0) && !((*mw_db)(unsafe.Pointer(db)).Fmp_req != 0) && owner != 0 && (*mw_lane)(unsafe.Pointer(owner)).Fspec_on != 0 {
 		for {
 			{
-				__atomic_load_ptr2 = db + 3416
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap3 = db + 3416
+				libc.X__atomic_loadUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 			}
 			if v6 = Xmw_spec_top(tls, db) < v3; v6 {
 				{
-					__atomic_load_ptr3 = db + 48
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap4 = db + 48
+					libc.X__atomic_loadUint64(tls, __mw_ap4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v4 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 				}
 				{
-					__atomic_load_ptr4 = db + 3416
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap5 = db + 3416
+					libc.X__atomic_loadUint64(tls, __mw_ap5, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v5 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 				}
 			}
 			if v8 = v6 && v4 != v5; v8 {
 				{
-					__atomic_load_ptr5 = db + 3408
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr5, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap6 = db + 3408
+					libc.X__atomic_loadInt32(tls, __mw_ap6, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v1 = *(*int32)(__ccgo_ptr(bp + 40))
 				}
 			}
@@ -17541,20 +17479,20 @@ func Xmw_gate_close(tls *libc.TLS, db uintptr, owner uintptr) {
 	for {
 		if v6 = !((*mw_db)(unsafe.Pointer(db)).Fmp_req != 0); v6 {
 			{
-				__atomic_load_ptr6 = db + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap7 = db + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap7, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*uint64_t)(__ccgo_ptr(bp + 48))
 			}
 			{
-				__atomic_load_ptr7 = db + 3416
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap8 = db + 3416
+				libc.X__atomic_loadUint64(tls, __mw_ap8, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v4 = *(*uint64_t)(__ccgo_ptr(bp + 56))
 			}
 		}
 		if v8 = v6 && v3 != v4; v8 {
 			{
-				__atomic_load_ptr8 = db + 3408
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr8, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap9 = db + 3408
+				libc.X__atomic_loadInt32(tls, __mw_ap9, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*int32)(__ccgo_ptr(bp + 64))
 			}
 		}
@@ -17565,13 +17503,13 @@ func Xmw_gate_close(tls *libc.TLS, db uintptr, owner uintptr) {
 		if !(warned != 0) && now_ns1(tls)-tg0 > uint64(3000000000) && mw_debug_on(tls) != 0 {
 			warned = libc.BoolUint8(true1 != 0)
 			{
-				__atomic_load_ptr9 = db + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr9, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap10 = db + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap10, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*uint64_t)(__ccgo_ptr(bp + 72))
 			}
 			{
-				__atomic_load_ptr10 = db + 3416
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr10, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap11 = db + 3416
+				libc.X__atomic_loadUint64(tls, __mw_ap11, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v4 = *(*uint64_t)(__ccgo_ptr(bp + 80))
 			}
 			libc.Xfprintf(tls, libc.Xstderr, __ccgo_ts+3116, libc.VaList(bp+96, v3, v4))
@@ -17583,13 +17521,13 @@ func Xmw_gate_close(tls *libc.TLS, db uintptr, owner uintptr) {
 func Xmw_gate_open(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ int32
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ int32
+	_ = __mw_ap
 	{
-		__atomic_store_ptr = db + 724
+		__mw_ap = db + 724
 		*(*int32)(__ccgo_ptr(bp)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	(*mw_db)(unsafe.Pointer(db)).Fgate_owner = libc.UintptrFromInt32(0)
 }
@@ -17635,10 +17573,10 @@ type lpush = struct {
 func chain_install_batched(tls *libc.TLS, st uintptr, pgno uint32_t, c uintptr, epoch uint64_t, data uintptr, cand unsafe.Pointer, dirty unsafe.Pointer) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ uint32_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _ = __mw_ap, __mw_ap1
 	if (*mw_chain)(unsafe.Pointer(c)).Fn >= int32(1) && !((*mw_chain)(unsafe.Pointer(c)).Fqueued != 0) {
 		(*mw_chain)(unsafe.Pointer(c)).Fqueued = uint8(1)
 		(*mw_chain)(unsafe.Pointer(c)).Fcand_next = *(*uint32_t)(cand)
@@ -17657,14 +17595,14 @@ func chain_install_batched(tls *libc.TLS, st uintptr, pgno uint32_t, c uintptr, 
 	}
 	if pgno == uint32(1) {
 		{
-			__atomic_store_ptr = st + 39040
+			__mw_ap = st + 39040
 			*(*uint32_t)(__ccgo_ptr(bp)) = uint32(*(*uint8_t)(__ccgo_ptr(data + 40)))<<libc.Int32FromInt32(24) | uint32(*(*uint8_t)(__ccgo_ptr(data + 41)))<<libc.Int32FromInt32(16) | uint32(*(*uint8_t)(__ccgo_ptr(data + 42)))<<libc.Int32FromInt32(8) | uint32(*(*uint8_t)(__ccgo_ptr(data + 43)))
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		}
 		{
-			__atomic_store_ptr1 = st + 39048
+			__mw_ap1 = st + 39048
 			*(*uint64_t)(__ccgo_ptr(bp + 8)) = epoch
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+8, int32(memory_order_release))
+			libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, int32(memory_order_release))
 		}
 	}
 	(*(*mw_pv)(__ccgo_ptr((*mw_chain)(unsafe.Pointer(c)).Fv + uintptr((*mw_chain)(unsafe.Pointer(c)).Fn)*16))).Fepoch = epoch
@@ -17727,10 +17665,10 @@ _2:
 func chain_install(tls *libc.TLS, st uintptr, pgno uint32_t, c uintptr, epoch uint64_t, data uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ uint32_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _ = __mw_ap, __mw_ap1
 	if (*mw_chain)(unsafe.Pointer(c)).Fn >= int32(1) && !((*mw_chain)(unsafe.Pointer(c)).Fqueued != 0) {
 		(*mw_chain)(unsafe.Pointer(c)).Fqueued = uint8(1)
 		libc.Xpthread_mutex_lock(tls, st+39000)
@@ -17747,14 +17685,14 @@ func chain_install(tls *libc.TLS, st uintptr, pgno uint32_t, c uintptr, epoch ui
 	}
 	if pgno == uint32(1) {
 		{
-			__atomic_store_ptr = st + 39040
+			__mw_ap = st + 39040
 			*(*uint32_t)(__ccgo_ptr(bp)) = uint32(*(*uint8_t)(__ccgo_ptr(data + 40)))<<libc.Int32FromInt32(24) | uint32(*(*uint8_t)(__ccgo_ptr(data + 41)))<<libc.Int32FromInt32(16) | uint32(*(*uint8_t)(__ccgo_ptr(data + 42)))<<libc.Int32FromInt32(8) | uint32(*(*uint8_t)(__ccgo_ptr(data + 43)))
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		}
 		{
-			__atomic_store_ptr1 = st + 39048
+			__mw_ap1 = st + 39048
 			*(*uint64_t)(__ccgo_ptr(bp + 8)) = epoch
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+8, int32(memory_order_release))
+			libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, int32(memory_order_release))
 		}
 	}
 	(*(*mw_pv)(__ccgo_ptr((*mw_chain)(unsafe.Pointer(c)).Fv + uintptr((*mw_chain)(unsafe.Pointer(c)).Fn)*16))).Fepoch = epoch
@@ -17894,7 +17832,7 @@ func pub_release(tls *libc.TLS, db uintptr, st uintptr, ss unsafe.Pointer) {
 func publish_impl(tls *libc.TLS, db2 uintptr, lane uintptr, v2 uintptr, pgnos uintptr, images uintptr, n int32, ws_dbsize uint32_t, snap_dbsize uint32_t, sync int32, out_epoch uintptr) (r1 int32) {
 	bp := tls.Alloc(560)
 	defer tls.Free(560)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, __atomic_store_ptr8, __atomic_store_ptr9, c, c1, chains, copies, e, f, oldimg, oldp, p, st, used, v3, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, c, c1, chains, copies, e, f, oldimg, oldp, p, st, used, v3, v4 uintptr
 	var _i, _i1, _i2, cap1, i1, i2, i3, i4, i5, i6, i7, i8, i9, k, k1, mb, ncopied, nused, oi, rc, reserved, us, v, w, v11, v10, v15 int32
 	var adopt, latest1, same, used_built, wrote_p1 uint8
 	var epoch, he, log_end, log_off, m1, p1_prev_head, s0, se, t, t0, ta0, tin0, tl0, ts0, tsq0, tv0, tval0, v1, v21 uint64_t
@@ -17904,27 +17842,27 @@ func publish_impl(tls *libc.TLS, db2 uintptr, lane uintptr, v2 uintptr, pgnos ui
 	var r, us1 float64
 	var v8 uint64
 	var v28 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+472 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+304 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+312 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+320 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+328 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+344 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+352 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+408 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+440 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	var _ /* __atomic_store_tmp at bp+336 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+360 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+368 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+416 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+424 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+432 */ int32
-	var _ /* __atomic_store_tmp at bp+448 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+456 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+480 */ int32
+	var _ /* __mw_ad at bp+472 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+304 */ uint64_t
+	var _ /* __mw_ar at bp+312 */ uint32_t
+	var _ /* __mw_ar at bp+320 */ uint64_t
+	var _ /* __mw_ar at bp+328 */ uint64_t
+	var _ /* __mw_ar at bp+344 */ uint64_t
+	var _ /* __mw_ar at bp+352 */ uint32_t
+	var _ /* __mw_ar at bp+408 */ uint64_t
+	var _ /* __mw_ar at bp+440 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ int32
+	var _ /* __mw_av at bp+336 */ uint64_t
+	var _ /* __mw_av at bp+360 */ uint64_t
+	var _ /* __mw_av at bp+368 */ uint64_t
+	var _ /* __mw_av at bp+4 */ int32
+	var _ /* __mw_av at bp+416 */ uint64_t
+	var _ /* __mw_av at bp+424 */ uint64_t
+	var _ /* __mw_av at bp+432 */ int32
+	var _ /* __mw_av at bp+448 */ uint32_t
+	var _ /* __mw_av at bp+456 */ uint64_t
+	var _ /* __mw_av at bp+480 */ int32
 	var _ /* again at bp+376 */ stripe_set
 	var _ /* ce at bp+464 */ uint64_t
 	var _ /* chains_stack at bp+144 */ [16]uintptr
@@ -17932,13 +17870,13 @@ func publish_impl(tls *libc.TLS, db2 uintptr, lane uintptr, v2 uintptr, pgnos ui
 	var _ /* locked at bp+272 */ stripe_set
 	var _ /* ts at bp+488 */ timespec
 	var _ /* ts at bp+504 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, __atomic_store_ptr8, __atomic_store_ptr9, _i, _i1, _i2, adopt, c, c1, cap1, chains, copies, e, epoch, f, he, i, i1, i2, i3, i4, i5, i6, i7, i8, i9, k, k1, last_size, latest, latest1, lc, ld, log_end, log_off, m1, mb, ncopied, new_dbsize, nused, oi, oldimg, oldp, p, p1_prev_cookie, p1_prev_head, r, rc, reserved, s0, same, se, st, t, t0, ta0, tin0, tl0, ts0, tsq0, tv0, tval0, us, us1, used, used_built, v, v1, w, wrote_p1, v11, v10, v15, v21, v22, v28, v3, v31, v32, v4, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, _i, _i1, _i2, adopt, c, c1, cap1, chains, copies, e, epoch, f, he, i, i1, i2, i3, i4, i5, i6, i7, i8, i9, k, k1, last_size, latest, latest1, lc, ld, log_end, log_off, m1, mb, ncopied, new_dbsize, nused, oi, oldimg, oldp, p, p1_prev_cookie, p1_prev_head, r, rc, reserved, s0, same, se, st, t, t0, ta0, tin0, tl0, ts0, tsq0, tv0, tval0, us, us1, used, used_built, v, v1, w, wrote_p1, v11, v10, v15, v21, v22, v28, v3, v31, v32, v4, v8
 	st = (*mw_db)(unsafe.Pointer(db2)).Fstore
 	rc = SQLITE_OK
 	adopt = libc.BoolUint8(v2 != 0 && (*mw_validate)(unsafe.Pointer(v2)).Fadopt_images != 0) // the caller hands over its images (individually malloc'ed): they become the store's copies, or are freed
 	{
-		__atomic_load_ptr1 = db2 + 3408
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = db2 + 3408
+		libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v11 = *(*int32)(__ccgo_ptr(bp + 8))
 	}
 	if v11 != 0 {
@@ -18197,14 +18135,14 @@ func publish_impl(tls *libc.TLS, db2 uintptr, lane uintptr, v2 uintptr, pgnos ui
 		if rc == SQLITE_OK && (*mw_validate)(unsafe.Pointer(v2)).Fcheck_cookie != 0 {
 			// (page 1's chain is not read here: its stripe is not necessarily held, and a publisher installing page 1, or the GC, reallocates or shifts it)
 			{
-				__atomic_load_ptr2 = st + 39048
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+304, int32(memory_order_acquire))
+				__mw_ap3 = st + 39048
+				libc.X__atomic_loadUint64(tls, __mw_ap3, bp+304, int32(memory_order_acquire))
 				v21 = *(*uint64_t)(__ccgo_ptr(bp + 304))
 			}
 			if v21 > snap_for(tls, v2, uint32(1)) {
 				{
-					__atomic_load_ptr3 = st + 39040
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+312, int32(memory_order_relaxed))
+					__mw_ap4 = st + 39040
+					libc.X__atomic_loadUint32(tls, __mw_ap4, bp+312, int32(memory_order_relaxed))
 					v22 = *(*uint32_t)(__ccgo_ptr(bp + 312))
 				}
 				latest = v22
@@ -18266,8 +18204,8 @@ _25:
 	;
 	if v28 = lane != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fspec != 0; v28 {
 		{
-			__atomic_load_ptr4 = db2 + 11616
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+320, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap5 = db2 + 11616
+			libc.X__atomic_loadUint64(tls, __mw_ap5, bp+320, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v21 = *(*uint64_t)(__ccgo_ptr(bp + 320))
 		}
 	}
@@ -18279,8 +18217,8 @@ _25:
 		goto fail_free
 	}
 	{
-		__atomic_load_ptr5 = db2 + 3416
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+328, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap6 = db2 + 3416
+		libc.X__atomic_loadUint64(tls, __mw_ap6, bp+328, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v21 = *(*uint64_t)(__ccgo_ptr(bp + 328))
 	}
 	epoch = v21 + uint64(1)
@@ -18329,9 +18267,9 @@ _25:
 	(*(*mw_sizerec)(__ccgo_ptr((*mw_store)(unsafe.Pointer(st)).Fsizes + uintptr((*mw_store)(unsafe.Pointer(st)).Fnsizes)*24))).Flog_off = log_off
 	(*mw_store)(unsafe.Pointer(st)).Fnsizes = (*mw_store)(unsafe.Pointer(st)).Fnsizes + 1
 	{
-		__atomic_store_ptr1 = db2 + 3416
+		__mw_ap7 = db2 + 3416
 		*(*uint64_t)(__ccgo_ptr(bp + 336)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+336, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap7, bp+336, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	} // assigned; NOT visible yet (db->epoch is untouched)
 	libc.Xpthread_mutex_unlock(tls, st+26640)
 	if lane != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fholds_reloc != 0 {
@@ -18346,15 +18284,15 @@ _25:
 	}
 	tin0 = v8
 	{
-		__atomic_load_ptr6 = st + 39048
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+344, int32(memory_order_acquire))
+		__mw_ap8 = st + 39048
+		libc.X__atomic_loadUint64(tls, __mw_ap8, bp+344, int32(memory_order_acquire))
 		v21 = *(*uint64_t)(__ccgo_ptr(bp + 344))
 	}
 	// (what the install changes outside the chains, for the case that the record cannot be written and the commit is taken back: the head of page 1 and its cookie are the ones the next commits validate against)
 	p1_prev_head = v21
 	{
-		__atomic_load_ptr7 = st + 39040
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr7, bp+352, int32(memory_order_relaxed))
+		__mw_ap9 = st + 39040
+		libc.X__atomic_loadUint32(tls, __mw_ap9, bp+352, int32(memory_order_relaxed))
 		v22 = *(*uint32_t)(__ccgo_ptr(bp + 352))
 	}
 	p1_prev_cookie = v22
@@ -18395,9 +18333,9 @@ _25:
 			if *(*uint32_t)(__ccgo_ptr(pgnos + uintptr(i7)*4)) == uint32(1) && (*mw_db)(unsafe.Pointer(db2)).Fp1_cache != 0 {
 				libc.Xmemcpy(tls, (*mw_db)(unsafe.Pointer(db2)).Fp1_cache, *(*uintptr)(__ccgo_ptr(copies + uintptr(i7)*8)), libc.Uint64FromInt32((*mw_store)(unsafe.Pointer(st)).Fpgsz))
 				{
-					__atomic_store_ptr2 = db2 + 288
+					__mw_ap10 = db2 + 288
 					*(*uint64_t)(__ccgo_ptr(bp + 360)) = epoch
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+360, int32(memory_order_release))
+					libc.X__atomic_storeUint64(tls, __mw_ap10, bp+360, int32(memory_order_release))
 				}
 				break
 			}
@@ -18410,9 +18348,9 @@ _25:
 	pub_release(tls, db2, st, __ccgo_ptr(bp+272))
 	if !((*mw_db)(unsafe.Pointer(db2)).Fmp != 0) {
 		{
-			__atomic_store_ptr3 = db2 + 3424 + uintptr(epoch%uint64(MW_SPEC_RING))*8
+			__mw_ap11 = db2 + 3424 + uintptr(epoch%uint64(MW_SPEC_RING))*8
 			*(*uint64_t)(__ccgo_ptr(bp + 368)) = epoch
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+368, int32(memory_order_release))
+			libc.X__atomic_storeUint64(tls, __mw_ap11, bp+368, int32(memory_order_release))
 		} // installed: a speculative snapshot may include it (once the epochs before it are installed too)
 		if lane != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fholds_hot != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fspec_on != 0 {
 			Xmw_lane_turn_release(tls, lane)
@@ -18484,37 +18422,37 @@ _25:
 	_42:
 		;
 		{
-			__atomic_load_ptr8 = db2 + 3416
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr8, bp+408, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap12 = db2 + 3416
+			libc.X__atomic_loadUint64(tls, __mw_ap12, bp+408, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v21 = *(*uint64_t)(__ccgo_ptr(bp + 408))
 		}
 		latest1 = libc.BoolUint8(v21 == epoch && libc.AtomicLoadNUint64(db2+448, libc.Int32FromInt32(__ATOMIC_RELAXED)) == log_off+Xmw_log_record_size(tls, db2, n, uint32(0)))
 		if latest1 != 0 {
 			(*mw_store)(unsafe.Pointer(st)).Fnsizes = (*mw_store)(unsafe.Pointer(st)).Fnsizes - 1
 			{
-				__atomic_store_ptr4 = db2 + 3424 + uintptr(epoch%uint64(MW_SPEC_RING))*8
+				__mw_ap13 = db2 + 3424 + uintptr(epoch%uint64(MW_SPEC_RING))*8
 				*(*uint64_t)(__ccgo_ptr(bp + 416)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr4, bp+416, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap13, bp+416, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			} // (its mark first, then the generation: a snapshot that read the new generation cannot include it)
 			libc.X__atomic_fetch_addUint64(tls, db2+11616, libc.Uint64FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			{
-				__atomic_store_ptr5 = db2 + 3416
+				__mw_ap14 = db2 + 3416
 				*(*uint64_t)(__ccgo_ptr(bp + 424)) = epoch - libc.Uint64FromInt32(1)
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+424, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap14, bp+424, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			libc.AtomicStoreNUint64(db2+448, log_off, libc.Int32FromInt32(__ATOMIC_RELAXED))
 		} else {
 			{
-				__atomic_store_ptr6 = db2 + 3408
+				__mw_ap15 = db2 + 3408
 				*(*int32)(__ccgo_ptr(bp + 432)) = int32(1)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr6, bp+432, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap15, bp+432, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		libc.Xpthread_mutex_unlock(tls, st+26640)
 		v3 = uintptr(unsafe.Pointer(&d3))
 		{
-			__atomic_load_ptr = v3
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = v3
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v11 = *(*int32)(__ccgo_ptr(bp))
 		}
 		v = v11
@@ -18527,9 +18465,9 @@ _25:
 			}
 			v = v10
 			{
-				__atomic_store_ptr = v3
+				__mw_ap1 = v3
 				*(*int32)(__ccgo_ptr(bp + 4)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			}
 		}
 		v15 = v
@@ -18562,28 +18500,28 @@ _25:
 			}
 			if v28 = wrote_p1 != 0; v28 {
 				{
-					__atomic_load_ptr9 = st + 39048
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr9, bp+440, int32(memory_order_acquire))
+					__mw_ap16 = st + 39048
+					libc.X__atomic_loadUint64(tls, __mw_ap16, bp+440, int32(memory_order_acquire))
 					v21 = *(*uint64_t)(__ccgo_ptr(bp + 440))
 				}
 			}
 			if v28 && v21 == epoch { // (page 1 of the commit that never was must not be the head that later commits see, or a relocation would build on it)
 				{
-					__atomic_store_ptr7 = st + 39040
+					__mw_ap17 = st + 39040
 					*(*uint32_t)(__ccgo_ptr(bp + 448)) = p1_prev_cookie
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr7, bp+448, int32(memory_order_relaxed))
+					libc.X__atomic_storeUint32(tls, __mw_ap17, bp+448, int32(memory_order_relaxed))
 				}
 				{
-					__atomic_store_ptr8 = st + 39048
+					__mw_ap18 = st + 39048
 					*(*uint64_t)(__ccgo_ptr(bp + 456)) = p1_prev_head
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr8, bp+456, int32(memory_order_release))
+					libc.X__atomic_storeUint64(tls, __mw_ap18, bp+456, int32(memory_order_release))
 				}
 			}
 			*(*uint64_t)(__ccgo_ptr(bp + 464)) = epoch
 			{
-				__atomic_compare_exchange_ptr = db2 + 288
+				__mw_ap19 = db2 + 288
 				*(*uint64_t)(__ccgo_ptr(bp + 472)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-				v11 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp+464, bp+472, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v11 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap19, bp+464, bp+472, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			_ = v11 // (reloc_mu is not held here: a later relocation may have replaced the image and its epoch, which stay)
 		}
@@ -18613,9 +18551,9 @@ _25:
 		libc.X__atomic_fetch_addUint64(tls, db2+11632, now_ns1(tls)-s0, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		if rc != SQLITE_OK { // outcome uncertain: stop accepting commits
 			{
-				__atomic_store_ptr9 = db2 + 3408
+				__mw_ap20 = db2 + 3408
 				*(*int32)(__ccgo_ptr(bp + 480)) = int32(1)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr9, bp+480, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap20, bp+480, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			Xmw_db_wake_all_visibility(tls, db2)
 			return rc
@@ -18641,8 +18579,8 @@ _25:
 	if v28 = (*mw_db)(unsafe.Pointer(db2)).Flog_max_bytes != 0; v28 {
 		v3 = uintptr(unsafe.Pointer(&ovr1))
 		{
-			__atomic_load_ptr = v3
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = v3
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v11 = *(*int32)(__ccgo_ptr(bp))
 		}
 		v = v11
@@ -18655,9 +18593,9 @@ _25:
 			}
 			v = v10
 			{
-				__atomic_store_ptr = v3
+				__mw_ap1 = v3
 				*(*int32)(__ccgo_ptr(bp + 4)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			}
 		}
 		v15 = v
@@ -18765,7 +18703,6 @@ _25:
 		Xmw_db_gc(tls, db2)
 	}
 	return SQLITE_OK
-	goto fail_free
 fail_free:
 	;
 	i9 = 0
@@ -18809,26 +18746,26 @@ var ovr1 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func admit_cap(tls *libc.TLS) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, e, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, e, v4 uintptr
 	var n, v1 int64
 	var v, v2, v3, v5, v6, v7 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ int64
-	var _ /* __atomic_store_tmp at bp+16 */ int64
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, e, n, v, v1, v2, v3, v4, v5, v6, v7
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+8 */ int64
+	var _ /* __mw_av at bp+16 */ int64
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, e, n, v, v1, v2, v3, v4, v5, v6, v7
 	{
-		__atomic_load_ptr1 = uintptr(unsafe.Pointer(&ncpu1))
-		libc.X__atomic_loadInt64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+		__mw_ap2 = uintptr(unsafe.Pointer(&ncpu1))
+		libc.X__atomic_loadInt64(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 		v1 = *(*int64)(__ccgo_ptr(bp + 8))
 	}
 	n = v1
 	if !(n != 0) {
 		n = libc.Xsysconf(tls, int32(_SC_NPROCESSORS_ONLN))
 		{
-			__atomic_store_ptr1 = uintptr(unsafe.Pointer(&ncpu1))
+			__mw_ap3 = uintptr(unsafe.Pointer(&ncpu1))
 			*(*int64)(__ccgo_ptr(bp + 16)) = n
-			libc.X__atomic_storeInt64(tls, __atomic_store_ptr1, bp+16, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt64(tls, __mw_ap3, bp+16, int32(memory_order_relaxed))
 		}
 	}
 	if n < int64(4) {
@@ -18843,8 +18780,8 @@ func admit_cap(tls *libc.TLS) (r int32) {
 	}
 	v4 = uintptr(unsafe.Pointer(&c11))
 	{
-		__atomic_load_ptr = v4
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v4
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v5 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v5
@@ -18857,9 +18794,9 @@ func admit_cap(tls *libc.TLS) (r int32) {
 		}
 		v = v6
 		{
-			__atomic_store_ptr = v4
+			__mw_ap1 = v4
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v7 = v
@@ -18976,12 +18913,12 @@ func Xmw_db_publish(tls *libc.TLS, db uintptr, lane uintptr, v uintptr, pgnos ui
 func Xmw_db_publish_finish(tls *libc.TLS, db uintptr, lane uintptr, rc int32, my_epoch uint64_t, sync int32) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_store_ptr uintptr
+	var __mw_ap uintptr
 	var s0 uint64_t
 	var v1 int32
-	var _ /* __atomic_store_tmp at bp+16 */ int32
+	var _ /* __mw_av at bp+16 */ int32
 	var _ /* bp at bp+0 */ timespec
-	_, _, _ = __atomic_store_ptr, s0, v1
+	_, _, _ = __mw_ap, s0, v1
 	if lane != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fbp_wait_us != 0 {
 		*(*timespec)(__ccgo_ptr(bp)) = timespec{
 			Ftv_nsec: libc.Int64FromUint32((*mw_lane)(unsafe.Pointer(lane)).Fbp_wait_us) * int64(1000),
@@ -19004,9 +18941,9 @@ func Xmw_db_publish_finish(tls *libc.TLS, db uintptr, lane uintptr, rc int32, my
 			libc.X__atomic_fetch_addUint64(tls, db+11632, now_ns1(tls)-s0, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			if rc != SQLITE_OK {
 				{
-					__atomic_store_ptr = db + 3408
+					__mw_ap = db + 3408
 					*(*int32)(__ccgo_ptr(bp + 16)) = int32(1)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				Xmw_db_wake_all_visibility(tls, db)
 			}
@@ -19280,21 +19217,21 @@ _2:
 func Xmw_db_gc(tls *libc.TLS, db uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, c, def_tail, mu, st, v1 uintptr
+	var __mw_ap, c, def_tail, mu, st, v1 uintptr
 	var compacted, oldest, reclaimed, t, t0, t01 uint64_t
 	var def_head, head, pgno uint32_t
 	var drop, i1, i2, j, si, v7 int32
 	var i uint32
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_store_ptr, c, compacted, def_head, def_tail, drop, head, i, i1, i2, j, mu, oldest, pgno, reclaimed, si, st, t, t0, t01, v1, v7
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, c, compacted, def_head, def_tail, drop, head, i, i1, i2, j, mu, oldest, pgno, reclaimed, si, st, t, t0, t01, v1, v7
 	st = (*mw_db)(unsafe.Pointer(db)).Fstore
 	if !(st != 0) || (*mw_db)(unsafe.Pointer(db)).Fmp_req != 0 {
 		return uint64(0)
 	} // (shared mode: the publisher collects the index, shared_gc)
 	{
-		__atomic_store_ptr = db + 11872
+		__mw_ap = db + 11872
 		*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	t01 = now_ns1(tls)
 	oldest = Xmw_db_oldest_active_snapshot(tls, db)
@@ -19990,7 +19927,6 @@ func val_serial(tls *libc.TLS, v uintptr, data uintptr) (r int32) {
 	default:
 		return 0
 	}
-	return r
 }
 
 func rec_pad(tls *libc.TLS, t uintptr, r unsafe.Pointer, outlen unsafe.Pointer) (r1 uintptr) {
@@ -20906,17 +20842,17 @@ func group_once(tls *libc.TLS, L uintptr, R uintptr, b unsafe.Pointer, n int32) 
 func run_batch(tls *libc.TLS, L uintptr, b unsafe.Pointer, n int32) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var R, __atomic_compare_exchange_ptr, __atomic_load_ptr, db, hl uintptr
+	var R, __mw_ap, __mw_ap1, db, hl uintptr
 	var att, t0, v6 uint64_t
 	var attempt, done, i, i1, i2, i3, lvl, v7 int32
 	var closed uint8
 	var v8 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+64 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint64_t
+	var _ /* __mw_ad at bp+64 */ uint64_t
+	var _ /* __mw_ar at bp+56 */ uint64_t
 	var _ /* lp at bp+40 */ uintptr
 	var _ /* m at bp+48 */ uint64_t
 	var _ /* q at bp+0 */ [40]int8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = R, __atomic_compare_exchange_ptr, __atomic_load_ptr, att, attempt, closed, db, done, hl, i, i1, i2, i3, lvl, t0, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = R, __mw_ap, __mw_ap1, att, attempt, closed, db, done, hl, i, i1, i2, i3, lvl, t0, v6, v7, v8
 	db = (*mw_lane)(unsafe.Pointer(L)).Fdb
 	R = (*mw_lane)(unsafe.Pointer(L)).Frb_state
 	t0 = now_ns2(tls)
@@ -21024,17 +20960,17 @@ func run_batch(tls *libc.TLS, L uintptr, b unsafe.Pointer, n int32) {
 	}
 	att = libc.Uint64FromInt32(attempt) + uint64(1)
 	{
-		__atomic_load_ptr = db + 256
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = db + 256
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v6 = *(*uint64_t)(__ccgo_ptr(bp + 56))
 	}
 	*(*uint64_t)(__ccgo_ptr(bp + 48)) = v6
 	for {
 		if v8 = att > *(*uint64_t)(__ccgo_ptr(bp + 48)); v8 {
 			{
-				__atomic_compare_exchange_ptr = db + 256
+				__mw_ap1 = db + 256
 				*(*uint64_t)(__ccgo_ptr(bp + 64)) = att
-				v7 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp+48, bp+64, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v7 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap1, bp+48, bp+64, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if !(v8 && !(v7 != 0)) {
@@ -21273,31 +21209,31 @@ func Xmw_stage_now(tls *libc.TLS) (r uint64_t) {
 func Xmw_stage_add(tls *libc.TLS, s int32, ns uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr uintptr
+	var __mw_ap, __mw_ap1 uintptr
 	var v1 uint64_t
 	var v2 int32
 	var v3 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
+	var _ /* __mw_ad at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
 	var _ /* m at bp+0 */ uint64_t
-	_, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, v1, v2, v3
+	_, _, _, _, _ = __mw_ap, __mw_ap1, v1, v2, v3
 	libc.X__atomic_fetch_addUint64(tls, uintptr(unsafe.Pointer(&st_ns))+uintptr(s)*8, ns, int32(memory_order_relaxed))
 	libc.X__atomic_fetch_addUint64(tls, uintptr(unsafe.Pointer(&st_n))+uintptr(s)*8, libc.Uint64FromInt32(libc.Int32FromInt32(1)), int32(memory_order_relaxed))
 	if ns >= uint64(500000) {
 		libc.X__atomic_fetch_addUint64(tls, uintptr(unsafe.Pointer(&st_slow))+uintptr(s)*8, libc.Uint64FromInt32(libc.Int32FromInt32(1)), int32(memory_order_relaxed))
 	}
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&st_max)) + uintptr(s)*8
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&st_max)) + uintptr(s)*8
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp+8, int32(memory_order_relaxed))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	*(*uint64_t)(__ccgo_ptr(bp)) = v1
 	for {
 		if v3 = ns > *(*uint64_t)(__ccgo_ptr(bp)); v3 {
 			{
-				__atomic_compare_exchange_ptr = uintptr(unsafe.Pointer(&st_max)) + uintptr(s)*8
+				__mw_ap1 = uintptr(unsafe.Pointer(&st_max)) + uintptr(s)*8
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = ns
-				v2 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp, bp+16, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v2 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap1, bp, bp+16, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if !(v3 && !(v2 != 0)) {
@@ -21962,7 +21898,7 @@ func Xmw_lane_reloc_discard(tls *libc.TLS, lane uintptr) {
 func Xmw_lane_relocate(tls *libc.TLS, lane uintptr, v0 uintptr, pgnos uintptr, imgs uintptr, n int32, ws_dbsize uint32_t, snap_dbsize uint32_t, sync int32, out_epoch uintptr) (r int32) {
 	bp := tls.Alloc(1184)
 	defer tls.Free(1184)
-	var P, __atomic_load_ptr, __atomic_load_ptr1, basei, cf, db, f, latest, mbuf, merged, nim, npg, pre, rch, snap1, st, theirs, v2 uintptr
+	var P, __mw_ap, __mw_ap1, basei, cf, db, f, latest, mbuf, merged, nim, npg, pre, rch, snap1, st, theirs, v2 uintptr
 	var a, attempt, b, br, i1, i11, j, k, k1, k2, k3, ncf, nmerged, nown, pgsz, prc, rc, reserved, result, slot int32
 	var c rctx
 	var ce, ep, t, t0, th0, thp0, tm0, trl0, v10, v11 uint64_t
@@ -21972,14 +21908,14 @@ func Xmw_lane_relocate(tls *libc.TLS, lane uintptr, v0 uintptr, pgnos uintptr, i
 	var v12 bool
 	var v3 uint64
 	var _ /* P0 at bp+0 */ rprep
-	var _ /* __atomic_load_tmp at bp+296 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+304 */ uint64_t
+	var _ /* __mw_ar at bp+296 */ uint64_t
+	var _ /* __mw_ar at bp+304 */ uint64_t
 	var _ /* e_merge at bp+288 */ uint64_t
 	var _ /* eh at bp+1096 */ uint64_t
 	var _ /* own_ep at bp+576 */ [65]uint64_t
 	var _ /* own_pg at bp+312 */ [65]uint32_t
 	var _ /* v at bp+1104 */ mw_validate
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = P, __atomic_load_ptr, __atomic_load_ptr1, a, attempt, b, basei, br, c, ce, cf, ctr, cur, db, delta, delta0, ep, f, growth, i, i1, i11, j, k, k1, k2, k3, latest, mbuf, merged, merged_ok, ncf, new_size, nim, nmerged, nown, npg, pending, pg, pgsz, prc, pre, rc, rch, reserved, result, slot, snap1, snap_dbsize_, st, t, t0, th0, theirs, thp0, tm0, trl0, used_pre, v10, v11, v12, v16, v2, v3
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = P, __mw_ap, __mw_ap1, a, attempt, b, basei, br, c, ce, cf, ctr, cur, db, delta, delta0, ep, f, growth, i, i1, i11, j, k, k1, k2, k3, latest, mbuf, merged, merged_ok, ncf, new_size, nim, nmerged, nown, npg, pending, pg, pgsz, prc, pre, rc, rch, reserved, result, slot, snap1, snap_dbsize_, st, t, t0, th0, theirs, thp0, tm0, trl0, used_pre, v10, v11, v12, v16, v2, v3
 	db = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	st = (*mw_db)(unsafe.Pointer(db)).Fstore
 	pgsz = (*mw_store)(unsafe.Pointer(st)).Fpgsz
@@ -22095,8 +22031,8 @@ func Xmw_lane_relocate(tls *libc.TLS, lane uintptr, v0 uintptr, pgnos uintptr, i
 			v3 = uint64(0)
 		} else {
 			{
-				__atomic_load_ptr = db + 288
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+296, int32(memory_order_acquire))
+				__mw_ap = db + 288
+				libc.X__atomic_loadUint64(tls, __mw_ap, bp+296, int32(memory_order_acquire))
 				v10 = *(*uint64_t)(__ccgo_ptr(bp + 296))
 			}
 			v3 = v10
@@ -22104,8 +22040,8 @@ func Xmw_lane_relocate(tls *libc.TLS, lane uintptr, v0 uintptr, pgnos uintptr, i
 		ce = v3 // (once: the rollback of a publish clears it without reloc_mu)
 		if v12 = !((*mw_db)(unsafe.Pointer(db)).Fmp != 0) && (*mw_db)(unsafe.Pointer(db)).Fp1_cache != 0 && ce != uint64(0); v12 {
 			{
-				__atomic_load_ptr1 = st + 39048
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+304, int32(memory_order_acquire))
+				__mw_ap1 = st + 39048
+				libc.X__atomic_loadUint64(tls, __mw_ap1, bp+304, int32(memory_order_acquire))
 				v11 = *(*uint64_t)(__ccgo_ptr(bp + 304))
 			}
 		}
@@ -22450,7 +22386,6 @@ func page_kind(tls *libc.TLS, pg uintptr, pgno uint32_t) (r int8) {
 	default:
 		return int8('O')
 	}
-	return r
 }
 
 // C documentation
@@ -24247,19 +24182,19 @@ type segmap = struct {
 func first_epoch_set(tls *libc.TLS, sh uintptr, seg uint32_t, epoch uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint32_t
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+8 */ uint32_t
+	_, _ = __mw_ap, __mw_ap1
 	{
-		__atomic_store_ptr = sh + 20400 + uintptr(seg%uint32(256))*8
+		__mw_ap = sh + 20400 + uintptr(seg%uint32(256))*8
 		*(*uint64_t)(__ccgo_ptr(bp)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, int32(memory_order_release))
 	}
 	{
-		__atomic_store_ptr1 = sh + 22448 + uintptr(seg%uint32(256))*4
+		__mw_ap1 = sh + 22448 + uintptr(seg%uint32(256))*4
 		*(*uint32_t)(__ccgo_ptr(bp + 8)) = seg
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+8, int32(memory_order_release))
+		libc.X__atomic_storeUint32(tls, __mw_ap1, bp+8, int32(memory_order_release))
 	}
 }
 
@@ -24362,15 +24297,15 @@ func rec_cksum1(tls *libc.TLS, salt uint64_t, h unsafe.Pointer, body uintptr, n 
 func pwrite_all1(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, p1, v2 uintptr
+	var __mw_ap, p1, v2 uintptr
 	var e, v1, v5, v7, v8 int32
 	var h, v3 size_t
 	var w, w1, v10 ssize_t
 	var v4 off_t
 	var v9 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
 	var _ /* part at bp+8 */ size_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, e, h, p1, w, w1, v1, v10, v2, v3, v4, v5, v7, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, e, h, p1, w, w1, v1, v10, v2, v3, v4, v5, v7, v8, v9
 	p1 = buf
 	for n1 > uint64(0) {
 		v1 = fd1
@@ -24379,8 +24314,8 @@ func pwrite_all1(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (
 		v4 = off1
 		*(*size_t)(__ccgo_ptr(bp + 8)) = uint64(0)
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v8 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v8 != 0 {
@@ -24439,16 +24374,16 @@ func pwrite_all1(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (
 func pread_all1(tls *libc.TLS, fd1 int32, buf uintptr, n1 size_t, off1 off_t) (r1 int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, p1 uintptr
+	var __mw_ap, p1 uintptr
 	var e, v1, v3, v4 int32
 	var r, v5 ssize_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, e, p1, r, v1, v3, v4, v5
+	var _ /* __mw_ar at bp+0 */ int32
+	_, _, _, _, _, _, _, _ = __mw_ap, e, p1, r, v1, v3, v4, v5
 	p1 = buf
 	for n1 > uint64(0) {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v4 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v4 != 0 {
@@ -24515,10 +24450,10 @@ func write_hdr(tls *libc.TLS, sl uintptr, fd int32, base uint64_t) (r int32) {
 func map_drop(tls *libc.TLS, m uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1 // (map_mu held, no users)
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ uint32_t
+	var _ /* __mw_av at bp+4 */ int32
+	_, _ = __mw_ap, __mw_ap1 // (map_mu held, no users)
 	if (*segmap)(unsafe.Pointer(m)).Fbase != 0 {
 		libc.Xmunmap(tls, (*segmap)(unsafe.Pointer(m)).Fbase, (*segmap)(unsafe.Pointer(m)).Flen1)
 	}
@@ -24529,14 +24464,14 @@ func map_drop(tls *libc.TLS, m uintptr) {
 	(*segmap)(unsafe.Pointer(m)).Ffd = -int32(1)
 	(*segmap)(unsafe.Pointer(m)).Flen1 = uint64(0)
 	{
-		__atomic_store_ptr = m
+		__mw_ap = m
 		*(*uint32_t)(__ccgo_ptr(bp)) = libc.Uint32FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr1 = m + 8
+		__mw_ap1 = m + 8
 		*(*int32)(__ccgo_ptr(bp + 4)) = 0
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
@@ -24547,26 +24482,26 @@ const MW_MAP_ERR = 3
 func map_acquire_why(tls *libc.TLS, sl uintptr, seg uint32_t, why unsafe.Pointer) (r uintptr) {
 	bp := tls.Alloc(800)
 	defer tls.Free(800)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, m, p, v18 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, m, p, v18 uintptr
 	var attempt, e, e1, fd1, v3, v6, v9 int32
 	var v4 bool
 	var v2, v5 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+12 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+16 */ int32
-	var _ /* __atomic_load_tmp at bp+20 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+24 */ int32
-	var _ /* __atomic_load_tmp at bp+28 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+36 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	var _ /* __atomic_store_tmp at bp+32 */ int32
-	var _ /* __atomic_store_tmp at bp+40 */ int32
-	var _ /* __atomic_store_tmp at bp+792 */ int32
-	var _ /* __atomic_store_tmp at bp+796 */ uint32_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+12 */ uint32_t
+	var _ /* __mw_ar at bp+16 */ int32
+	var _ /* __mw_ar at bp+20 */ uint32_t
+	var _ /* __mw_ar at bp+24 */ int32
+	var _ /* __mw_ar at bp+28 */ uint32_t
+	var _ /* __mw_ar at bp+36 */ int32
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ int32
+	var _ /* __mw_av at bp+32 */ int32
+	var _ /* __mw_av at bp+40 */ int32
+	var _ /* __mw_av at bp+792 */ int32
+	var _ /* __mw_av at bp+796 */ uint32_t
 	var _ /* path at bp+44 */ [600]int8
 	var _ /* sb at bp+648 */ stat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, attempt, e, e1, fd1, m, p, v18, v2, v3, v4, v5, v6, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, attempt, e, e1, fd1, m, p, v18, v2, v3, v4, v5, v6, v9
 	*(*int32)(why) = 0
 	m = sl + 88 + uintptr(seg%uint32(MW_SEG_MAPS))*40
 	attempt = 0
@@ -24575,28 +24510,28 @@ func map_acquire_why(tls *libc.TLS, sl uintptr, seg uint32_t, why unsafe.Pointer
 			break
 		}
 		{
-			__atomic_load_ptr1 = m
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_acquire))
+			__mw_ap1 = m
+			libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, int32(memory_order_acquire))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 		}
 		if v4 = v2 == seg; v4 {
 			{
-				__atomic_load_ptr2 = m + 8
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap2 = m + 8
+				libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*int32)(__ccgo_ptr(bp + 8))
 			}
 		}
 		if v4 && !(v3 != 0) {
 			libc.X__atomic_fetch_addInt32(tls, m+4, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST)) // seq_cst: before dying is read
 			{
-				__atomic_load_ptr3 = m
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+12, int32(memory_order_acquire))
+				__mw_ap3 = m
+				libc.X__atomic_loadUint32(tls, __mw_ap3, bp+12, int32(memory_order_acquire))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp + 12))
 			}
 			if v4 = v2 == seg; v4 {
 				{
-					__atomic_load_ptr4 = m + 8
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap4 = m + 8
+					libc.X__atomic_loadInt32(tls, __mw_ap4, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v3 = *(*int32)(__ccgo_ptr(bp + 16))
 				}
 			}
@@ -24607,41 +24542,41 @@ func map_acquire_why(tls *libc.TLS, sl uintptr, seg uint32_t, why unsafe.Pointer
 		}
 		libc.Xpthread_mutex_lock(tls, sl+48)
 		{
-			__atomic_load_ptr5 = m
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr5, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap5 = m
+			libc.X__atomic_loadUint32(tls, __mw_ap5, bp+20, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 20))
 		}
 		if v4 = v2 != seg; !v4 {
 			{
-				__atomic_load_ptr6 = m + 8
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr6, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap6 = m + 8
+				libc.X__atomic_loadInt32(tls, __mw_ap6, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*int32)(__ccgo_ptr(bp + 24))
 			}
 		}
 		if v4 || v3 != 0 {
 			{
-				__atomic_load_ptr7 = m
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr7, bp+28, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap7 = m
+				libc.X__atomic_loadUint32(tls, __mw_ap7, bp+28, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v5 = *(*uint32_t)(__ccgo_ptr(bp + 28))
 			}
 			if v5 != uint32(0) {
 				// (dying first, users second, both seq_cst: a reader that counted itself in before sees dying, or we see its count; reading users alone let a reader
 				// slip in between the check and the unmap)
 				{
-					__atomic_store_ptr = m + 8
+					__mw_ap8 = m + 8
 					*(*int32)(__ccgo_ptr(bp + 32)) = int32(1)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap8, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				{
-					__atomic_load_ptr8 = m + 4
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr8, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap9 = m + 4
+					libc.X__atomic_loadInt32(tls, __mw_ap9, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v3 = *(*int32)(__ccgo_ptr(bp + 36))
 				}
 				if v3 != 0 {
 					{
-						__atomic_store_ptr1 = m + 8
+						__mw_ap10 = m + 8
 						*(*int32)(__ccgo_ptr(bp + 40)) = 0
-						libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						libc.X__atomic_storeInt32(tls, __mw_ap10, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					}
 					libc.Xpthread_mutex_unlock(tls, sl+48)
 					*(*int32)(why) = int32(MW_MAP_BUSY)
@@ -24675,8 +24610,8 @@ func map_acquire_why(tls *libc.TLS, sl uintptr, seg uint32_t, why unsafe.Pointer
 				return libc.UintptrFromInt32(0)
 			}
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v9 = *(*int32)(__ccgo_ptr(bp))
 			}
 			if v9 != 0 {
@@ -24707,14 +24642,14 @@ func map_acquire_why(tls *libc.TLS, sl uintptr, seg uint32_t, why unsafe.Pointer
 			(*segmap)(unsafe.Pointer(m)).Flen1 = libc.Uint64FromInt64((*(*stat)(__ccgo_ptr(bp + 648))).Fst_size)
 			(*segmap)(unsafe.Pointer(m)).Ffd = fd1
 			{
-				__atomic_store_ptr2 = m + 8
+				__mw_ap11 = m + 8
 				*(*int32)(__ccgo_ptr(bp + 792)) = 0
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+792, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap11, bp+792, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr3 = m
+				__mw_ap12 = m
 				*(*uint32_t)(__ccgo_ptr(bp + 796)) = seg
-				libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+796, int32(memory_order_release))
+				libc.X__atomic_storeUint32(tls, __mw_ap12, bp+796, int32(memory_order_release))
 			}
 		}
 		libc.Xpthread_mutex_unlock(tls, sl+48)
@@ -24778,14 +24713,14 @@ _2:
 func seg_create(tls *libc.TLS, sl uintptr, seg uint32_t, size uint64_t, base uint64_t, tmp uint8, fill uint8) (r int32) {
 	bp := tls.Alloc(640)
 	defer tls.Free(640)
-	var __atomic_load_ptr, z uintptr
+	var __mw_ap, z uintptr
 	var e, fd1, rc, v10, v11, v13, v3, v5, v6, v7 int32
 	var k, off uint64_t
 	var v2 uint64
 	var v9 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
 	var _ /* path at bp+4 */ [620]int8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, e, fd1, k, off, rc, z, v10, v11, v13, v2, v3, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, e, fd1, k, off, rc, z, v10, v11, v13, v2, v3, v5, v6, v7, v9
 	seg_path(tls, sl, seg, bp+4, uint64(620))
 	if tmp != 0 {
 		libc.Xstrncat(tls, bp+4, __ccgo_ts+5929, uint64(620)-libc.Xstrlen(tls, bp+4)-uint64(1))
@@ -24820,8 +24755,8 @@ func seg_create(tls *libc.TLS, sl uintptr, seg uint32_t, size uint64_t, base uin
 	} else {
 		if v9 = rc == SQLITE_OK; v9 {
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v6 = *(*int32)(__ccgo_ptr(bp))
 			}
 			if v6 != 0 {
@@ -25010,7 +24945,7 @@ type __ccgo_fp__Xmw_seglog_open_1 = func(*libc.TLS, uintptr, uint64, uint32, int
 func Xmw_seglog_open(tls *libc.TLS, db uintptr, __ccgo_fp_fn mw_seglog_replay_fn, ctx uintptr, base_out uintptr, last_epoch_out uintptr) (r int32) {
 	bp := tls.Alloc(4432)
 	defer tls.Free(4432)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, buf, ids, locs, nb, nl, np, pg, sh, sl, v1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, buf, ids, locs, nb, nl, np, pg, sh, sl, v1 uintptr
 	var base, cur_end, first_epoch_of_cur, first_in_seg, good_end, k1, last, off, off1, prev_epoch, v9 uint64_t
 	var bcap, body, pl size_t
 	var cap1, cur_seg, good_seg, k, s, v7 uint32_t
@@ -25020,19 +24955,19 @@ func Xmw_seglog_open(tls *libc.TLS, db uintptr, __ccgo_fp_fn mw_seglog_replay_fn
 	var v2 mode_t
 	var v27 bool
 	var v4 uint32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+1460 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+1464 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+1472 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+216 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1480 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+3596 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+4368 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+4376 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4384 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+4392 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4400 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4408 */ int32_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+1460 */ uint32_t
+	var _ /* __mw_ar at bp+1464 */ uint64_t
+	var _ /* __mw_ar at bp+1472 */ uint64_t
+	var _ /* __mw_ar at bp+216 */ uint32_t
+	var _ /* __mw_av at bp+1480 */ uint32_t
+	var _ /* __mw_av at bp+3596 */ uint32_t
+	var _ /* __mw_av at bp+4368 */ uint32_t
+	var _ /* __mw_av at bp+4376 */ uint64_t
+	var _ /* __mw_av at bp+4384 */ uint32_t
+	var _ /* __mw_av at bp+4392 */ uint64_t
+	var _ /* __mw_av at bp+4400 */ uint64_t
+	var _ /* __mw_av at bp+4408 */ int32_t
 	var _ /* h at bp+152 */ seg_hdr
 	var _ /* h at bp+2104 */ seg_hdr
 	var _ /* p2 at bp+2976 */ [620]int8
@@ -25045,7 +24980,7 @@ func Xmw_seglog_open(tls *libc.TLS, db uintptr, __ccgo_fp_fn mw_seglog_replay_fn
 	var _ /* sb at bp+2792 */ stat
 	var _ /* sb at bp+4224 */ stat
 	var _ /* sb at bp+8 */ stat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, base, bcap, body, buf, cap1, clr, cur_end, cur_seg, e, fd2, fd3, fd4, fd5, first_epoch_of_cur, first_in_seg, frc, frc1, good_end, good_seg, have_salt, i, i1, i2, ids, j, j1, k, k1, last, locs, nb, nids, nl, np, off, off1, ok, pg, pl, prc, prc1, prev_epoch, rc, s, sh, sl, stop, tries, v1, v18, v19, v2, v21, v22, v23, v25, v27, v4, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, base, bcap, body, buf, cap1, clr, cur_end, cur_seg, e, fd2, fd3, fd4, fd5, first_epoch_of_cur, first_in_seg, frc, frc1, good_end, good_seg, have_salt, i, i1, i2, ids, j, j1, k, k1, last, locs, nb, nids, nl, np, off, off1, ok, pg, pl, prc, prc1, prev_epoch, rc, s, sh, sl, stop, tries, v1, v18, v19, v2, v21, v22, v23, v25, v27, v4, v7, v9
 	sl = libc.Xcalloc(tls, uint64(1), uint64(5216))
 	if !(sl != 0) {
 		return int32(SQLITE_NOMEM)
@@ -25103,8 +25038,8 @@ _3:
 				break
 			}
 			{
-				__atomic_load_ptr1 = sh + 20376
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = sh + 20376
+				libc.X__atomic_loadUint32(tls, __mw_ap1, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v7 = *(*uint32_t)(__ccgo_ptr(bp + 216))
 			}
 			s = v7
@@ -25129,8 +25064,8 @@ _3:
 		libc.Xclose(tls, fd2)
 		if (*(*seg_hdr)(__ccgo_ptr(bp + 152))).Fcksum == hdr_cksum1(tls, __ccgo_ptr(bp+152)) {
 			{
-				__atomic_load_ptr2 = sh + 20376
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+1460, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap2 = sh + 20376
+				libc.X__atomic_loadUint32(tls, __mw_ap2, bp+1460, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v7 = *(*uint32_t)(__ccgo_ptr(bp + 1460))
 			}
 			seg_path(tls, sl, v7, bp+840, uint64(620))
@@ -25142,16 +25077,16 @@ _3:
 		(*mw_seglog)(unsafe.Pointer(sl)).Fsalt = (*(*seg_hdr)(__ccgo_ptr(bp + 152))).Fsalt
 		if base_out != 0 {
 			{
-				__atomic_load_ptr3 = sh + 32
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+1464, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap3 = sh + 32
+				libc.X__atomic_loadUint64(tls, __mw_ap3, bp+1464, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v9 = *(*uint64_t)(__ccgo_ptr(bp + 1464))
 			}
 			*(*uint64_t)(__ccgo_ptr(base_out)) = v9
 		}
 		if last_epoch_out != 0 {
 			{
-				__atomic_load_ptr4 = sh + 16
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+1472, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap4 = sh + 16
+				libc.X__atomic_loadUint64(tls, __mw_ap4, bp+1472, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v9 = *(*uint64_t)(__ccgo_ptr(bp + 1472))
 			}
 			*(*uint64_t)(__ccgo_ptr(last_epoch_out)) = v9
@@ -25177,9 +25112,9 @@ _3:
 		}
 		first_epoch_set(tls, sh, uint32(1), uint64(2))
 		{
-			__atomic_store_ptr = sh + 20376
+			__mw_ap5 = sh + 20376
 			*(*uint32_t)(__ccgo_ptr(bp + 1480)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp+1480, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap5, bp+1480, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	} else {
 		// base = the largest of the headers; salt = the first one's
@@ -25395,9 +25330,9 @@ _3:
 			j1 = j1 + 1
 		}
 		{
-			__atomic_store_ptr1 = sh + 20376
+			__mw_ap6 = sh + 20376
 			*(*uint32_t)(__ccgo_ptr(bp + 3596)) = (*(*segid)(__ccgo_ptr(ids))).Fid
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+3596, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap6, bp+3596, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	if nids > 0 {
@@ -25426,8 +25361,8 @@ _3:
 			}
 			if v27 = clr == SQLITE_OK; v27 {
 				{
-					__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+					__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+					libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 					v22 = *(*int32)(__ccgo_ptr(bp))
 				}
 				if v22 != 0 {
@@ -25464,36 +25399,36 @@ _3:
 		} // (stale records that could not be cleared would rejoin the log behind the commits that reuse their epochs)
 	}
 	{
-		__atomic_store_ptr2 = sh + 20384
+		__mw_ap7 = sh + 20384
 		*(*uint32_t)(__ccgo_ptr(bp + 4368)) = cur_seg
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr2, bp+4368, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint32(tls, __mw_ap7, bp+4368, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr3 = sh + 20392
+		__mw_ap8 = sh + 20392
 		*(*uint64_t)(__ccgo_ptr(bp + 4376)) = cur_end
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+4376, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap8, bp+4376, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr4 = sh + 20380
+		__mw_ap9 = sh + 20380
 		*(*uint32_t)(__ccgo_ptr(bp + 4384)) = libc.Uint32FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr4, bp+4384, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint32(tls, __mw_ap9, bp+4384, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr5 = sh + 64
+		__mw_ap10 = sh + 64
 		*(*uint64_t)(__ccgo_ptr(bp + 4392)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+4392, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap10, bp+4392, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	libc.Xfree(tls, ids)
 	_ = first_epoch_of_cur
 	{
-		__atomic_store_ptr6 = sh + 23496
+		__mw_ap11 = sh + 23496
 		*(*uint64_t)(__ccgo_ptr(bp + 4400)) = uint64(cur_seg)<<libc.Int32FromInt32(40) | cur_end
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr6, bp+4400, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap11, bp+4400, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	} // (what recovery found is on disk)
 	{
-		__atomic_store_ptr7 = sh + 23508
+		__mw_ap12 = sh + 23508
 		*(*int32_t)(__ccgo_ptr(bp + 4408)) = libc.Int32FromInt32(0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr7, bp+4408, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap12, bp+4408, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if base_out != 0 {
 		*(*uint64_t)(__ccgo_ptr(base_out)) = base
@@ -25545,32 +25480,32 @@ func Xmw_seglog_close(tls *libc.TLS, db uintptr) {
 func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t, first_epoch uint64_t) (r int32) {
 	bp := tls.Alloc(1360)
 	defer tls.Free(1360)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, e2, m, sh, v25 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, e2, m, sh, v25 uintptr
 	var base, size, v17 uint64_t
 	var e, e1, fd2, rc, spin, tries, us, v, why, v10, v11, v12, v14, v2, v4, v5, v6, v8 int32
 	var next, v18 uint32_t
 	var v16 bool
 	var v21 int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+656 */ int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+1320 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_load_tmp at bp+644 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+652 */ int32_t
-	var _ /* __atomic_load_tmp at bp+680 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1328 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1336 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+1344 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1352 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+684 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+688 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ int32
+	var _ /* __mw_ad at bp+656 */ int32_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+1320 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_ar at bp+644 */ uint32_t
+	var _ /* __mw_ar at bp+652 */ int32_t
+	var _ /* __mw_ar at bp+680 */ uint32_t
+	var _ /* __mw_av at bp+1328 */ uint32_t
+	var _ /* __mw_av at bp+1336 */ uint64_t
+	var _ /* __mw_av at bp+1344 */ uint32_t
+	var _ /* __mw_av at bp+1352 */ uint64_t
+	var _ /* __mw_av at bp+684 */ uint32_t
+	var _ /* __mw_av at bp+688 */ uint64_t
+	var _ /* __mw_av at bp+8 */ int32
 	var _ /* final_ at bp+24 */ [620]int8
 	var _ /* owner at bp+648 */ int32_t
 	var _ /* p at bp+696 */ [620]int8
 	var _ /* ts at bp+664 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, base, e, e1, e2, fd2, m, next, rc, sh, size, spin, tries, us, v, why, v10, v11, v12, v14, v16, v17, v18, v2, v21, v25, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, base, e, e1, e2, fd2, m, next, rc, sh, size, spin, tries, us, v, why, v10, v11, v12, v14, v16, v17, v18, v2, v21, v25, v4, v5, v6, v8
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	m = libc.UintptrFromInt32(0)
 	why = 0
@@ -25594,8 +25529,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 	} // (the segment that is being left cannot be mapped: it is not known to be on the disk, and the roll would go on without it)
 	if m != 0 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v5 != 0 {
@@ -25618,8 +25553,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 		;
 		if v16 = v6 != 0; !v16 {
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v11 = *(*int32)(__ccgo_ptr(bp))
 			}
 			if v11 != 0 {
@@ -25651,8 +25586,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 	}
 	next = cur + uint32(1)
 	{
-		__atomic_load_ptr2 = sh + 32
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap3 = sh + 32
+		libc.X__atomic_loadUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v17 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 	}
 	base = v17
@@ -25660,8 +25595,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 	size = seg_size_for(tls, sl, need)
 	if v16 = size == (*mw_seglog)(unsafe.Pointer(sl)).Fseg_bytes; v16 {
 		{
-			__atomic_load_ptr3 = sh + 20380
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+644, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap4 = sh + 20380
+			libc.X__atomic_loadUint32(tls, __mw_ap4, bp+644, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v18 = *(*uint32_t)(__ccgo_ptr(bp + 644))
 		}
 	}
@@ -25672,8 +25607,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 		spin = 0
 		for {
 			{
-				__atomic_load_ptr4 = sh + 72
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+652, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap5 = sh + 72
+				libc.X__atomic_loadInt32(tls, __mw_ap5, bp+652, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v21 = *(*int32_t)(__ccgo_ptr(bp + 652))
 			} // a filler is at work on the next segment: it finishes within a chunk; one that died is taken over
 			*(*int32_t)(__ccgo_ptr(bp + 648)) = v21
@@ -25682,9 +25617,9 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 			}
 			if spin%int32(10) == int32(9) && *(*int32_t)(__ccgo_ptr(bp + 648)) != libc.Xgetpid(tls) && !(Xmw_mp_pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp + 648))) != 0) {
 				{
-					__atomic_compare_exchange_ptr = sh + 72
+					__mw_ap6 = sh + 72
 					*(*int32_t)(__ccgo_ptr(bp + 656)) = libc.Int32FromInt32(0)
-					v2 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+648, bp+656, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					v2 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap6, bp+648, bp+656, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				_ = v2
 			}
@@ -25698,8 +25633,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 			spin = spin + 1
 		}
 		{
-			__atomic_load_ptr5 = sh + 20380
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr5, bp+680, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap7 = sh + 20380
+			libc.X__atomic_loadUint32(tls, __mw_ap7, bp+680, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v18 = *(*uint32_t)(__ccgo_ptr(bp + 680))
 		}
 		if !(v18 == next && size == (*mw_seglog)(unsafe.Pointer(sl)).Fseg_bytes) {
@@ -25707,14 +25642,14 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 			rc = seg_create(tls, sl, next, size, base, libc.BoolUint8(false1 != 0), libc.BoolUint8(true1 != 0))
 			if rc != SQLITE_OK {
 				{
-					__atomic_store_ptr1 = sh + 20380
+					__mw_ap8 = sh + 20380
 					*(*uint32_t)(__ccgo_ptr(bp + 684)) = libc.Uint32FromInt32(libc.Int32FromInt32(0))
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+684, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint32(tls, __mw_ap8, bp+684, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				{
-					__atomic_store_ptr2 = sh + 64
+					__mw_ap9 = sh + 64
 					*(*uint64_t)(__ccgo_ptr(bp + 688)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+688, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint64(tls, __mw_ap9, bp+688, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				return rc
 			} // (no room: the commit fails and the next one tries again)
@@ -25725,8 +25660,8 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 	fd2 = libc.Xopen(tls, bp+696, int32(O_RDWR5), 0)
 	if fd2 >= 0 {
 		{
-			__atomic_load_ptr6 = sh + 32
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+1320, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap10 = sh + 32
+			libc.X__atomic_loadUint64(tls, __mw_ap10, bp+1320, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v17 = *(*uint64_t)(__ccgo_ptr(bp + 1320))
 		}
 		write_hdr(tls, sl, fd2, v17)
@@ -25734,26 +25669,26 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 	}
 	first_epoch_set(tls, sh, next, first_epoch)
 	{
-		__atomic_store_ptr3 = sh + 20380
+		__mw_ap11 = sh + 20380
 		*(*uint32_t)(__ccgo_ptr(bp + 1328)) = libc.Uint32FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+1328, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint32(tls, __mw_ap11, bp+1328, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr4 = sh + 64
+		__mw_ap12 = sh + 64
 		*(*uint64_t)(__ccgo_ptr(bp + 1336)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr4, bp+1336, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap12, bp+1336, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	// (the segment first, then the offset in it: a holder that dies between the two leaves the new segment with the old offset, which the repair of the next holder sees - there is no record at the head of the
 	// new segment - and puts right; the other order would have left the old segment with an offset at its head, where the next record would overwrite the first ones)
 	{
-		__atomic_store_ptr5 = sh + 20384
+		__mw_ap13 = sh + 20384
 		*(*uint32_t)(__ccgo_ptr(bp + 1344)) = next
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr5, bp+1344, int32(memory_order_release))
+		libc.X__atomic_storeUint32(tls, __mw_ap13, bp+1344, int32(memory_order_release))
 	}
 	v25 = uintptr(unsafe.Pointer(&d4))
 	{
-		__atomic_load_ptr1 = v25
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+		__mw_ap1 = v25
+		libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp + 4))
 	}
 	v = v2
@@ -25766,9 +25701,9 @@ func seg_roll(tls *libc.TLS, db uintptr, sl uintptr, cur uint32_t, need uint64_t
 		}
 		v = v4
 		{
-			__atomic_store_ptr = v25
+			__mw_ap2 = v25
 			*(*int32)(__ccgo_ptr(bp + 8)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 		}
 	}
 	v5 = v
@@ -25779,9 +25714,9 @@ _29:
 		libc.Xusleep(tls, libc.Uint32FromInt32(us))
 	} // (tests: a reader that looks between the two words)
 	{
-		__atomic_store_ptr6 = sh + 20392
+		__mw_ap14 = sh + 20392
 		*(*uint64_t)(__ccgo_ptr(bp + 1352)) = libc.Uint64FromInt32(libc.Int32FromInt32(MW_SEG_HDR))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr6, bp+1352, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap14, bp+1352, int32(memory_order_release))
 	}
 	return SQLITE_OK
 }
@@ -25791,35 +25726,35 @@ var d4 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func Xmw_seglog_append(tls *libc.TLS, db uintptr, epoch uint64_t, dbsize uint32_t, n int32, pgnos uintptr, images uintptr, ext uintptr, ext_len uint32_t, ch uintptr, locs uintptr, ext_loc uintptr, seg_out uintptr, end_out uintptr) (r int32) {
 	bp := tls.Alloc(96)
 	defer tls.Free(96)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, m, p, sh, sl uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, m, p, sh, sl uintptr
 	var bh, off, size, v2 uint64_t
 	var i, rc int32
 	var pgsz size_t
 	var seg, v1 uint32_t
 	var v5 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+20 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+80 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+16 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+20 */ uint32_t
+	var _ /* __mw_av at bp+24 */ uint64_t
+	var _ /* __mw_av at bp+32 */ uint64_t
+	var _ /* __mw_av at bp+80 */ uint64_t
 	var _ /* r at bp+40 */ rec_hdr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, bh, i, m, off, p, pgsz, rc, seg, sh, size, sl, v1, v2, v5
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, bh, i, m, off, p, pgsz, rc, seg, sh, size, sl, v1, v2, v5
 	sl = (*mw_db)(unsafe.Pointer(db)).Fsl
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	if Xmw_fault_hit(tls, int32(MW_FAULT_LOG_WRITE_ERR)) != 0 {
 		return libc.Int32FromInt32(SQLITE_IOERR) | libc.Int32FromInt32(3)<<libc.Int32FromInt32(8)
 	}
 	{
-		__atomic_load_ptr = sh + 20384
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = sh + 20384
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	seg = v1
 	{
-		__atomic_load_ptr1 = sh + 20392
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_acquire))
+		__mw_ap1 = sh + 20392
+		libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_acquire))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	off = v2
@@ -25835,8 +25770,8 @@ func Xmw_seglog_append(tls *libc.TLS, db uintptr, epoch uint64_t, dbsize uint32_
 			return rc
 		}
 		{
-			__atomic_load_ptr2 = sh + 20384
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = sh + 20384
+			libc.X__atomic_loadUint32(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint32_t)(__ccgo_ptr(bp + 16))
 		}
 		seg = v1
@@ -25851,19 +25786,19 @@ func Xmw_seglog_append(tls *libc.TLS, db uintptr, epoch uint64_t, dbsize uint32_
 		}
 	}
 	{
-		__atomic_store_ptr = sh + 23488
+		__mw_ap3 = sh + 23488
 		*(*uint32_t)(__ccgo_ptr(bp + 20)) = seg
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp+20, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint32(tls, __mw_ap3, bp+20, int32(memory_order_relaxed))
 	}
 	{
-		__atomic_store_ptr1 = sh + 23480
+		__mw_ap4 = sh + 23480
 		*(*uint64_t)(__ccgo_ptr(bp + 24)) = off
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+24, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint64(tls, __mw_ap4, bp+24, int32(memory_order_relaxed))
 	}
 	{
-		__atomic_store_ptr2 = sh + 23472
+		__mw_ap5 = sh + 23472
 		*(*uint64_t)(__ccgo_ptr(bp + 32)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+32, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap5, bp+32, int32(memory_order_release))
 	} // (a publisher that dies from here until it has published is finished or undone by whoever takes the lock after it)
 	pgsz = uint64((*mw_seglog)(unsafe.Pointer(sl)).Fpgsz)
 	p = (*segmap)(unsafe.Pointer(m)).Fbase + uintptr(off) + uintptr(REC_HDR_SIZE)
@@ -25910,9 +25845,9 @@ func Xmw_seglog_append(tls *libc.TLS, db uintptr, epoch uint64_t, dbsize uint32_
 	libc.Xmemcpy(tls, (*segmap)(unsafe.Pointer(m)).Fbase+uintptr(off), bp+40, uint64(40))
 	map_release(tls, m)
 	{
-		__atomic_store_ptr3 = sh + 20392
+		__mw_ap6 = sh + 20392
 		*(*uint64_t)(__ccgo_ptr(bp + 80)) = off + size
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+80, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap6, bp+80, int32(memory_order_release))
 	} // the cursor moves when the record is complete
 	*(*uint32_t)(__ccgo_ptr(seg_out)) = seg
 	*(*uint64_t)(__ccgo_ptr(end_out)) = off + size
@@ -25922,29 +25857,29 @@ func Xmw_seglog_append(tls *libc.TLS, db uintptr, epoch uint64_t, dbsize uint32_
 func Xmw_seglog_bytes(tls *libc.TLS, db uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, sh uintptr
 	var mn, seg, v1, v2 uint32_t
 	var v3 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, mn, seg, sh, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, mn, seg, sh, v1, v2, v3
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_load_ptr = sh + 20384
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = sh + 20384
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	seg = v1
 	{
-		__atomic_load_ptr1 = sh + 20376
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+		__mw_ap1 = sh + 20376
+		libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		v2 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 	}
 	mn = v2
 	{
-		__atomic_load_ptr2 = sh + 20392
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+8, int32(memory_order_relaxed))
+		__mw_ap2 = sh + 20392
+		libc.X__atomic_loadUint64(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	return uint64(seg-mn)*(*mw_seglog)(unsafe.Pointer((*mw_db)(unsafe.Pointer(db)).Fsl)).Fseg_bytes + v3
@@ -25955,7 +25890,7 @@ func Xmw_seglog_bytes(tls *libc.TLS, db uintptr) (r uint64_t) {
 func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r int32) {
 	bp := tls.Alloc(208)
 	defer tls.Free(208)
-	var __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr11, __atomic_load_ptr12, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, e2, m, sh, sl, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, e2, m, sh, sl, v4 uintptr
 	var done, from, target, tend, to, tpos, v2 uint64_t
 	var e, e1, frc, us, us1, v, v11, v5, v6, v7, v9 int32
 	var me, v40 int32_t
@@ -25963,46 +25898,46 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 	var tseg, w, v3 uint32_t
 	var v18 uint64
 	var v36 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+144 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+48 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+96 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+112 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+120 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+128 */ int32_t
-	var _ /* __atomic_load_tmp at bp+132 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+140 */ int32_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_load_tmp at bp+40 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+64 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+72 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+88 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+104 */ int32_t
-	var _ /* __atomic_store_tmp at bp+108 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+8 */ int32
+	var _ /* __mw_ad at bp+144 */ int32_t
+	var _ /* __mw_ad at bp+48 */ int32_t
+	var _ /* __mw_ad at bp+96 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+112 */ uint32_t
+	var _ /* __mw_ar at bp+120 */ uint64_t
+	var _ /* __mw_ar at bp+128 */ int32_t
+	var _ /* __mw_ar at bp+132 */ uint32_t
+	var _ /* __mw_ar at bp+140 */ int32_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_ar at bp+40 */ uint32_t
+	var _ /* __mw_ar at bp+56 */ uint64_t
+	var _ /* __mw_ar at bp+64 */ uint64_t
+	var _ /* __mw_ar at bp+72 */ uint64_t
+	var _ /* __mw_ar at bp+88 */ uint64_t
+	var _ /* __mw_av at bp+104 */ int32_t
+	var _ /* __mw_av at bp+108 */ uint32_t
+	var _ /* __mw_av at bp+8 */ int32
 	var _ /* cur at bp+80 */ uint64_t
 	var _ /* exp at bp+44 */ int32_t
 	var _ /* ld at bp+136 */ int32_t
 	var _ /* ts at bp+16 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr11, __atomic_load_ptr12, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, done, e, e1, e2, frc, from, m, me, sh, sl, synced, target, tend, to, tpos, tseg, us, us1, v, w, v11, v18, v2, v3, v36, v4, v40, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, done, e, e1, e2, frc, from, m, me, sh, sl, synced, target, tend, to, tpos, tseg, us, us1, v, w, v11, v18, v2, v3, v36, v4, v40, v5, v6, v7, v9
 	sl = (*mw_db)(unsafe.Pointer(db)).Fsl
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	target = uint64(seg)<<libc.Int32FromInt32(40) | end
 	me = libc.Xgetpid(tls)
 	for {
 		{
-			__atomic_load_ptr2 = sh + 23496
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+32, int32(memory_order_acquire))
+			__mw_ap3 = sh + 23496
+			libc.X__atomic_loadUint64(tls, __mw_ap3, bp+32, int32(memory_order_acquire))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 		}
 		if v2 >= target {
 			return SQLITE_OK
 		}
 		{
-			__atomic_load_ptr3 = sh + 23516
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+40, int32(memory_order_acquire))
+			__mw_ap4 = sh + 23516
+			libc.X__atomic_loadUint32(tls, __mw_ap4, bp+40, int32(memory_order_acquire))
 			v3 = *(*uint32_t)(__ccgo_ptr(bp + 40))
 		}
 		if v3 != 0 {
@@ -26010,8 +25945,8 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 		}
 		v4 = uintptr(unsafe.Pointer(&d5))
 		{
-			__atomic_load_ptr1 = v4
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+			__mw_ap1 = v4
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp + 4))
 		}
 		v = v5
@@ -26024,9 +25959,9 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 			}
 			v = v6
 			{
-				__atomic_store_ptr = v4
+				__mw_ap2 = v4
 				*(*int32)(__ccgo_ptr(bp + 8)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 			}
 		}
 		v7 = v
@@ -26038,15 +25973,15 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 		} // (tests: a leader that finishes between our look at sy_done and our turn as the leader)
 		*(*int32_t)(__ccgo_ptr(bp + 44)) = 0
 		{
-			__atomic_compare_exchange_ptr = sh + 23508
+			__mw_ap5 = sh + 23508
 			*(*int32_t)(__ccgo_ptr(bp + 48)) = me
-			v5 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+44, bp+48, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			v5 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap5, bp+44, bp+48, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		if v5 != 0 {
 			v4 = uintptr(unsafe.Pointer(&d11))
 			{
-				__atomic_load_ptr1 = v4
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+				__mw_ap1 = v4
+				libc.X__atomic_loadInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 				v6 = *(*int32)(__ccgo_ptr(bp + 4))
 			}
 			v = v6
@@ -26059,9 +25994,9 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 				}
 				v = v7
 				{
-					__atomic_store_ptr = v4
+					__mw_ap2 = v4
 					*(*int32)(__ccgo_ptr(bp + 8)) = v
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_relaxed))
+					libc.X__atomic_storeInt32(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 				}
 			}
 			v9 = v
@@ -26072,8 +26007,8 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 				libc.Xusleep(tls, libc.Uint32FromInt32(us1))
 			}
 			{
-				__atomic_load_ptr4 = sh + 24
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+56, int32(memory_order_acquire))
+				__mw_ap6 = sh + 24
+				libc.X__atomic_loadUint64(tls, __mw_ap6, bp+56, int32(memory_order_acquire))
 				v2 = *(*uint64_t)(__ccgo_ptr(bp + 56))
 			} // (tests: the leader takes its look late)
 			tpos = v2
@@ -26089,8 +26024,8 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 			// (somebody finished while we were taking over: nothing is synced here, and sy_done must not move. It used to move to tpos all the same, and tpos, read after that, can be past
 			// records that other processes installed meanwhile and nobody synced: they were then acknowledged without an fsync. mw_syncwindow, about 1 run in 20 on a Linux of 4 CPUs)
 			{
-				__atomic_load_ptr5 = sh + 23496
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+64, int32(memory_order_acquire))
+				__mw_ap7 = sh + 23496
+				libc.X__atomic_loadUint64(tls, __mw_ap7, bp+64, int32(memory_order_acquire))
 				v2 = *(*uint64_t)(__ccgo_ptr(bp + 64))
 			}
 			if v2 >= target {
@@ -26105,8 +26040,8 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 							osp1 = libc.Xsysconf(tls, int32(_SC_PAGESIZE))
 						}
 						{
-							__atomic_load_ptr6 = sh + 23496
-							libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							__mw_ap8 = sh + 23496
+							libc.X__atomic_loadUint64(tls, __mw_ap8, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							v2 = *(*uint64_t)(__ccgo_ptr(bp + 72))
 						}
 						done = v2
@@ -26123,8 +26058,8 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 						}
 						if to > from {
 							{
-								__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-								libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+								__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+								libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 								v9 = *(*int32)(__ccgo_ptr(bp))
 							}
 							if v9 != 0 {
@@ -26151,8 +26086,8 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 						frc = v5
 						if frc == 0 {
 							{
-								__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-								libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+								__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+								libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 								v7 = *(*int32)(__ccgo_ptr(bp))
 							}
 							if v7 != 0 {
@@ -26186,17 +26121,17 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 			}
 			if synced != 0 {
 				{
-					__atomic_load_ptr7 = sh + 23496
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap9 = sh + 23496
+					libc.X__atomic_loadUint64(tls, __mw_ap9, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v2 = *(*uint64_t)(__ccgo_ptr(bp + 88))
 				} // (only what this leader made durable)
 				*(*uint64_t)(__ccgo_ptr(bp + 80)) = v2
 				for {
 					if v36 = *(*uint64_t)(__ccgo_ptr(bp + 80)) < tpos; v36 {
 						{
-							__atomic_compare_exchange_ptr1 = sh + 23496
+							__mw_ap10 = sh + 23496
 							*(*uint64_t)(__ccgo_ptr(bp + 96)) = tpos
-							v5 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr1, bp+80, bp+96, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							v5 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap10, bp+80, bp+96, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						}
 					}
 					if !(v36 && !(v5 != 0)) {
@@ -26206,9 +26141,9 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 				libc.X__atomic_fetch_addUint64(tls, db+11664, libc.Uint64FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr1 = sh + 23508
+				__mw_ap11 = sh + 23508
 				*(*int32_t)(__ccgo_ptr(bp + 104)) = libc.Int32FromInt32(0)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+104, int32(memory_order_release))
+				libc.X__atomic_storeInt32(tls, __mw_ap11, bp+104, int32(memory_order_release))
 			}
 			libc.X__atomic_fetch_addUint32(tls, sh+23504, libc.Uint32FromInt32(libc.Int32FromInt32(1)), int32(memory_order_release))
 			if libc.BoolUint8(true1 != 0) != 0 {
@@ -26219,9 +26154,9 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 			libc.Xsyscall(tls, int64(SYS_futex), libc.VaList(bp+160, sh+23504, int32(FUTEX_WAKE), v5, libc.UintptrFromInt32(0), libc.UintptrFromInt32(0), 0))
 			if frc != 0 {
 				{
-					__atomic_store_ptr2 = sh + 23516
+					__mw_ap12 = sh + 23516
 					*(*uint32_t)(__ccgo_ptr(bp + 108)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr2, bp+108, int32(memory_order_release))
+					libc.X__atomic_storeUint32(tls, __mw_ap12, bp+108, int32(memory_order_release))
 				}
 				return libc.Int32FromInt32(SQLITE_IOERR) | libc.Int32FromInt32(4)<<libc.Int32FromInt32(8)
 			}
@@ -26229,22 +26164,22 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 		}
 		// A follower: the leader's fsync (started after our record was written) covers us, or the next one will: sleep until a sync finishes.
 		{
-			__atomic_load_ptr8 = sh + 23504
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr8, bp+112, int32(memory_order_acquire))
+			__mw_ap13 = sh + 23504
+			libc.X__atomic_loadUint32(tls, __mw_ap13, bp+112, int32(memory_order_acquire))
 			v3 = *(*uint32_t)(__ccgo_ptr(bp + 112))
 		}
 		w = v3
 		{
-			__atomic_load_ptr9 = sh + 23496
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr9, bp+120, int32(memory_order_acquire))
+			__mw_ap14 = sh + 23496
+			libc.X__atomic_loadUint64(tls, __mw_ap14, bp+120, int32(memory_order_acquire))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 120))
 		}
 		if v2 >= target {
 			return SQLITE_OK
 		}
 		{
-			__atomic_load_ptr10 = sh + 23508
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr10, bp+128, int32(memory_order_acquire))
+			__mw_ap15 = sh + 23508
+			libc.X__atomic_loadInt32(tls, __mw_ap15, bp+128, int32(memory_order_acquire))
 			v40 = *(*int32_t)(__ccgo_ptr(bp + 128))
 		}
 		if v40 == 0 {
@@ -26257,22 +26192,22 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 		}
 		libc.Xsyscall(tls, int64(SYS_futex), libc.VaList(bp+160, sh+23504, FUTEX_WAIT, w, bp+16, libc.UintptrFromInt32(0), 0))
 		{
-			__atomic_load_ptr11 = sh + 23504
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr11, bp+132, int32(memory_order_acquire))
+			__mw_ap16 = sh + 23504
+			libc.X__atomic_loadUint32(tls, __mw_ap16, bp+132, int32(memory_order_acquire))
 			v3 = *(*uint32_t)(__ccgo_ptr(bp + 132))
 		}
 		if v3 == w {
 			{
-				__atomic_load_ptr12 = sh + 23508
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr12, bp+140, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap17 = sh + 23508
+				libc.X__atomic_loadInt32(tls, __mw_ap17, bp+140, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v40 = *(*int32_t)(__ccgo_ptr(bp + 140))
 			} // timed out: is the leader alive?
 			*(*int32_t)(__ccgo_ptr(bp + 136)) = v40
 			if *(*int32_t)(__ccgo_ptr(bp + 136)) > 0 && *(*int32_t)(__ccgo_ptr(bp + 136)) != me && !(Xmw_mp_pid_alive(tls, db, *(*int32_t)(__ccgo_ptr(bp + 136))) != 0) {
 				{
-					__atomic_compare_exchange_ptr2 = sh + 23508
+					__mw_ap18 = sh + 23508
 					*(*int32_t)(__ccgo_ptr(bp + 144)) = libc.Int32FromInt32(0)
-					v5 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr2, bp+136, bp+144, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					v5 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap18, bp+136, bp+144, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				_ = v5
 			}
@@ -26280,7 +26215,6 @@ func Xmw_seglog_sync(tls *libc.TLS, db uintptr, seg uint32_t, end uint64_t) (r i
 		goto _1
 	_1:
 	}
-	return r
 }
 
 var d5 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
@@ -26298,47 +26232,47 @@ var osp1 int64
 func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(1376)
 	defer tls.Free(1376)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, sh, sl, z uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, sh, sl, z uintptr
 	var done, end, k, v2, v9 uint64_t
 	var e, fd, rc, v10, v13, v15, v5 int32
 	var me int32_t
 	var next, seg, v1, v3 uint32_t
 	var v12 uint64
 	var v4 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+24 */ int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+16 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+668 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+672 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+680 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+688 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+1344 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1348 */ int32_t
-	var _ /* __atomic_store_tmp at bp+696 */ uint64_t
+	var _ /* __mw_ad at bp+24 */ int32_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+16 */ uint32_t
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+668 */ uint32_t
+	var _ /* __mw_ar at bp+672 */ uint32_t
+	var _ /* __mw_ar at bp+680 */ uint64_t
+	var _ /* __mw_ar at bp+688 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+1344 */ uint32_t
+	var _ /* __mw_av at bp+1348 */ int32_t
+	var _ /* __mw_av at bp+696 */ uint64_t
 	var _ /* exp at bp+20 */ int32_t
 	var _ /* fin at bp+704 */ [640]int8
 	var _ /* tmp at bp+28 */ [640]int8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, done, e, end, fd, k, me, next, rc, seg, sh, sl, z, v1, v10, v12, v13, v15, v2, v3, v4, v5, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, done, e, end, fd, k, me, next, rc, seg, sh, sl, z, v1, v10, v12, v13, v15, v2, v3, v4, v5, v9
 	sl = (*mw_db)(unsafe.Pointer(db)).Fsl
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_load_ptr1 = sh + 20384
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+		__mw_ap1 = sh + 20384
+		libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 	}
 	seg = v1
 	{
-		__atomic_load_ptr2 = sh + 20392
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+8, int32(memory_order_relaxed))
+		__mw_ap2 = sh + 20392
+		libc.X__atomic_loadUint64(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	end = v2
 	if v4 = end < (*mw_seglog)(unsafe.Pointer(sl)).Fseg_bytes/uint64(2); !v4 {
 		{
-			__atomic_load_ptr3 = sh + 20380
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+16, int32(memory_order_relaxed))
+			__mw_ap3 = sh + 20380
+			libc.X__atomic_loadUint32(tls, __mw_ap3, bp+16, int32(memory_order_relaxed))
 			v3 = *(*uint32_t)(__ccgo_ptr(bp + 16))
 		}
 	}
@@ -26348,9 +26282,9 @@ func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 	me = libc.Xgetpid(tls)
 	*(*int32_t)(__ccgo_ptr(bp + 20)) = 0
 	{
-		__atomic_compare_exchange_ptr = sh + 72
+		__mw_ap4 = sh + 72
 		*(*int32_t)(__ccgo_ptr(bp + 24)) = me
-		v5 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+20, bp+24, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v5 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap4, bp+20, bp+24, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if !(v5 != 0) {
 		return
@@ -26359,21 +26293,21 @@ func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 	seg_path(tls, sl, next, bp+28, uint64(640))
 	libc.Xstrncat(tls, bp+28, __ccgo_ts+5929, uint64(640)-libc.Xstrlen(tls, bp+28)-uint64(1))
 	{
-		__atomic_load_ptr4 = sh + 20384
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr4, bp+668, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap5 = sh + 20384
+		libc.X__atomic_loadUint32(tls, __mw_ap5, bp+668, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp + 668))
 	}
 	if v4 = v1 == seg; v4 {
 		{
-			__atomic_load_ptr5 = sh + 20380
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr5, bp+672, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap6 = sh + 20380
+			libc.X__atomic_loadUint32(tls, __mw_ap6, bp+672, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*uint32_t)(__ccgo_ptr(bp + 672))
 		}
 	}
 	if v4 && v3 != next {
 		{
-			__atomic_load_ptr6 = sh + 64
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+680, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap7 = sh + 64
+			libc.X__atomic_loadUint64(tls, __mw_ap7, bp+680, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 680))
 		}
 		done = v2
@@ -26387,8 +26321,8 @@ func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 			rc = SQLITE_OK
 			if done == uint64(0) {
 				{
-					__atomic_load_ptr7 = sh + 32
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+688, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap8 = sh + 32
+					libc.X__atomic_loadUint64(tls, __mw_ap8, bp+688, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v9 = *(*uint64_t)(__ccgo_ptr(bp + 688))
 				}
 				rc = write_hdr(tls, sl, fd, v9)
@@ -26410,15 +26344,15 @@ func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 			libc.Xclose(tls, fd)
 			if rc == SQLITE_OK {
 				{
-					__atomic_store_ptr = sh + 64
+					__mw_ap9 = sh + 64
 					*(*uint64_t)(__ccgo_ptr(bp + 696)) = done
-					libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+696, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint64(tls, __mw_ap9, bp+696, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				if done >= (*mw_seglog)(unsafe.Pointer(sl)).Fseg_bytes {
 					seg_path(tls, sl, next, bp+704, uint64(640))
 					{
-						__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-						libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+						__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+						libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 						v13 = *(*int32)(__ccgo_ptr(bp))
 					}
 					if v13 != 0 {
@@ -26441,9 +26375,9 @@ func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 					if v15 == 0 {
 						sync_dir_of1(tls, bp+704)
 						{
-							__atomic_store_ptr1 = sh + 20380
+							__mw_ap10 = sh + 20380
 							*(*uint32_t)(__ccgo_ptr(bp + 1344)) = next
-							libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+1344, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							libc.X__atomic_storeUint32(tls, __mw_ap10, bp+1344, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						}
 					}
 				}
@@ -26451,9 +26385,9 @@ func Xmw_seglog_prefill_bg(tls *libc.TLS, db uintptr) {
 		}
 	}
 	{
-		__atomic_store_ptr2 = sh + 72
+		__mw_ap11 = sh + 72
 		*(*int32_t)(__ccgo_ptr(bp + 1348)) = libc.Int32FromInt32(0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+1348, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap11, bp+1348, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
@@ -26605,18 +26539,18 @@ func Xmw_seglog_discard(tls *libc.TLS, db uintptr, seg uint32_t, off uint64_t) {
 func Xmw_seglog_set_base(tls *libc.TLS, db uintptr, base uint64_t) (r int32) {
 	bp := tls.Alloc(640)
 	defer tls.Free(640)
-	var __atomic_load_ptr, __atomic_load_ptr1, sl uintptr
+	var __mw_ap, __mw_ap1, sl uintptr
 	var e, fd2, rc, v2, v4, v5, v6, v8 int32
 	var s, v1 uint32_t
 	var v10 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ uint32_t
 	var _ /* path at bp+8 */ [620]int8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, e, fd2, rc, s, sl, v1, v10, v2, v4, v5, v6, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, fd2, rc, s, sl, v1, v10, v2, v4, v5, v6, v8
 	sl = (*mw_db)(unsafe.Pointer(db)).Fsl
 	{
-		__atomic_load_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 20376
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 20376
+		libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 	}
 	s = v1
@@ -26628,8 +26562,8 @@ func Xmw_seglog_set_base(tls *libc.TLS, db uintptr, base uint64_t) (r int32) {
 	rc = write_hdr(tls, sl, fd2, base)
 	if v10 = rc == SQLITE_OK; v10 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v5 != 0 {
@@ -26666,25 +26600,25 @@ func Xmw_seglog_set_base(tls *libc.TLS, db uintptr, base uint64_t) (r int32) {
 func first_epoch_get(tls *libc.TLS, db uintptr, seg uint32_t) (r uint64_t) {
 	bp := tls.Alloc(688)
 	defer tls.Free(688)
-	var __atomic_load_ptr, __atomic_load_ptr1, sh uintptr
+	var __mw_ap, __mw_ap1, sh uintptr
 	var e, v, v2 uint64_t
 	var fd int32
 	var v1 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
 	var _ /* path at bp+16 */ [620]int8
 	var _ /* r at bp+640 */ rec_hdr
-	_, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, e, fd, sh, v, v1, v2
+	_, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, fd, sh, v, v1, v2
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_load_ptr = sh + 22448 + uintptr(seg%uint32(256))*4
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = sh + 22448 + uintptr(seg%uint32(256))*4
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	if v1 == seg {
 		{
-			__atomic_load_ptr1 = sh + 20400 + uintptr(seg%uint32(256))*8
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_acquire))
+			__mw_ap1 = sh + 20400 + uintptr(seg%uint32(256))*8
+			libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_acquire))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 		v = v2
@@ -26708,30 +26642,30 @@ func first_epoch_get(tls *libc.TLS, db uintptr, seg uint32_t) (r uint64_t) {
 func Xmw_seglog_trim(tls *libc.TLS, db uintptr, base uint64_t) {
 	bp := tls.Alloc(656)
 	defer tls.Free(656)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, m, sh, sl uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, m, sh, sl uintptr
 	var cur, mn, s, v1, v2 uint32_t
 	var e, fd2, hrc, i, v3, v5, v6, v7, v9 int32
 	var next_first uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+636 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+644 */ int32
-	var _ /* __atomic_load_tmp at bp+8 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+632 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+640 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+636 */ uint32_t
+	var _ /* __mw_ar at bp+644 */ int32
+	var _ /* __mw_ar at bp+8 */ uint32_t
+	var _ /* __mw_av at bp+632 */ uint32_t
+	var _ /* __mw_av at bp+640 */ int32
 	var _ /* path at bp+12 */ [620]int8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, cur, e, fd2, hrc, i, m, mn, next_first, s, sh, sl, v1, v2, v3, v5, v6, v7, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, cur, e, fd2, hrc, i, m, mn, next_first, s, sh, sl, v1, v2, v3, v5, v6, v7, v9
 	sl = (*mw_db)(unsafe.Pointer(db)).Fsl
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	{
-		__atomic_load_ptr1 = sh + 20376
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap1 = sh + 20376
+		libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 	}
 	mn = v1
 	{
-		__atomic_load_ptr2 = sh + 20384
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = sh + 20384
+		libc.X__atomic_loadUint32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint32_t)(__ccgo_ptr(bp + 8))
 	}
 	cur = v2
@@ -26749,8 +26683,8 @@ func Xmw_seglog_trim(tls *libc.TLS, db uintptr, base uint64_t) {
 		hrc = write_hdr(tls, sl, fd2, base)
 		if hrc == 0 {
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v6 = *(*int32)(__ccgo_ptr(bp))
 			}
 			if v6 != 0 {
@@ -26783,9 +26717,9 @@ func Xmw_seglog_trim(tls *libc.TLS, db uintptr, base uint64_t) {
 		libc.Xunlink(tls, bp+12)
 		mn = mn + 1
 		{
-			__atomic_store_ptr = sh + 20376
+			__mw_ap3 = sh + 20376
 			*(*uint32_t)(__ccgo_ptr(bp + 632)) = mn
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp+632, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap3, bp+632, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	libc.Xpthread_mutex_lock(tls, sl+48)
@@ -26796,20 +26730,20 @@ func Xmw_seglog_trim(tls *libc.TLS, db uintptr, base uint64_t) {
 		} // unmap what is gone: a use in flight blocks it until the next round
 		m = sl + 88 + uintptr(i)*40
 		{
-			__atomic_load_ptr3 = m
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+636, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap4 = m
+			libc.X__atomic_loadUint32(tls, __mw_ap4, bp+636, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint32_t)(__ccgo_ptr(bp + 636))
 		}
 		s = v1
 		if s != 0 && s < mn {
 			{
-				__atomic_store_ptr1 = m + 8
+				__mw_ap5 = m + 8
 				*(*int32)(__ccgo_ptr(bp + 640)) = int32(1)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+640, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap5, bp+640, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_load_ptr4 = m + 4
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+644, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap6 = m + 4
+				libc.X__atomic_loadInt32(tls, __mw_ap6, bp+644, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*int32)(__ccgo_ptr(bp + 644))
 			}
 			if v3 == 0 {
@@ -26847,13 +26781,13 @@ func now_ns3(tls *libc.TLS) (r uint64_t) {
 func Xmw_shared_visible_epoch(tls *libc.TLS, db uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _ = __atomic_load_ptr, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _ = __mw_ap, v1
 	{
-		__atomic_load_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 16
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 16
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	return v1
@@ -26889,17 +26823,17 @@ func Xmw_shared_read(tls *libc.TLS, db uintptr, pgno uint32_t, snap uint64_t, po
 func Xmw_shared_dbsize(tls *libc.TLS, db uintptr, snap uint64_t) (r uint32_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var v1 uint32_t
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+4 */ uint32_t
 	var _ /* pages at bp+0 */ uint32_t
-	_, _ = __atomic_load_ptr, v1
+	_, _ = __mw_ap, v1
 	if Xshidx_dbsize(tls, (*mw_db)(unsafe.Pointer(db)).Fix, snap, bp) != 0 {
 		return *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	{
-		__atomic_load_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 23520
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp+4, int32(memory_order_acquire))
+		__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 23520
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp+4, int32(memory_order_acquire))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 	}
 	return v1
@@ -26968,21 +26902,21 @@ func gc_crash_point(tls *libc.TLS) {
 func Xmw_shared_open(tls *libc.TLS, db uintptr) (r int32) {
 	bp := tls.Alloc(224)
 	defer tls.Free(224)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, e, ixp, v2 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, e, ixp, v2 uintptr
 	var lg uint32_t
 	var rc int32
 	var want uint64_t
 	var v3 mode_t
 	var v5 uint32
-	var _ /* __atomic_store_tmp at bp+192 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+200 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+208 */ uint32_t
+	var _ /* __mw_av at bp+192 */ uint64_t
+	var _ /* __mw_av at bp+200 */ uint64_t
+	var _ /* __mw_av at bp+208 */ uint32_t
 	var _ /* base at bp+168 */ uint64_t
 	var _ /* last at bp+176 */ uint64_t
 	var _ /* p at bp+144 */ shidx_params
 	var _ /* rc_ctx at bp+184 */ replay_ctx
 	var _ /* sb at bp+0 */ stat
-	_, _, _, _, _, _, _, _, _, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, e, ixp, lg, rc, want, v2, v3, v5
+	_, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, e, ixp, lg, rc, want, v2, v3, v5
 	ixp = Xmw_sidecar_path(tls, (*mw_db)(unsafe.Pointer(db)).Fpath, __ccgo_ts+6033)
 	if !(ixp != 0) {
 		return int32(SQLITE_NOMEM)
@@ -27052,19 +26986,19 @@ _4:
 			Xshidx_publish(tls, (*mw_db)(unsafe.Pointer(db)).Fix, *(*uint64_t)(__ccgo_ptr(bp + 176)))
 		}
 		{
-			__atomic_store_ptr = db + 48
+			__mw_ap = db + 48
 			*(*uint64_t)(__ccgo_ptr(bp + 192)) = *(*uint64_t)(__ccgo_ptr(bp + 176))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		} // (mw_mp_finish_open copies these into the shared header)
 		{
-			__atomic_store_ptr1 = db + 3416
+			__mw_ap1 = db + 3416
 			*(*uint64_t)(__ccgo_ptr(bp + 200)) = *(*uint64_t)(__ccgo_ptr(bp + 176))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap1, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23520
+			__mw_ap2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 23520
 			*(*uint32_t)(__ccgo_ptr(bp + 208)) = (*mw_store)(unsafe.Pointer((*mw_db)(unsafe.Pointer(db)).Fstore)).Fbase_dbsize
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr2, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap2, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	return SQLITE_OK
@@ -27073,29 +27007,29 @@ _4:
 func Xmw_shared_open_finish(tls *libc.TLS, db uintptr) (r int32) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, e, sh, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, e, sh, v4 uintptr
 	var us, v, v5, v6, v7 int32
 	var v1 uint64_t
 	var v2, v3 bool
 	var v9 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+24 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+56 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, e, sh, us, v, v1, v2, v3, v4, v5, v6, v7, v9
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+24 */ uint32_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+48 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+4 */ int32
+	var _ /* __mw_av at bp+40 */ uint64_t
+	var _ /* __mw_av at bp+56 */ uint32_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, e, sh, us, v, v1, v2, v3, v4, v5, v6, v7, v9
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	// A commit that a process that is gone had in flight is finished or undone before this open returns, not when some publisher happens to find the lock of the dead one: whoever opens the
 	// database (a restarted process, which then asks what became of the commit that it was making) must see its fate decided, and not decided after it has looked.
 	if v3 = (*mw_db)(unsafe.Pointer(db)).Fmp_stale_owner != 0; !v3 {
 		if v2 = !((*mw_db)(unsafe.Pointer(db)).Fmp_first != 0); v2 {
 			{
-				__atomic_load_ptr1 = sh + 23472
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap2 = sh + 23472
+				libc.X__atomic_loadUint64(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 			}
 		}
@@ -27109,8 +27043,8 @@ func Xmw_shared_open_finish(tls *libc.TLS, db uintptr) (r int32) {
 	if (*mw_db)(unsafe.Pointer(db)).Fmp_first != 0 {
 		v4 = uintptr(unsafe.Pointer(&dly2))
 		{
-			__atomic_load_ptr = v4
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = v4
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		v = v5
@@ -27123,9 +27057,9 @@ func Xmw_shared_open_finish(tls *libc.TLS, db uintptr) (r int32) {
 			}
 			v = v6
 			{
-				__atomic_store_ptr = v4
+				__mw_ap1 = v4
 				*(*int32)(__ccgo_ptr(bp + 4)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			}
 		}
 		v7 = v
@@ -27136,34 +27070,34 @@ func Xmw_shared_open_finish(tls *libc.TLS, db uintptr) (r int32) {
 			libc.Xusleep(tls, libc.Uint32FromInt32(us))
 		} // (tests: the time that the first process takes to finish the header)
 		{
-			__atomic_store_ptr1 = sh + 24
+			__mw_ap3 = sh + 24
 			{
-				__atomic_load_ptr2 = sh + 20384
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap4 = sh + 20384
+				libc.X__atomic_loadUint32(tls, __mw_ap4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v9 = *(*uint32_t)(__ccgo_ptr(bp + 24))
 			}
 			{
-				__atomic_load_ptr3 = sh + 20392
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap5 = sh + 20392
+				libc.X__atomic_loadUint64(tls, __mw_ap5, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 			}
 			*(*uint64_t)(__ccgo_ptr(bp + 16)) = uint64(v9)<<libc.Int32FromInt32(40) | v1
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr2 = sh + 16
+			__mw_ap6 = sh + 16
 			{
-				__atomic_load_ptr4 = db + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap7 = db + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap7, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v1 = *(*uint64_t)(__ccgo_ptr(bp + 48))
 			}
 			*(*uint64_t)(__ccgo_ptr(bp + 40)) = v1
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap6, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr3 = sh + 8
+			__mw_ap8 = sh + 8
 			*(*uint32_t)(__ccgo_ptr(bp + 56)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap8, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		libc.Xflock(tls, (*mw_db)(unsafe.Pointer(db)).Fmp_lockfd, int32(LOCK_SH)) // downgrade: others may proceed, now that the header is complete (before, a process that committed in between had its epoch overwritten by the one above: the epoch went back, the versions it installed stayed ahead of it, and every commit after that conflicted for ever)
 	}
@@ -27175,20 +27109,20 @@ var dly2 = -libc.Int32FromInt32(1) - libc.Int32FromInt32(0x7fffffff)
 func Xmw_shared_close(tls *libc.TLS, db uintptr, sole uint8) {
 	bp := tls.Alloc(1456)
 	defer tls.Free(1456)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, ixp, v1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, ixp, v1 uintptr
 	var clean uint8
 	var cur, mn, s, v2, v3 uint32_t
 	var v4, v5 uint64_t
 	var v6, v8 bool
 	var v7 int32
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ int32
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ int32
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
 	var _ /* p at bp+28 */ [700]int8
 	var _ /* p at bp+728 */ [700]int8
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, clean, cur, ixp, mn, s, v1, v2, v3, v4, v5, v6, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, clean, cur, ixp, mn, s, v1, v2, v3, v4, v5, v6, v7, v8
 	if sole != 0 {
 		v1 = Xmw_sidecar_path(tls, (*mw_db)(unsafe.Pointer(db)).Fpath, __ccgo_ts+6033)
 	} else {
@@ -27198,33 +27132,33 @@ func Xmw_shared_close(tls *libc.TLS, db uintptr, sole uint8) {
 	if (*mw_db)(unsafe.Pointer(db)).Fsl != 0 {
 		if sole != 0 {
 			{
-				__atomic_load_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 20376
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 20376
+				libc.X__atomic_loadUint32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp))
 			} // the last process: everything is in the real file now (or the log stays for recovery)
 			mn = v2
 			{
-				__atomic_load_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 20384
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 20384
+				libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 			}
 			cur = v3
 			if v6 = (*mw_db)(unsafe.Pointer(db)).Fopen_done != 0; v6 {
 				{
-					__atomic_load_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 32
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 32
+					libc.X__atomic_loadUint64(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v4 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 				}
 				{
-					__atomic_load_ptr3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 16
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 16
+					libc.X__atomic_loadUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v5 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 				}
 			}
 			if v8 = v6 && v4 == v5; v8 {
 				{
-					__atomic_load_ptr4 = db + 3408
-					libc.X__atomic_loadInt32(tls, __atomic_load_ptr4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap4 = db + 3408
+					libc.X__atomic_loadInt32(tls, __mw_ap4, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v7 = *(*int32)(__ccgo_ptr(bp + 24))
 				}
 			}
@@ -27263,33 +27197,33 @@ func Xmw_shared_close(tls *libc.TLS, db uintptr, sole uint8) {
 func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(272)
 	defer tls.Free(272)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr10, __atomic_store_ptr11, __atomic_store_ptr12, __atomic_store_ptr13, __atomic_store_ptr14, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, __atomic_store_ptr8, __atomic_store_ptr9, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap21, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, sh uintptr
 	var ce, committed, off, pe, v2, v3 uint64_t
 	var cs, seg, v1 uint32_t
 	var irc, prc, rc int32
 	var v4 bool
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+104 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+112 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+120 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+96 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+128 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+192 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+196 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+200 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+208 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+216 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+220 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+224 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+232 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+240 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+248 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+256 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+264 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+80 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+88 */ uint32_t
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+104 */ uint64_t
+	var _ /* __mw_ar at bp+112 */ uint32_t
+	var _ /* __mw_ar at bp+120 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_ar at bp+96 */ uint64_t
+	var _ /* __mw_av at bp+128 */ uint64_t
+	var _ /* __mw_av at bp+192 */ uint32_t
+	var _ /* __mw_av at bp+196 */ uint32_t
+	var _ /* __mw_av at bp+200 */ uint64_t
+	var _ /* __mw_av at bp+208 */ uint64_t
+	var _ /* __mw_av at bp+216 */ uint32_t
+	var _ /* __mw_av at bp+220 */ uint32_t
+	var _ /* __mw_av at bp+224 */ uint64_t
+	var _ /* __mw_av at bp+232 */ uint64_t
+	var _ /* __mw_av at bp+240 */ uint64_t
+	var _ /* __mw_av at bp+248 */ uint64_t
+	var _ /* __mw_av at bp+256 */ uint64_t
+	var _ /* __mw_av at bp+264 */ uint64_t
+	var _ /* __mw_av at bp+80 */ uint64_t
+	var _ /* __mw_av at bp+88 */ uint32_t
 	var _ /* d2 at bp+48 */ uint32_t
 	var _ /* dbsize at bp+160 */ uint32_t
 	var _ /* e2 at bp+24 */ uint64_t
@@ -27306,27 +27240,27 @@ func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 	var _ /* s2 at bp+32 */ uint64_t
 	var _ /* size at bp+144 */ uint64_t
 	var _ /* x2 at bp+52 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr10, __atomic_store_ptr11, __atomic_store_ptr12, __atomic_store_ptr13, __atomic_store_ptr14, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, __atomic_store_ptr8, __atomic_store_ptr9, ce, committed, cs, irc, off, pe, prc, rc, seg, sh, v1, v2, v3, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap21, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, ce, committed, cs, irc, off, pe, prc, rc, seg, sh, v1, v2, v3, v4
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	if (*mw_db)(unsafe.Pointer(db)).Fix != 0 {
 		Xshidx_gc_repair(tls, (*mw_db)(unsafe.Pointer(db)).Fix)
 	}
 	{
-		__atomic_load_ptr = sh + 20384
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = sh + 20384
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	} // a holder that died in the roll to a new segment: the cursor is in the new segment but still at the offset of the old one; there is no record at the head of a segment that was just rolled to
 	cs = v1
 	{
-		__atomic_load_ptr1 = sh + 20392
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap1 = sh + 20392
+		libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	ce = v2
 	if v4 = ce > uint64(MW_SEG_HDR); v4 {
 		{
-			__atomic_load_ptr2 = sh + 23472
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = sh + 23472
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v3 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 	}
@@ -27344,24 +27278,24 @@ func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 		libc.Xfree(tls, *(*uintptr)(__ccgo_ptr(bp + 72)))
 		if prc == int32(SQLITE_NOTFOUND) {
 			{
-				__atomic_store_ptr = sh + 20392
+				__mw_ap3 = sh + 20392
 				*(*uint64_t)(__ccgo_ptr(bp + 80)) = libc.Uint64FromInt32(libc.Int32FromInt32(MW_SEG_HDR))
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+80, int32(memory_order_release))
+				libc.X__atomic_storeUint64(tls, __mw_ap3, bp+80, int32(memory_order_release))
 			}
 		} else {
 			if prc != SQLITE_OK {
 				{
-					__atomic_store_ptr1 = sh + 23512
+					__mw_ap4 = sh + 23512
 					*(*uint32_t)(__ccgo_ptr(bp + 88)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint32(tls, __mw_ap4, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				return
 			}
 		} // (the segment could not be looked at: not known to be empty, and the next append would overwrite it)
 	}
 	{
-		__atomic_load_ptr3 = sh + 23472
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+96, int32(memory_order_acquire))
+		__mw_ap5 = sh + 23472
+		libc.X__atomic_loadUint64(tls, __mw_ap5, bp+96, int32(memory_order_acquire))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 96))
 	}
 	pe = v2
@@ -27369,28 +27303,28 @@ func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 		return
 	}
 	{
-		__atomic_load_ptr4 = sh + 16
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+104, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap6 = sh + 16
+		libc.X__atomic_loadUint64(tls, __mw_ap6, bp+104, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 104))
 	}
 	committed = v2
 	{
-		__atomic_load_ptr5 = sh + 23488
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr5, bp+112, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap7 = sh + 23488
+		libc.X__atomic_loadUint32(tls, __mw_ap7, bp+112, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp + 112))
 	}
 	seg = v1
 	{
-		__atomic_load_ptr6 = sh + 23480
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+120, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap8 = sh + 23480
+		libc.X__atomic_loadUint64(tls, __mw_ap8, bp+120, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 120))
 	}
 	off = v3
 	if pe != committed+uint64(1) {
 		{
-			__atomic_store_ptr2 = sh + 23472
+			__mw_ap9 = sh + 23472
 			*(*uint64_t)(__ccgo_ptr(bp + 128)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap9, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		return
 	} // (it did get visible: nothing to do)
@@ -27405,28 +27339,28 @@ func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 	rc = Xmw_seglog_peek(tls, db, seg, off, bp+136, bp+160, bp+168, bp+176, bp+184, bp+164, bp+152, bp+144)
 	if rc != SQLITE_OK && rc != int32(SQLITE_NOTFOUND) {
 		{
-			__atomic_store_ptr3 = sh + 23512
+			__mw_ap10 = sh + 23512
 			*(*uint32_t)(__ccgo_ptr(bp + 192)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap10, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		return
 	} // (could not be read: not known to be torn, and to undo it could undo a record that was complete)
 	if rc != SQLITE_OK || *(*uint64_t)(__ccgo_ptr(bp + 136)) != pe { // torn or never written: undo
 		Xmw_seglog_discard(tls, db, seg, off)
 		{
-			__atomic_store_ptr4 = sh + 20384
+			__mw_ap11 = sh + 20384
 			*(*uint32_t)(__ccgo_ptr(bp + 196)) = seg
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr4, bp+196, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap11, bp+196, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr5 = sh + 20392
+			__mw_ap12 = sh + 20392
 			*(*uint64_t)(__ccgo_ptr(bp + 200)) = off
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+200, int32(memory_order_release))
+			libc.X__atomic_storeUint64(tls, __mw_ap12, bp+200, int32(memory_order_release))
 		}
 		{
-			__atomic_store_ptr6 = sh + 23472
+			__mw_ap13 = sh + 23472
 			*(*uint64_t)(__ccgo_ptr(bp + 208)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr6, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap13, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		return
 	}
@@ -27440,9 +27374,9 @@ func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 	}
 	if irc != 0 { // no room even then: not published half, the commits stop until the next open replays the log
 		{
-			__atomic_store_ptr7 = sh + 23512
+			__mw_ap14 = sh + 23512
 			*(*uint32_t)(__ccgo_ptr(bp + 216)) = libc.Uint32FromInt32(libc.Int32FromInt32(1))
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr7, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap14, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		libc.Xfree(tls, *(*uintptr)(__ccgo_ptr(bp + 176)))
 		libc.Xfree(tls, *(*uintptr)(__ccgo_ptr(bp + 184)))
@@ -27450,40 +27384,40 @@ func Xmw_shared_repair(tls *libc.TLS, db uintptr) {
 	}
 	// (the owner maps follow commits by their pages: this one's were not applied: rebuilt at the next use)
 	{
-		__atomic_store_ptr8 = sh + 20384
+		__mw_ap15 = sh + 20384
 		*(*uint32_t)(__ccgo_ptr(bp + 220)) = seg
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr8, bp+220, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint32(tls, __mw_ap15, bp+220, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr9 = sh + 20392
+		__mw_ap16 = sh + 20392
 		*(*uint64_t)(__ccgo_ptr(bp + 224)) = off + *(*uint64_t)(__ccgo_ptr(bp + 144))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr9, bp+224, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap16, bp+224, int32(memory_order_release))
 	}
 	{
-		__atomic_store_ptr10 = db + 3416
+		__mw_ap17 = db + 3416
 		*(*uint64_t)(__ccgo_ptr(bp + 232)) = *(*uint64_t)(__ccgo_ptr(bp + 136))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr10, bp+232, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap17, bp+232, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr11 = sh + 24
+		__mw_ap18 = sh + 24
 		*(*uint64_t)(__ccgo_ptr(bp + 240)) = uint64(seg)<<libc.Int32FromInt32(40) | (off + *(*uint64_t)(__ccgo_ptr(bp + 144)))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr11, bp+240, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap18, bp+240, int32(memory_order_release))
 	}
 	Xshidx_publish(tls, (*mw_db)(unsafe.Pointer(db)).Fix, *(*uint64_t)(__ccgo_ptr(bp + 136)))
 	{
-		__atomic_store_ptr12 = sh + 16
+		__mw_ap19 = sh + 16
 		*(*uint64_t)(__ccgo_ptr(bp + 248)) = *(*uint64_t)(__ccgo_ptr(bp + 136))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr12, bp+248, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap19, bp+248, int32(memory_order_release))
 	}
 	{
-		__atomic_store_ptr13 = db + 48
+		__mw_ap20 = db + 48
 		*(*uint64_t)(__ccgo_ptr(bp + 256)) = *(*uint64_t)(__ccgo_ptr(bp + 136))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr13, bp+256, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap20, bp+256, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr14 = sh + 23472
+		__mw_ap21 = sh + 23472
 		*(*uint64_t)(__ccgo_ptr(bp + 264)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr14, bp+264, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap21, bp+264, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	libc.Xfree(tls, *(*uintptr)(__ccgo_ptr(bp + 176)))
 	libc.Xfree(tls, *(*uintptr)(__ccgo_ptr(bp + 184)))
@@ -27512,16 +27446,16 @@ func cmp_pg1(tls *libc.TLS, a uintptr, b uintptr) (r int32) {
 func shared_gc(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, sh uintptr
+	var __mw_ap, __mw_ap1, sh uintptr
 	var busy, floor, v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, busy, floor, sh, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, busy, floor, sh, v1
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	floor = Xmw_mp_compaction_target(tls, db)
 	{
-		__atomic_load_ptr = sh + 23552
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = sh + 23552
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	busy = v1
@@ -27529,8 +27463,8 @@ func shared_gc(tls *libc.TLS, db uintptr) {
 		floor = busy
 	}
 	{
-		__atomic_load_ptr1 = sh + 32
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap1 = sh + 32
+		libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	Xshidx_gc_floor(tls, (*mw_db)(unsafe.Pointer(db)).Fix, floor, v1)
@@ -27542,7 +27476,7 @@ func shared_gc(tls *libc.TLS, db uintptr) {
 func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pgnos uintptr, images uintptr, n int32, ws_dbsize uint32_t, snap_dbsize uint32_t, sync int32, out_epoch uintptr) (r int32) {
 	bp := tls.Alloc(304)
 	defer tls.Free(304)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr10, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, __atomic_store_ptr8, __atomic_store_ptr9, bufs, ch, e, f, ix, locs, newp, oldp, sh, tmp, used, v16 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, bufs, ch, e, f, ix, locs, newp, oldp, sh, tmp, used, v16 uintptr
 	var _i, _i1, _i2, _i3, _i4, _i5, _i6, i, i1, k, k1, mb, nused, rc, src, v, v11, v10, v8 int32
 	var adopt, have_old, used_built uint8
 	var epoch, he, he1, he2, m, over, sn, ta0, ti0, tv0, v14 uint64_t
@@ -27551,46 +27485,46 @@ func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pg
 	var v15 uint32
 	var v5 uint64
 	var v3 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+12 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+184 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+192 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+204 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+216 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32
-	var _ /* __atomic_store_tmp at bp+200 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+208 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+224 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+232 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+240 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+248 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+256 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+264 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+272 */ int32
-	var _ /* __atomic_store_tmp at bp+280 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+12 */ uint32_t
+	var _ /* __mw_ar at bp+184 */ uint32_t
+	var _ /* __mw_ar at bp+192 */ uint64_t
+	var _ /* __mw_ar at bp+204 */ uint32_t
+	var _ /* __mw_ar at bp+216 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ int32
+	var _ /* __mw_av at bp+200 */ uint32_t
+	var _ /* __mw_av at bp+208 */ uint64_t
+	var _ /* __mw_av at bp+224 */ uint64_t
+	var _ /* __mw_av at bp+232 */ uint64_t
+	var _ /* __mw_av at bp+240 */ uint64_t
+	var _ /* __mw_av at bp+248 */ uint64_t
+	var _ /* __mw_av at bp+256 */ uint64_t
+	var _ /* __mw_av at bp+264 */ uint64_t
+	var _ /* __mw_av at bp+272 */ int32
+	var _ /* __mw_av at bp+280 */ uint64_t
+	var _ /* __mw_av at bp+4 */ int32
 	var _ /* c at bp+16 */ [4]uint8_t
 	var _ /* end at bp+168 */ uint64_t
 	var _ /* ext_loc at bp+176 */ uint64_t
 	var _ /* locs_small at bp+32 */ [16]uint64_t
 	var _ /* seg at bp+160 */ uint32_t
 	var _ /* ts at bp+288 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr10, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, __atomic_store_ptr7, __atomic_store_ptr8, __atomic_store_ptr9, _i, _i1, _i2, _i3, _i4, _i5, _i6, adopt, bufs, ch, e, epoch, f, have_old, he, he1, he2, i, i1, ix, k, k1, last_size, latest, locs, m, mb, new_dbsize, newp, nused, oldp, over, pg, pgsz, rc, sh, sn, src, ta0, ti0, tmp, tv0, used, used_built, v, v11, v10, v14, v15, v16, v2, v3, v5, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, _i, _i1, _i2, _i3, _i4, _i5, _i6, adopt, bufs, ch, e, epoch, f, have_old, he, he1, he2, i, i1, ix, k, k1, last_size, latest, locs, m, mb, new_dbsize, newp, nused, oldp, over, pg, pgsz, rc, sh, sn, src, ta0, ti0, tmp, tv0, used, used_built, v, v11, v10, v14, v15, v16, v2, v3, v5, v8
 	sh = (*mw_db)(unsafe.Pointer(db1)).Fshm
 	ix = (*mw_db)(unsafe.Pointer(db1)).Fix
 	pgsz = libc.Uint64FromInt32((*mw_store)(unsafe.Pointer((*mw_db)(unsafe.Pointer(db1)).Fstore)).Fpgsz)
 	adopt = libc.BoolUint8(v1 != 0 && (*mw_validate)(unsafe.Pointer(v1)).Fadopt_images != 0)
 	rc = SQLITE_OK
 	{
-		__atomic_load_ptr1 = db1 + 3408
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = db1 + 3408
+		libc.X__atomic_loadInt32(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v11 = *(*int32)(__ccgo_ptr(bp + 8))
 	}
 	if v3 = v11 != 0; !v3 {
 		{
-			__atomic_load_ptr2 = sh + 23512
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap3 = sh + 23512
+			libc.X__atomic_loadUint32(tls, __mw_ap3, bp+12, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 12))
 		}
 	}
@@ -27761,8 +27695,8 @@ func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pg
 		}
 	}
 	{
-		__atomic_load_ptr3 = sh + 16
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+24, int32(memory_order_acquire))
+		__mw_ap4 = sh + 16
+		libc.X__atomic_loadUint64(tls, __mw_ap4, bp+24, int32(memory_order_acquire))
 		v14 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 	}
 	// ---- assign the epoch, append to the log, install, publish ------------------------------------------
@@ -27847,40 +27781,40 @@ func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pg
 	ti0 = v5
 	if Xmw_fault_hit(tls, int32(MW_FAULT_INSTALL_ERR)) != 0 || Xshidx_install(tls, ix, epoch, new_dbsize, n, pgnos, locs) != 0 { // (nothing was installed: the record is taken out of the log again, so that the log has exactly one record for the epoch that the next commit takes)
 		{
-			__atomic_load_ptr4 = sh + 23488
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr4, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap5 = sh + 23488
+			libc.X__atomic_loadUint32(tls, __mw_ap5, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp + 184))
 		}
 		{
-			__atomic_load_ptr5 = sh + 23480
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap6 = sh + 23480
+			libc.X__atomic_loadUint64(tls, __mw_ap6, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v14 = *(*uint64_t)(__ccgo_ptr(bp + 192))
 		}
 		Xmw_seglog_discard(tls, db1, v2, v14)
 		{
-			__atomic_store_ptr1 = sh + 20384
+			__mw_ap7 = sh + 20384
 			{
-				__atomic_load_ptr6 = sh + 23488
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr6, bp+204, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap8 = sh + 23488
+				libc.X__atomic_loadUint32(tls, __mw_ap8, bp+204, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp + 204))
 			}
 			*(*uint32_t)(__ccgo_ptr(bp + 200)) = v2
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint32(tls, __mw_ap7, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr2 = sh + 20392
+			__mw_ap9 = sh + 20392
 			{
-				__atomic_load_ptr7 = sh + 23480
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap10 = sh + 23480
+				libc.X__atomic_loadUint64(tls, __mw_ap10, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v14 = *(*uint64_t)(__ccgo_ptr(bp + 216))
 			}
 			*(*uint64_t)(__ccgo_ptr(bp + 208)) = v14
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+208, int32(memory_order_release))
+			libc.X__atomic_storeUint64(tls, __mw_ap9, bp+208, int32(memory_order_release))
 		}
 		{
-			__atomic_store_ptr3 = sh + 23472
+			__mw_ap11 = sh + 23472
 			*(*uint64_t)(__ccgo_ptr(bp + 224)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+224, int32(memory_order_release))
+			libc.X__atomic_storeUint64(tls, __mw_ap11, bp+224, int32(memory_order_release))
 		}
 		if n > int32(16) {
 			libc.Xfree(tls, locs)
@@ -27925,30 +27859,30 @@ func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pg
 	}
 	Xmw_fault_hit(tls, int32(MW_CRASH_SHARED_INSTALLED)) // (installed, not visible)
 	{
-		__atomic_store_ptr4 = db1 + 3416
+		__mw_ap12 = db1 + 3416
 		*(*uint64_t)(__ccgo_ptr(bp + 232)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr4, bp+232, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap12, bp+232, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr5 = sh + 24
+		__mw_ap13 = sh + 24
 		*(*uint64_t)(__ccgo_ptr(bp + 240)) = uint64(*(*uint32_t)(__ccgo_ptr(bp + 160)))<<libc.Int32FromInt32(40) | *(*uint64_t)(__ccgo_ptr(bp + 168))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+240, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap13, bp+240, int32(memory_order_release))
 	}
 	Xshidx_publish(tls, ix, epoch)
 	{
-		__atomic_store_ptr6 = sh + 16
+		__mw_ap14 = sh + 16
 		*(*uint64_t)(__ccgo_ptr(bp + 248)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr6, bp+248, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap14, bp+248, int32(memory_order_release))
 	} // (the record is visible to the other processes before it is durable: as in the other mode, an acknowledged commit is never lost)
 	{
-		__atomic_store_ptr7 = db1 + 48
+		__mw_ap15 = db1 + 48
 		*(*uint64_t)(__ccgo_ptr(bp + 256)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr7, bp+256, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap15, bp+256, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr8 = sh + 23472
+		__mw_ap16 = sh + 23472
 		*(*uint64_t)(__ccgo_ptr(bp + 264)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr8, bp+264, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap16, bp+264, int32(memory_order_release))
 	} // (visible: nothing is pending any more)
 	Xmw_fault_hit(tls, int32(MW_CRASH_AFTER_LOG))
 	Xmw_fault_hit(tls, int32(MW_CRASH_AFTER_VISIBLE))
@@ -27956,26 +27890,26 @@ func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pg
 		src = Xmw_seglog_sync(tls, db1, *(*uint32_t)(__ccgo_ptr(bp + 160)), *(*uint64_t)(__ccgo_ptr(bp + 168)))
 		if src != SQLITE_OK {
 			{
-				__atomic_store_ptr9 = db1 + 3408
+				__mw_ap17 = db1 + 3408
 				*(*int32)(__ccgo_ptr(bp + 272)) = int32(1)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr9, bp+272, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap17, bp+272, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			return src
 		}
 	}
 	if (*mw_db)(unsafe.Pointer(db1)).Fgc_interval > 0 && libc.Uint64FromInt32(libc.Int32FromUint64(libc.X__atomic_fetch_addUint64(tls, db1+11872, libc.Uint64FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST)))+libc.Int32FromInt32(1)) >= libc.Uint64FromInt32((*mw_db)(unsafe.Pointer(db1)).Fgc_interval) {
 		{
-			__atomic_store_ptr10 = db1 + 11872
+			__mw_ap18 = db1 + 11872
 			*(*uint64_t)(__ccgo_ptr(bp + 280)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr10, bp+280, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap18, bp+280, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		shared_gc(tls, db1)
 	}
 	if v3 = (*mw_db)(unsafe.Pointer(db1)).Flog_max_bytes != 0; v3 {
 		v16 = uintptr(unsafe.Pointer(&ovr2))
 		{
-			__atomic_load_ptr = v16
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = v16
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v11 = *(*int32)(__ccgo_ptr(bp))
 		}
 		v = v11
@@ -27988,9 +27922,9 @@ func Xmw_shared_publish(tls *libc.TLS, db1 uintptr, lane uintptr, v1 uintptr, pg
 			}
 			v = v8
 			{
-				__atomic_store_ptr = v16
+				__mw_ap1 = v16
 				*(*int32)(__ccgo_ptr(bp + 4)) = v
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+				libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 			}
 		}
 		v10 = v
@@ -28121,29 +28055,29 @@ func cmp_collect(tls *libc.TLS, p uintptr, pgno uint32_t, epoch uint64_t, loc ui
 func Xmw_shared_compact_claim(tls *libc.TLS, db uintptr, by_size uint8) (r uint8) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, sh uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, sh uintptr
 	var end, iv, now, v1 uint64_t
 	var who, v2 int32_t
 	var v3 int32
-	var _ /* __atomic_compare_exchange_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ int32_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+40 */ int32_t
+	var _ /* __mw_ad at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ int32_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+40 */ int32_t
 	var _ /* req at bp+0 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, end, iv, now, sh, who, v1, v2, v3
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, end, iv, now, sh, who, v1, v2, v3
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	now = now_ns3(tls)
 	{
-		__atomic_load_ptr = sh + 23528
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap = sh + 23528
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	*(*uint64_t)(__ccgo_ptr(bp)) = v1
 	if *(*uint64_t)(__ccgo_ptr(bp)) != 0 && now-*(*uint64_t)(__ccgo_ptr(bp)) < uint64(2000000000) {
 		{
-			__atomic_load_ptr1 = sh + 23536
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = sh + 23536
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32_t)(__ccgo_ptr(bp + 16))
 		}
 		who = v2 // (0: the claimant has not written its number yet)
@@ -28159,8 +28093,8 @@ func Xmw_shared_compact_claim(tls *libc.TLS, db uintptr, by_size uint8) (r uint8
 		}
 		iv = uint64(libc.Uint64FromInt32(v3)) * uint64(1000000)
 		{
-			__atomic_load_ptr2 = sh + 23544
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = sh + 23544
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 		}
 		end = v1
@@ -28169,17 +28103,17 @@ func Xmw_shared_compact_claim(tls *libc.TLS, db uintptr, by_size uint8) (r uint8
 		}
 	}
 	{
-		__atomic_compare_exchange_ptr = sh + 23528
+		__mw_ap3 = sh + 23528
 		*(*uint64_t)(__ccgo_ptr(bp + 32)) = now
-		v3 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr, bp, bp+32, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		v3 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap3, bp, bp+32, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if !(v3 != 0) {
 		return libc.BoolUint8(false1 != 0)
 	}
 	{
-		__atomic_store_ptr = sh + 23536
+		__mw_ap4 = sh + 23536
 		*(*int32_t)(__ccgo_ptr(bp + 40)) = libc.Xgetpid(tls)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap4, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	(*mw_db)(unsafe.Pointer(db)).Fcompact_claimed = libc.BoolUint8(true1 != 0)
 	return libc.BoolUint8(true1 != 0)
@@ -28189,7 +28123,7 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	bp := tls.Alloc(256)
 	defer tls.Free(256)
 	var T, base, lp, t0, visible, v3 uint64_t
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, run, sh, v10 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, run, sh, v10 uintptr
 	var e, e1, e2, fd4, n2, rc, v1, v13, v15, v16, v9 int32
 	var first, i uint32_t
 	var h, v11 size_t
@@ -28198,23 +28132,23 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	var v12 off_t
 	var v5 uint64
 	var v2 bool
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_load_tmp at bp+128 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+136 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+152 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+48 */ int32
-	var _ /* __atomic_store_tmp at bp+144 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+164 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+168 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+176 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+184 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+192 */ int32_t
-	var _ /* __atomic_store_tmp at bp+200 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_ar at bp+128 */ uint64_t
+	var _ /* __mw_ar at bp+136 */ uint64_t
+	var _ /* __mw_ar at bp+152 */ uint64_t
+	var _ /* __mw_ar at bp+48 */ int32
+	var _ /* __mw_av at bp+144 */ uint64_t
+	var _ /* __mw_av at bp+164 */ uint32_t
+	var _ /* __mw_av at bp+168 */ uint64_t
+	var _ /* __mw_av at bp+176 */ uint64_t
+	var _ /* __mw_av at bp+184 */ uint64_t
+	var _ /* __mw_av at bp+192 */ int32_t
+	var _ /* __mw_av at bp+200 */ uint64_t
 	var _ /* c at bp+56 */ cmp_ctx
 	var _ /* local at bp+16 */ mw_compact_result
 	var _ /* part at bp+8 */ size_t
 	var _ /* size_pages at bp+160 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = T, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, __atomic_store_ptr6, base, e, e1, e2, fd4, first, h, i, locked, lp, n2, rc, run, sh, t0, visible, w, w1, v1, v10, v11, v12, v13, v15, v16, v18, v2, v3, v5, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = T, __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, base, e, e1, e2, fd4, first, h, i, locked, lp, n2, rc, run, sh, t0, visible, w, w1, v1, v10, v11, v12, v13, v15, v16, v18, v2, v3, v5, v9
 	if !(out != 0) {
 		out = bp + 16
 	}
@@ -28222,8 +28156,8 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	sh = (*mw_db)(unsafe.Pointer(db)).Fshm
 	if v2 = !((*mw_db)(unsafe.Pointer(db)).Fix != 0) || !((*mw_db)(unsafe.Pointer(db)).Fsl != 0); !v2 {
 		{
-			__atomic_load_ptr1 = db + 3408
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap1 = db + 3408
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*int32)(__ccgo_ptr(bp + 48))
 		}
 	}
@@ -28244,8 +28178,8 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	Xmw_mp_lock(tls, db)
 	T = Xmw_mp_compaction_target(tls, db)
 	{
-		__atomic_load_ptr2 = sh + 16
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = sh + 16
+		libc.X__atomic_loadUint64(tls, __mw_ap2, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 128))
 	}
 	visible = v3
@@ -28253,24 +28187,24 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 		T = visible
 	}
 	{
-		__atomic_load_ptr3 = sh + 32
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+136, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap3 = sh + 32
+		libc.X__atomic_loadUint64(tls, __mw_ap3, bp+136, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 136))
 	}
 	base = v3
 	{
-		__atomic_store_ptr = sh + 23552
+		__mw_ap4 = sh + 23552
 		if T > base {
 			v5 = T
 		} else {
 			v5 = uint64(0)
 		}
 		*(*uint64_t)(__ccgo_ptr(bp + 144)) = v5
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+144, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap4, bp+144, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_load_ptr4 = sh + 24
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+152, int32(memory_order_acquire))
+		__mw_ap5 = sh + 24
+		libc.X__atomic_loadUint64(tls, __mw_ap5, bp+152, int32(memory_order_acquire))
 		v3 = *(*uint64_t)(__ccgo_ptr(bp + 152))
 	} // (we hold the compaction lock: a value that is there is the one of a compactor that died)
 	lp = v3 // (where the log ends with the commits up to T in it: they are visible before their fsync, so what goes into the file must first be durable in the log)
@@ -28331,8 +28265,8 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 		v12 = libc.Int64FromUint32(first-libc.Uint32FromInt32(1)) * libc.Int64FromUint64((*(*cmp_ctx)(__ccgo_ptr(bp + 56))).Fpgsz)
 		*(*size_t)(__ccgo_ptr(bp + 8)) = uint64(0)
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v15 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v15 != 0 {
@@ -28378,8 +28312,8 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	*(*uint32_t)(__ccgo_ptr(bp + 160)) = uint32(0)
 	if v2 = rc == SQLITE_OK && Xshidx_dbsize(tls, (*mw_db)(unsafe.Pointer(db)).Fix, T, bp+160) != 0 && *(*uint32_t)(__ccgo_ptr(bp + 160)) != 0; v2 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v13 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v13 != 0 {
@@ -28405,8 +28339,8 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 	}
 	if v2 = rc == SQLITE_OK; v2 {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v13 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v13 != 0 {
@@ -28441,15 +28375,15 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 		if rc == SQLITE_OK {
 			if *(*uint32_t)(__ccgo_ptr(bp + 160)) != 0 {
 				{
-					__atomic_store_ptr1 = sh + 23520
+					__mw_ap6 = sh + 23520
 					*(*uint32_t)(__ccgo_ptr(bp + 164)) = *(*uint32_t)(__ccgo_ptr(bp + 160))
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+164, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeUint32(tls, __mw_ap6, bp+164, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 			}
 			{
-				__atomic_store_ptr2 = sh + 32
+				__mw_ap7 = sh + 32
 				*(*uint64_t)(__ccgo_ptr(bp + 168)) = T
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+168, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap7, bp+168, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			Xmw_fault_hit(tls, int32(MW_CRASH_COMPACT_BASE))
 		}
@@ -28458,9 +28392,9 @@ func Xmw_shared_compact(tls *libc.TLS, db uintptr, out uintptr) (r int32) {
 done_busy:
 	;
 	{
-		__atomic_store_ptr3 = sh + 23552
+		__mw_ap8 = sh + 23552
 		*(*uint64_t)(__ccgo_ptr(bp + 176)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr3, bp+176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap8, bp+176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if rc == SQLITE_OK {
 		Xmw_seglog_trim(tls, db, T)
@@ -28483,21 +28417,21 @@ done:
 		libc.Xfprintf(tls, libc.Xstderr, __ccgo_ts+6115, libc.VaList(bp+216, float64(now_ns3(tls)/libc.Uint64FromUint64(1000000)%libc.Uint64FromInt32(100000)), libc.Xgetpid(tls), float64(now_ns3(tls)-t0)/float64(1e+06), (*mw_compact_result)(unsafe.Pointer(out)).Fpages_written, rc))
 	}
 	{
-		__atomic_store_ptr4 = sh + 23544
+		__mw_ap9 = sh + 23544
 		*(*uint64_t)(__ccgo_ptr(bp + 184)) = now_ns3(tls)
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr4, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap9, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	if (*mw_db)(unsafe.Pointer(db)).Fcompact_claimed != 0 {
 		(*mw_db)(unsafe.Pointer(db)).Fcompact_claimed = libc.BoolUint8(false1 != 0)
 		{
-			__atomic_store_ptr5 = sh + 23536
+			__mw_ap10 = sh + 23536
 			*(*int32_t)(__ccgo_ptr(bp + 192)) = libc.Int32FromInt32(0)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr5, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap10, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr6 = sh + 23528
+			__mw_ap11 = sh + 23528
 			*(*uint64_t)(__ccgo_ptr(bp + 200)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr6, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap11, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	libc.Xpthread_mutex_unlock(tls, db+11704)
@@ -28586,18 +28520,18 @@ type hdr = struct {
 func head_ref(tls *libc.TLS, ix uintptr, pgno uint32_t, create uint8) (r uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v3 uintptr
+	var __mw_ap, __mw_ap1, v3 uintptr
 	var b, bi, v1 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+4 */ uint32_t
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, b, bi, v1, v3
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_av at bp+4 */ uint32_t
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, b, bi, v1, v3
 	b = pgno >> int32(BLOCK_BITS)
 	if b >= (*hdr)(unsafe.Pointer((*shidx)(unsafe.Pointer(ix)).Fh)).Fdir_n {
 		return libc.UintptrFromInt32(0)
 	}
 	{
-		__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	bi = v1
@@ -28613,9 +28547,9 @@ func head_ref(tls *libc.TLS, ix uintptr, pgno uint32_t, create uint8) (r uintptr
 		v1 = *(*uint32_t)(unsafe.Pointer(v3))
 		bi = v1 // (1-based; writer only)
 		{
-			__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
+			__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
 			*(*uint32_t)(__ccgo_ptr(bp + 4)) = bi
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp+4, int32(memory_order_release))
+			libc.X__atomic_storeUint32(tls, __mw_ap1, bp+4, int32(memory_order_release))
 		}
 	}
 	return (*shidx)(unsafe.Pointer(ix)).Fblocks + uintptr(uint64(bi-libc.Uint32FromInt32(1))*uint64(libc.Uint32FromUint32(1)<<libc.Int32FromInt32(BLOCK_BITS))+uint64(pgno&(libc.Uint32FromUint32(1)<<libc.Int32FromInt32(BLOCK_BITS)-libc.Uint32FromInt32(1))))*4
@@ -28630,18 +28564,18 @@ func align_up(tls *libc.TLS, v size_t, a size_t) (r size_t) {
 func Xshidx_open(tls *libc.TLS, path uintptr, params uintptr) (r uintptr) {
 	bp := tls.Alloc(400)
 	defer tls.Free(400)
-	var __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, h1, hp, ix, m, m1, sl, v12 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, h1, hp, ix, m, m1, sl, v12 uintptr
 	var e, e1, e2, e3, e4, fd2, v2, v4, v5, v6 int32
 	var i uint32_t
 	var p shidx_params
 	var v1 uint32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+352 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+360 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+368 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+352 */ uint64_t
+	var _ /* __mw_av at bp+360 */ uint64_t
+	var _ /* __mw_av at bp+368 */ uint64_t
 	var _ /* h at bp+152 */ hdr
 	var _ /* sb at bp+8 */ stat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, e, e1, e2, e3, e4, fd2, h1, hp, i, ix, m, m1, p, sl, v1, v12, v2, v4, v5, v6
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, e, e1, e2, e3, e4, fd2, h1, hp, i, ix, m, m1, p, sl, v1, v12, v2, v4, v5, v6
 	if params != 0 && (*shidx_params)(unsafe.Pointer(params)).Fmode != 0 {
 		v1 = (*shidx_params)(unsafe.Pointer(params)).Fmode
 	} else {
@@ -28703,8 +28637,8 @@ func Xshidx_open(tls *libc.TLS, path uintptr, params uintptr) (r uintptr) {
 		(*(*hdr)(__ccgo_ptr(bp + 152))).Foff_cand = align_up(tls, (*(*hdr)(__ccgo_ptr(bp + 152))).Foff_slots+uint64(p.Fnslots)*uint64(64), uint64(4096))
 		(*(*hdr)(__ccgo_ptr(bp + 152))).Ftotal = align_up(tls, (*(*hdr)(__ccgo_ptr(bp + 152))).Foff_cand+uint64(p.Fmax_cands)*uint64(4), uint64(4096))
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v5 != 0 {
@@ -28732,8 +28666,8 @@ func Xshidx_open(tls *libc.TLS, path uintptr, params uintptr) (r uintptr) {
 			return libc.UintptrFromInt32(0)
 		}
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v5 != 0 {
@@ -28770,9 +28704,9 @@ func Xshidx_open(tls *libc.TLS, path uintptr, params uintptr) (r uintptr) {
 				break
 			}
 			{
-				__atomic_store_ptr = sl + uintptr(i)*64
+				__mw_ap1 = sl + uintptr(i)*64
 				*(*uint64_t)(__ccgo_ptr(bp + 352)) = libc.Uint64FromUint64(0xffffffffffffffff)
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+352, libc.Int32FromInt32(__ATOMIC_RELAXED))
+				libc.X__atomic_storeUint64(tls, __mw_ap1, bp+352, libc.Int32FromInt32(__ATOMIC_RELAXED))
 			}
 			goto _14
 		_14:
@@ -28780,20 +28714,20 @@ func Xshidx_open(tls *libc.TLS, path uintptr, params uintptr) (r uintptr) {
 			i = i + 1
 		}
 		{
-			__atomic_store_ptr1 = hp + 88
+			__mw_ap2 = hp + 88
 			*(*uint64_t)(__ccgo_ptr(bp + 360)) = libc.Uint64FromInt32(libc.Int32FromInt32(1))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+360, libc.Int32FromInt32(__ATOMIC_RELAXED))
+			libc.X__atomic_storeUint64(tls, __mw_ap2, bp+360, libc.Int32FromInt32(__ATOMIC_RELAXED))
 		}
 		{
-			__atomic_store_ptr2 = hp + 96
+			__mw_ap3 = hp + 96
 			*(*uint64_t)(__ccgo_ptr(bp + 368)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+368, libc.Int32FromInt32(__ATOMIC_RELAXED))
+			libc.X__atomic_storeUint64(tls, __mw_ap3, bp+368, libc.Int32FromInt32(__ATOMIC_RELAXED))
 		}
 		__atomic_thread_fence(tls, int32(memory_order_seq_cst))
 		(*hdr)(unsafe.Pointer(hp)).Fmagic = uint64(0x58444953574d4357) // last: an opener that sees the magic sees everything
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v5 = *(*int32)(__ccgo_ptr(bp))
 		}
 		if v5 != 0 {
@@ -28822,8 +28756,8 @@ func Xshidx_open(tls *libc.TLS, path uintptr, params uintptr) (r uintptr) {
 		return libc.UintptrFromInt32(0)
 	}
 	{
-		__atomic_load_ptr = uintptr(unsafe.Pointer(&Xmw_io_armed))
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = uintptr(unsafe.Pointer(&Xmw_io_armed))
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v5 = *(*int32)(__ccgo_ptr(bp))
 	}
 	if v5 != 0 {
@@ -28892,22 +28826,22 @@ func Xshidx_unlink(tls *libc.TLS, path uintptr) {
 func Xshidx_slot_alloc(tls *libc.TLS, ix uintptr, pid int32_t) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4 uintptr
 	var i, k, n, start, v1 uint32_t
 	var v3 int32_t
 	var v4 int32
 	var v5 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+12 */ int32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint32_t
+	var _ /* __mw_ad at bp+12 */ int32_t
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ int32_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ uint32_t
 	var _ /* exp at bp+4 */ int32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, i, k, n, start, v1, v3, v4, v5
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, i, k, n, start, v1, v3, v4, v5
 	n = (*hdr)(unsafe.Pointer((*shidx)(unsafe.Pointer(ix)).Fh)).Fnslots
 	{
-		__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 104
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fh + 104
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	start = v1 % n
@@ -28919,27 +28853,27 @@ func Xshidx_slot_alloc(tls *libc.TLS, ix uintptr, pid int32_t) (r int32) {
 		i = (start + k) % n
 		*(*int32_t)(__ccgo_ptr(bp + 4)) = 0
 		{
-			__atomic_load_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+			__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
+			libc.X__atomic_loadInt32(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 			v3 = *(*int32_t)(__ccgo_ptr(bp + 8))
 		}
 		if v5 = v3 == 0; v5 {
 			{
-				__atomic_compare_exchange_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
+				__mw_ap2 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
 				*(*int32_t)(__ccgo_ptr(bp + 12)) = pid
-				v4 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+4, bp+12, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v4 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap2, bp+4, bp+12, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if v5 && v4 != 0 {
 			{
-				__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64
+				__mw_ap3 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = libc.Uint64FromUint64(0xffffffffffffffff)
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fh + 104
+				__mw_ap4 = (*shidx)(unsafe.Pointer(ix)).Fh + 104
 				*(*uint32_t)(__ccgo_ptr(bp + 24)) = i + libc.Uint32FromInt32(1)
-				libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+24, int32(memory_order_relaxed))
+				libc.X__atomic_storeUint32(tls, __mw_ap4, bp+24, int32(memory_order_relaxed))
 			}
 			return libc.Int32FromUint32(i)
 		}
@@ -28954,50 +28888,50 @@ func Xshidx_slot_alloc(tls *libc.TLS, ix uintptr, pid int32_t) (r int32) {
 func Xshidx_slot_free(tls *libc.TLS, ix uintptr, slot_i int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr, __atomic_store_ptr1 uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ int32_t
-	_, _ = __atomic_store_ptr, __atomic_store_ptr1
+	var __mw_ap, __mw_ap1 uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	var _ /* __mw_av at bp+8 */ int32_t
+	_, _ = __mw_ap, __mw_ap1
 	if slot_i < 0 {
 		return
 	}
 	{
-		__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64
 		*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromUint64(0xffffffffffffffff)
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 	{
-		__atomic_store_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64 + 8
+		__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64 + 8
 		*(*int32_t)(__ccgo_ptr(bp + 8)) = libc.Int32FromInt32(0)
-		libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeInt32(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	}
 }
 
 func Xshidx_pin(tls *libc.TLS, ix uintptr, slot_i int32) (r uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, s uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, s uintptr
 	var e, v2 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, e, s, v2
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, e, s, v2
 	s = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64
 	for {
 		{
-			__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 88
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+			__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fh + 88
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp))
 		}
 		e = v2
 		{
-			__atomic_store_ptr = s
+			__mw_ap1 = s
 			*(*uint64_t)(__ccgo_ptr(bp + 8)) = e
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		} // seq_cst: before the floor is read
 		{
-			__atomic_load_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fh + 96
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = (*shidx)(unsafe.Pointer(ix)).Fh + 96
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 		if e >= v2 {
@@ -29007,39 +28941,38 @@ func Xshidx_pin(tls *libc.TLS, ix uintptr, slot_i int32) (r uint64_t) {
 		goto _1
 	_1:
 	}
-	return r
 }
 
 func Xshidx_unpin(tls *libc.TLS, ix uintptr, slot_i int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_ = __mw_ap
 	{
-		__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(slot_i)*64
 		*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromUint64(0xffffffffffffffff)
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, int32(memory_order_release))
 	}
 }
 
 func shidx_lookup__ccgo_gp(tls *libc.TLS, ix uintptr, pgno uint32_t, snap uint64_t, epoch unsafe.Pointer, loc unsafe.Pointer) (r uint8) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, hr, v uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, hr, v uintptr
 	var attempt int32
 	var bad uint8
 	var e, v2, v4 uint32_t
 	var ep, v3 uint64_t
 	var v8 bool
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+48 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, attempt, bad, e, ep, hr, v, v2, v3, v4, v8
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+16 */ uint32_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ uint32_t
+	var _ /* __mw_ar at bp+40 */ uint64_t
+	var _ /* __mw_ar at bp+48 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, attempt, bad, e, ep, hr, v, v2, v3, v4, v8
 	hr = head_ref(tls, ix, pgno, libc.BoolUint8(false1 != 0))
 	if !(hr != 0) {
 		return libc.BoolUint8(false1 != 0)
@@ -29050,8 +28983,8 @@ func shidx_lookup__ccgo_gp(tls *libc.TLS, ix uintptr, pgno uint32_t, snap uint64
 			break
 		}
 		{
-			__atomic_load_ptr = hr
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+			__mw_ap = hr
+			libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp))
 		}
 		e = v2 & ^libc.Uint32FromUint32(0x80000000)
@@ -29059,14 +28992,14 @@ func shidx_lookup__ccgo_gp(tls *libc.TLS, ix uintptr, pgno uint32_t, snap uint64
 		for e != 0 {
 			v = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
 			{
-				__atomic_load_ptr1 = v
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+				__mw_ap1 = v
+				libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 				v3 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 			}
 			ep = v3
 			{
-				__atomic_load_ptr2 = v + 20
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+16, int32(memory_order_relaxed))
+				__mw_ap2 = v + 20
+				libc.X__atomic_loadUint32(tls, __mw_ap2, bp+16, int32(memory_order_relaxed))
 				v4 = *(*uint32_t)(__ccgo_ptr(bp + 16))
 			}
 			if v4 != pgno {
@@ -29076,21 +29009,21 @@ func shidx_lookup__ccgo_gp(tls *libc.TLS, ix uintptr, pgno uint32_t, snap uint64
 			if ep <= snap {
 				*(*uint64_t)(epoch) = ep
 				{
-					__atomic_load_ptr3 = v + 8
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr3, bp+24, int32(memory_order_relaxed))
+					__mw_ap3 = v + 8
+					libc.X__atomic_loadUint64(tls, __mw_ap3, bp+24, int32(memory_order_relaxed))
 					v3 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 				}
 				*(*uint64_t)(loc) = v3
 				__atomic_thread_fence(tls, int32(memory_order_acquire)) // (seqlock read: the value above is only good if the entry still has the identity below; without this fence the load of `loc` may complete after the re-check on ARM)
 				{
-					__atomic_load_ptr4 = v + 20
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr4, bp+32, int32(memory_order_acquire))
+					__mw_ap4 = v + 20
+					libc.X__atomic_loadUint32(tls, __mw_ap4, bp+32, int32(memory_order_acquire))
 					v2 = *(*uint32_t)(__ccgo_ptr(bp + 32))
 				}
 				if v8 = v2 != pgno; !v8 {
 					{
-						__atomic_load_ptr5 = v
-						libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+40, int32(memory_order_relaxed))
+						__mw_ap5 = v
+						libc.X__atomic_loadUint64(tls, __mw_ap5, bp+40, int32(memory_order_relaxed))
 						v3 = *(*uint64_t)(__ccgo_ptr(bp + 40))
 					}
 				}
@@ -29101,8 +29034,8 @@ func shidx_lookup__ccgo_gp(tls *libc.TLS, ix uintptr, pgno uint32_t, snap uint64
 				return libc.BoolUint8(true1 != 0)
 			}
 			{
-				__atomic_load_ptr6 = v + 16
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr6, bp+48, int32(memory_order_acquire))
+				__mw_ap6 = v + 16
+				libc.X__atomic_loadUint32(tls, __mw_ap6, bp+48, int32(memory_order_acquire))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp + 48))
 			}
 			e = v2
@@ -29138,13 +29071,13 @@ func Xshidx_dbsize(tls *libc.TLS, ix uintptr, snap uint64_t, pages uintptr) (r u
 func Xshidx_committed(tls *libc.TLS, ix uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _ = __atomic_load_ptr, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _ = __mw_ap, v1
 	{
-		__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 88
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fh + 88
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	return v1
@@ -29153,13 +29086,13 @@ func Xshidx_committed(tls *libc.TLS, ix uintptr) (r uint64_t) {
 func Xshidx_oldest(tls *libc.TLS, ix uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _ = __atomic_load_ptr, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _ = __mw_ap, v1
 	{
-		__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 96
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fh + 96
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	return v1
@@ -29170,18 +29103,18 @@ func Xshidx_oldest(tls *libc.TLS, ix uintptr) (r uint64_t) {
 func arena_alloc(tls *libc.TLS, ix uintptr) (r uint32_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, h, v3 uintptr
+	var __mw_ap, h, v3 uintptr
 	var e, next, v1 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	_, _, _, _, _, _ = __atomic_load_ptr, e, h, next, v1, v3
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	_, _, _, _, _, _ = __mw_ap, e, h, next, v1, v3
 	h = (*shidx)(unsafe.Pointer(ix)).Fh
 	// (the count first: a holder that dies between the two stores leaves a free entry that is not counted, which only costs room; the other order left the count above what the list holds, and
 	// an install of exactly that many versions took entry 0)
 	if (*hdr)(unsafe.Pointer(h)).Ffree_head != 0 {
 		e = (*hdr)(unsafe.Pointer(h)).Ffree_head
 		{
-			__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32 + 16
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32 + 16
+			libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v1 = *(*uint32_t)(__ccgo_ptr(bp))
 		}
 		next = v1
@@ -29204,34 +29137,34 @@ func arena_alloc(tls *libc.TLS, ix uintptr) (r uint32_t) {
 func arena_free(tls *libc.TLS, ix uintptr, e uint32_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, h, v uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, h, v
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, h, v uintptr
+	var _ /* __mw_av at bp+0 */ uint32_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ uint32_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, h, v
 	h = (*shidx)(unsafe.Pointer(ix)).Fh
 	v = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
 	{
-		__atomic_store_ptr = v + 20
+		__mw_ap = v + 20
 		*(*uint32_t)(__ccgo_ptr(bp)) = libc.Uint32FromUint32(0xFFFFFFFF)
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 	} // poison: a stale reader would notice
 	__atomic_thread_fence(tls, int32(memory_order_release)) // (before the fields are overwritten: a reader that sees an overwritten `loc` must also see the poison)
 	{
-		__atomic_store_ptr1 = v
+		__mw_ap1 = v
 		*(*uint64_t)(__ccgo_ptr(bp + 8)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+8, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 	}
 	{
-		__atomic_store_ptr2 = v + 8
+		__mw_ap2 = v + 8
 		*(*uint64_t)(__ccgo_ptr(bp + 16)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+16, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint64(tls, __mw_ap2, bp+16, int32(memory_order_relaxed))
 	}
 	{
-		__atomic_store_ptr3 = v + 16
+		__mw_ap3 = v + 16
 		*(*uint32_t)(__ccgo_ptr(bp + 24)) = (*hdr)(unsafe.Pointer(h)).Ffree_head
-		libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+24, int32(memory_order_relaxed))
+		libc.X__atomic_storeUint32(tls, __mw_ap3, bp+24, int32(memory_order_relaxed))
 	}
 	(*hdr)(unsafe.Pointer(h)).Ffree_head = e
 	(*hdr)(unsafe.Pointer(h)).Fn_free = (*hdr)(unsafe.Pointer(h)).Fn_free + 1
@@ -29257,21 +29190,21 @@ func cand_push(tls *libc.TLS, ix uintptr, pgno uint32_t) {
 func install_impl(tls *libc.TLS, ix uintptr, epoch uint64_t, dbsize uint32_t, with_size uint8, n int32, pgnos uintptr, locs uintptr) (r int32) {
 	bp := tls.Alloc(1616)
 	defer tls.Free(1616)
-	var __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, es, h, hr, hr1, hrs, v, v4 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, es, h, hr, hr1, hrs, v, v4 uintptr
 	var e, need, old, oldw, pgno, q, room, v13 uint32_t
 	var i, i0, i1, i2, i3, k, v1 int32
 	var loc uint64_t
 	var v2 uint32
 	var v12 uint64
-	var _ /* __atomic_load_tmp at bp+1560 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1568 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+1576 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+1584 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1588 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+1592 */ uint32_t
+	var _ /* __mw_ar at bp+1560 */ uint32_t
+	var _ /* __mw_av at bp+1568 */ uint64_t
+	var _ /* __mw_av at bp+1576 */ uint64_t
+	var _ /* __mw_av at bp+1584 */ uint32_t
+	var _ /* __mw_av at bp+1588 */ uint32_t
+	var _ /* __mw_av at bp+1592 */ uint32_t
 	var _ /* es_small at bp+1040 */ [130]uint32_t
 	var _ /* hrs_small at bp+0 */ [130]uintptr
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, e, es, h, hr, hr1, hrs, i, i0, i1, i2, i3, k, loc, need, old, oldw, pgno, q, room, v, v1, v12, v13, v2, v4
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, e, es, h, hr, hr1, hrs, i, i0, i1, i2, i3, k, loc, need, old, oldw, pgno, q, room, v, v1, v12, v13, v2, v4
 	h = (*shidx)(unsafe.Pointer(ix)).Fh
 	if n < 0 {
 		return -int32(2)
@@ -29403,32 +29336,32 @@ func install_impl(tls *libc.TLS, ix uintptr, epoch uint64_t, dbsize uint32_t, wi
 		e = *(*uint32_t)(__ccgo_ptr(es + uintptr(i3-i0)*4))
 		v = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
 		{
-			__atomic_load_ptr = hr1
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp+1560, int32(memory_order_relaxed))
+			__mw_ap = hr1
+			libc.X__atomic_loadUint32(tls, __mw_ap, bp+1560, int32(memory_order_relaxed))
 			v13 = *(*uint32_t)(__ccgo_ptr(bp + 1560))
 		}
 		oldw = v13
 		old = oldw & ^libc.Uint32FromUint32(0x80000000)
 		__atomic_thread_fence(tls, int32(memory_order_release)) // (a recycled entry: the poison of its previous life is visible before the new fields)
 		{
-			__atomic_store_ptr = v
+			__mw_ap1 = v
 			*(*uint64_t)(__ccgo_ptr(bp + 1568)) = epoch
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+1568, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint64(tls, __mw_ap1, bp+1568, int32(memory_order_relaxed))
 		}
 		{
-			__atomic_store_ptr1 = v + 8
+			__mw_ap2 = v + 8
 			*(*uint64_t)(__ccgo_ptr(bp + 1576)) = loc
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+1576, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint64(tls, __mw_ap2, bp+1576, int32(memory_order_relaxed))
 		}
 		{
-			__atomic_store_ptr2 = v + 20
+			__mw_ap3 = v + 20
 			*(*uint32_t)(__ccgo_ptr(bp + 1584)) = pgno
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr2, bp+1584, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint32(tls, __mw_ap3, bp+1584, int32(memory_order_relaxed))
 		}
 		{
-			__atomic_store_ptr3 = v + 16
+			__mw_ap4 = v + 16
 			*(*uint32_t)(__ccgo_ptr(bp + 1588)) = old
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr3, bp+1588, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint32(tls, __mw_ap4, bp+1588, int32(memory_order_relaxed))
 		}
 		q = oldw & uint32(0x80000000)
 		if !(q != 0) {
@@ -29436,9 +29369,9 @@ func install_impl(tls *libc.TLS, ix uintptr, epoch uint64_t, dbsize uint32_t, wi
 			q = uint32(0x80000000)
 		} // every page with a version waits for GC: a second version, or the base passing the first
 		{
-			__atomic_store_ptr4 = hr1
+			__mw_ap5 = hr1
 			*(*uint32_t)(__ccgo_ptr(bp + 1592)) = e | q
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr4, bp+1592, int32(memory_order_release))
+			libc.X__atomic_storeUint32(tls, __mw_ap5, bp+1592, int32(memory_order_release))
 		} // publishes the entry
 		if Xshidx_install_hook != 0 {
 			(*(*func(*libc.TLS, int32))(unsafe.Pointer(&struct{ uintptr }{Xshidx_install_hook})))(tls, i3-i0+int32(1))
@@ -29529,40 +29462,40 @@ func Xshidx_install_missing(tls *libc.TLS, ix uintptr, epoch uint64_t, dbsize ui
 func Xshidx_publish(tls *libc.TLS, ix uintptr, epoch uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_ = __atomic_store_ptr
+	var __mw_ap uintptr
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_ = __mw_ap
 	{
-		__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 88
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fh + 88
 		*(*uint64_t)(__ccgo_ptr(bp)) = epoch
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, int32(memory_order_release))
+		libc.X__atomic_storeUint64(tls, __mw_ap, bp, int32(memory_order_release))
 	}
 }
 
 func Xshidx_head_epoch(tls *libc.TLS, ix uintptr, pgno uint32_t) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, hr uintptr
+	var __mw_ap, __mw_ap1, hr uintptr
 	var e, v1 uint32_t
 	var v2 uint64
 	var v3 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, e, hr, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, hr, v1, v2, v3
 	hr = head_ref(tls, ix, pgno, libc.BoolUint8(false1 != 0))
 	if !(hr != 0) {
 		return uint64(0)
 	}
 	{
-		__atomic_load_ptr = hr
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = hr
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	e = v1 & ^libc.Uint32FromUint32(0x80000000)
 	if e != 0 {
 		{
-			__atomic_load_ptr1 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+			__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
+			libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 			v3 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 		v2 = v3
@@ -29578,24 +29511,24 @@ func Xshidx_head_epoch(tls *libc.TLS, ix uintptr, pgno uint32_t) (r uint64_t) {
 func compute_floor(tls *libc.TLS, ix uintptr) (r uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3 uintptr
 	var c, m, s, v1 uint64_t
 	var i uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_store_ptr, __atomic_store_ptr1, c, i, m, s, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ uint64_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, c, i, m, s, v1
 	{
-		__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 88
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+		__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fh + 88
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	c = v1
 	{
-		__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fh + 96
+		__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Fh + 96
 		*(*uint64_t)(__ccgo_ptr(bp + 8)) = c
-		libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		libc.X__atomic_storeUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 	} // seq_cst
 	m = c
 	i = uint32(0)
@@ -29604,8 +29537,8 @@ func compute_floor(tls *libc.TLS, ix uintptr) (r uint64_t) {
 			break
 		}
 		{
-			__atomic_load_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap2 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64
+			libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v1 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 		}
 		s = v1
@@ -29619,9 +29552,9 @@ func compute_floor(tls *libc.TLS, ix uintptr) (r uint64_t) {
 	}
 	if m < c {
 		{
-			__atomic_store_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fh + 96
+			__mw_ap3 = (*shidx)(unsafe.Pointer(ix)).Fh + 96
 			*(*uint64_t)(__ccgo_ptr(bp + 24)) = m
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	} // (readers that validated against c hold epochs >= c >= m: still safe)
 	return m
@@ -29633,30 +29566,30 @@ func compute_floor(tls *libc.TLS, ix uintptr) (r uint64_t) {
 func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_t, more unsafe.Pointer) (r uint64_t) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, hr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, hr uintptr
 	var above, e, head, keeper, nx, old, v1 uint32_t
 	var freed, v2 uint64_t
 	var v7 bool
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+20 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+28 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+40 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+60 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, above, e, freed, head, hr, keeper, nx, old, v1, v2, v7
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+16 */ uint32_t
+	var _ /* __mw_ar at bp+20 */ uint32_t
+	var _ /* __mw_ar at bp+28 */ uint32_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+48 */ uint64_t
+	var _ /* __mw_ar at bp+56 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_av at bp+24 */ uint32_t
+	var _ /* __mw_av at bp+40 */ uint32_t
+	var _ /* __mw_av at bp+60 */ uint32_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, above, e, freed, head, hr, keeper, nx, old, v1, v2, v7
 	*(*uint8)(more) = libc.BoolUint8(false1 != 0)
 	hr = head_ref(tls, ix, pgno, libc.BoolUint8(false1 != 0))
 	if !(hr != 0) {
 		return uint64(0)
 	}
 	{
-		__atomic_load_ptr = hr
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = hr
+		libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*uint32_t)(__ccgo_ptr(bp))
 	}
 	e = v1 & ^libc.Uint32FromUint32(0x80000000)
@@ -29665,8 +29598,8 @@ func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_
 	above = uint32(0)
 	for e != 0 {
 		{
-			__atomic_load_ptr1 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_relaxed))
+			__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
+			libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_relaxed))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 		}
 		if v2 <= f {
@@ -29675,8 +29608,8 @@ func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_
 		}
 		above = above + 1
 		{
-			__atomic_load_ptr2 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32 + 16
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+16, int32(memory_order_relaxed))
+			__mw_ap2 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32 + 16
+			libc.X__atomic_loadUint32(tls, __mw_ap2, bp+16, int32(memory_order_relaxed))
 			v1 = *(*uint32_t)(__ccgo_ptr(bp + 16))
 		}
 		e = v1
@@ -29684,21 +29617,21 @@ func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_
 	freed = uint64(0)
 	if keeper != 0 {
 		{
-			__atomic_load_ptr3 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32 + 16
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+20, int32(memory_order_relaxed))
+			__mw_ap3 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32 + 16
+			libc.X__atomic_loadUint32(tls, __mw_ap3, bp+20, int32(memory_order_relaxed))
 			v1 = *(*uint32_t)(__ccgo_ptr(bp + 20))
 		}
 		old = v1
 		if old != 0 {
 			{
-				__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32 + 16
+				__mw_ap4 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32 + 16
 				*(*uint32_t)(__ccgo_ptr(bp + 24)) = libc.Uint32FromInt32(libc.Int32FromInt32(0))
-				libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp+24, int32(memory_order_release))
+				libc.X__atomic_storeUint32(tls, __mw_ap4, bp+24, int32(memory_order_release))
 			} // cut first, then free
 			for old != 0 {
 				{
-					__atomic_load_ptr4 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(old)*32 + 16
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr4, bp+28, int32(memory_order_relaxed))
+					__mw_ap5 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(old)*32 + 16
+					libc.X__atomic_loadUint32(tls, __mw_ap5, bp+28, int32(memory_order_relaxed))
 					v1 = *(*uint32_t)(__ccgo_ptr(bp + 28))
 				}
 				nx = v1
@@ -29709,16 +29642,16 @@ func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_
 		}
 		if v7 = keeper == head && pgno != uint32(0); v7 {
 			{
-				__atomic_load_ptr5 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+32, int32(memory_order_relaxed))
+				__mw_ap6 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32
+				libc.X__atomic_loadUint64(tls, __mw_ap6, bp+32, int32(memory_order_relaxed))
 				v2 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 			}
 		}
 		if v7 && v2 <= base {
 			{
-				__atomic_store_ptr1 = hr
+				__mw_ap7 = hr
 				*(*uint32_t)(__ccgo_ptr(bp + 40)) = libc.Uint32FromInt32(libc.Int32FromInt32(0))
-				libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+40, int32(memory_order_release))
+				libc.X__atomic_storeUint32(tls, __mw_ap7, bp+40, int32(memory_order_release))
 			} // the real file has this page
 			arena_free(tls, ix, keeper)
 			freed = freed + 1
@@ -29727,8 +29660,8 @@ func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_
 	*(*uint8)(more) = libc.BoolUint8(above > uint32(0) || keeper != 0 && keeper != head)
 	if v7 = keeper != 0 && keeper == head; v7 {
 		{
-			__atomic_load_ptr6 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+48, int32(memory_order_relaxed))
+			__mw_ap8 = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(keeper)*32
+			libc.X__atomic_loadUint64(tls, __mw_ap8, bp+48, int32(memory_order_relaxed))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 48))
 		}
 	}
@@ -29737,16 +29670,16 @@ func chain_gc(tls *libc.TLS, ix uintptr, pgno uint32_t, f uint64_t, base uint64_
 	} // waits for the base to pass it
 	if v7 = !(*(*uint8)(more) != 0); v7 {
 		{
-			__atomic_load_ptr7 = hr
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr7, bp+56, int32(memory_order_relaxed))
+			__mw_ap9 = hr
+			libc.X__atomic_loadUint32(tls, __mw_ap9, bp+56, int32(memory_order_relaxed))
 			v1 = *(*uint32_t)(__ccgo_ptr(bp + 56))
 		}
 	}
 	if v7 && v1 != uint32(0) {
 		{
-			__atomic_store_ptr2 = hr
+			__mw_ap10 = hr
 			*(*uint32_t)(__ccgo_ptr(bp + 60)) = head
-			libc.X__atomic_storeUint32(tls, __atomic_store_ptr2, bp+60, int32(memory_order_release))
+			libc.X__atomic_storeUint32(tls, __mw_ap10, bp+60, int32(memory_order_release))
 		}
 	} // (nothing left to wait for: out of the list)
 	return freed
@@ -29776,16 +29709,16 @@ type __ccgo_fp__Xshidx_scan_3 = func(*libc.TLS, uintptr, uint32, uint64, uint64)
 func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo_fp_cb shidx_scan_fn, ctx uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, h, heads, v uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, h, heads, v uintptr
 	var b, bi, e, k, pgno, v2 uint32_t
 	var ep, v5 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, b, bi, e, ep, h, heads, k, pgno, v, v2, v5
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+16 */ uint32_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ uint32_t
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, __mw_ap5, b, bi, e, ep, h, heads, k, pgno, v, v2, v5
 	h = (*shidx)(unsafe.Pointer(ix)).Fh
 	b = uint32(0)
 	for {
@@ -29793,8 +29726,8 @@ func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo
 			break
 		}
 		{
-			__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
-			libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+			__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
+			libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_acquire))
 			v2 = *(*uint32_t)(__ccgo_ptr(bp))
 		}
 		bi = v2
@@ -29808,8 +29741,8 @@ func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo
 				break
 			}
 			{
-				__atomic_load_ptr1 = heads + uintptr(k)*4
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_acquire))
+				__mw_ap1 = heads + uintptr(k)*4
+				libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, int32(memory_order_acquire))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 			}
 			e = v2 & ^libc.Uint32FromUint32(0x80000000)
@@ -29820,14 +29753,14 @@ func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo
 			for e != 0 {
 				v = (*shidx)(unsafe.Pointer(ix)).Farena + uintptr(e)*32
 				{
-					__atomic_load_ptr2 = v
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+8, int32(memory_order_relaxed))
+					__mw_ap2 = v
+					libc.X__atomic_loadUint64(tls, __mw_ap2, bp+8, int32(memory_order_relaxed))
 					v5 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 				}
 				ep = v5
 				{
-					__atomic_load_ptr3 = v + 20
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+16, int32(memory_order_relaxed))
+					__mw_ap3 = v + 20
+					libc.X__atomic_loadUint32(tls, __mw_ap3, bp+16, int32(memory_order_relaxed))
 					v2 = *(*uint32_t)(__ccgo_ptr(bp + 16))
 				}
 				if v2 != pgno {
@@ -29836,8 +29769,8 @@ func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo
 				if ep <= upto {
 					if ep > base {
 						{
-							__atomic_load_ptr4 = v + 8
-							libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+24, int32(memory_order_relaxed))
+							__mw_ap4 = v + 8
+							libc.X__atomic_loadUint64(tls, __mw_ap4, bp+24, int32(memory_order_relaxed))
 							v5 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 						}
 						(*(*func(*libc.TLS, uintptr, uint32_t, uint64_t, uint64_t))(unsafe.Pointer(&struct{ uintptr }{__ccgo_fp_cb})))(tls, ctx, pgno, ep, v5)
@@ -29845,8 +29778,8 @@ func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo
 					break
 				}
 				{
-					__atomic_load_ptr5 = v + 16
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr5, bp+32, int32(memory_order_acquire))
+					__mw_ap5 = v + 16
+					libc.X__atomic_loadUint32(tls, __mw_ap5, bp+32, int32(memory_order_acquire))
 					v2 = *(*uint32_t)(__ccgo_ptr(bp + 32))
 				}
 				e = v2
@@ -29866,16 +29799,16 @@ func Xshidx_scan(tls *libc.TLS, ix uintptr, base uint64_t, upto uint64_t, __ccgo
 func gc_run(tls *libc.TLS, ix uintptr, f uint64_t, base uint64_t) (r uint64_t) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, __atomic_store_ptr1, h, hr uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, h, hr uintptr
 	var b, bi, i, k, keep, n, pgno, pgno1, w, w2, v2 uint32_t
 	var freed uint64_t
 	var more, more1 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+12 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+4 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint32_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint32_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_store_ptr, __atomic_store_ptr1, b, bi, freed, h, hr, i, k, keep, more, more1, n, pgno, pgno1, w, w2, v2
+	var _ /* __mw_ar at bp+0 */ uint32_t
+	var _ /* __mw_ar at bp+12 */ uint32_t
+	var _ /* __mw_ar at bp+4 */ uint32_t
+	var _ /* __mw_av at bp+16 */ uint32_t
+	var _ /* __mw_av at bp+8 */ uint32_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, __mw_ap4, b, bi, freed, h, hr, i, k, keep, more, more1, n, pgno, pgno1, w, w2, v2
 	h = (*shidx)(unsafe.Pointer(ix)).Fh
 	freed = uint64(0)
 	(*hdr)(unsafe.Pointer(h)).Fst_gc_runs = (*hdr)(unsafe.Pointer(h)).Fst_gc_runs + 1
@@ -29893,8 +29826,8 @@ func gc_run(tls *libc.TLS, ix uintptr, f uint64_t, base uint64_t) (r uint64_t) {
 				(*(*func(*libc.TLS))(unsafe.Pointer(&struct{ uintptr }{Xshidx_gc_hook})))(tls)
 			}
 			{
-				__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
-				libc.X__atomic_loadUint32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+				__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fdir + uintptr(b)*4
+				libc.X__atomic_loadUint32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 				v2 = *(*uint32_t)(__ccgo_ptr(bp))
 			}
 			bi = v2
@@ -29909,8 +29842,8 @@ func gc_run(tls *libc.TLS, ix uintptr, f uint64_t, base uint64_t) (r uint64_t) {
 				pgno = b<<libc.Int32FromInt32(BLOCK_BITS) | k
 				hr = (*shidx)(unsafe.Pointer(ix)).Fblocks + uintptr(uint64(bi-libc.Uint32FromInt32(1))*uint64(libc.Uint32FromUint32(1)<<libc.Int32FromInt32(BLOCK_BITS))+uint64(k))*4
 				{
-					__atomic_load_ptr1 = hr
-					libc.X__atomic_loadUint32(tls, __atomic_load_ptr1, bp+4, int32(memory_order_relaxed))
+					__mw_ap1 = hr
+					libc.X__atomic_loadUint32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 					v2 = *(*uint32_t)(__ccgo_ptr(bp + 4))
 				}
 				w = v2
@@ -29918,24 +29851,24 @@ func gc_run(tls *libc.TLS, ix uintptr, f uint64_t, base uint64_t) (r uint64_t) {
 					goto _3
 				}
 				{
-					__atomic_store_ptr = hr
+					__mw_ap2 = hr
 					*(*uint32_t)(__ccgo_ptr(bp + 8)) = w & ^libc.Uint32FromUint32(0x80000000)
-					libc.X__atomic_storeUint32(tls, __atomic_store_ptr, bp+8, int32(memory_order_release))
+					libc.X__atomic_storeUint32(tls, __mw_ap2, bp+8, int32(memory_order_release))
 				}
 				freed = freed + chain_gc(tls, ix, pgno, f, base, unsafe.Pointer(&more))
 				if more != 0 {
 					{
-						__atomic_load_ptr2 = hr
-						libc.X__atomic_loadUint32(tls, __atomic_load_ptr2, bp+12, int32(memory_order_relaxed))
+						__mw_ap3 = hr
+						libc.X__atomic_loadUint32(tls, __mw_ap3, bp+12, int32(memory_order_relaxed))
 						v2 = *(*uint32_t)(__ccgo_ptr(bp + 12))
 					}
 					w2 = v2
 					if w2 != 0 && !(w2&libc.Uint32FromUint32(0x80000000) != 0) {
 						cand_push(tls, ix, pgno)
 						{
-							__atomic_store_ptr1 = hr
+							__mw_ap4 = hr
 							*(*uint32_t)(__ccgo_ptr(bp + 16)) = w2 | libc.Uint32FromUint32(0x80000000)
-							libc.X__atomic_storeUint32(tls, __atomic_store_ptr1, bp+16, int32(memory_order_release))
+							libc.X__atomic_storeUint32(tls, __mw_ap4, bp+16, int32(memory_order_release))
 						}
 					}
 				}
@@ -29998,17 +29931,17 @@ type __ccgo_fp__Xshidx_reap_1 = func(*libc.TLS, int32, uintptr) uint8
 func Xshidx_reap(tls *libc.TLS, ix uintptr, __ccgo_fp_alive uintptr, ctx uintptr) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3 uintptr
 	var i uint32_t
 	var mark, v2 int32_t
 	var n, v3, v5 int32
 	var v4, v6 bool
-	var _ /* __atomic_compare_exchange_tmp at bp+8 */ int32_t
-	var _ /* __atomic_load_tmp at bp+4 */ int32_t
-	var _ /* __atomic_store_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+24 */ int32_t
+	var _ /* __mw_ad at bp+8 */ int32_t
+	var _ /* __mw_ar at bp+4 */ int32_t
+	var _ /* __mw_av at bp+16 */ uint64_t
+	var _ /* __mw_av at bp+24 */ int32_t
 	var _ /* pid at bp+0 */ int32_t
-	_, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_load_ptr, __atomic_store_ptr, __atomic_store_ptr1, i, mark, n, v2, v3, v4, v5, v6
+	_, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, i, mark, n, v2, v3, v4, v5, v6
 	n = 0
 	i = uint32(0)
 	for {
@@ -30016,8 +29949,8 @@ func Xshidx_reap(tls *libc.TLS, ix uintptr, __ccgo_fp_alive uintptr, ctx uintptr
 			break
 		}
 		{
-			__atomic_load_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
-			libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
+			libc.X__atomic_loadInt32(tls, __mw_ap, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*int32_t)(__ccgo_ptr(bp + 4))
 		}
 		*(*int32_t)(__ccgo_ptr(bp)) = v2
@@ -30032,21 +29965,21 @@ func Xshidx_reap(tls *libc.TLS, ix uintptr, __ccgo_fp_alive uintptr, ctx uintptr
 		}
 		if v6 = v4 && v3 != 0; v6 {
 			{
-				__atomic_compare_exchange_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
+				__mw_ap1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
 				*(*int32_t)(__ccgo_ptr(bp + 8)) = mark
-				v5 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				v5 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap1, bp, bp+8, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 		}
 		if v6 && v5 != 0 {
 			{
-				__atomic_store_ptr = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64
+				__mw_ap2 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = libc.Uint64FromUint64(0xffffffffffffffff)
-				libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			{
-				__atomic_store_ptr1 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
+				__mw_ap3 = (*shidx)(unsafe.Pointer(ix)).Fslots + uintptr(i)*64 + 8
 				*(*int32_t)(__ccgo_ptr(bp + 24)) = libc.Int32FromInt32(0)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			n = n + 1
 		}
@@ -30061,10 +29994,10 @@ func Xshidx_reap(tls *libc.TLS, ix uintptr, __ccgo_fp_alive uintptr, ctx uintptr
 func Xshidx_stats_get(tls *libc.TLS, ix uintptr, out uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, h uintptr
+	var __mw_ap, h uintptr
 	var v1 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _, _ = __atomic_load_ptr, h, v1
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _, _ = __mw_ap, h, v1
 	h = (*shidx)(unsafe.Pointer(ix)).Fh
 	(*shidx_stats)(unsafe.Pointer(out)).Finstalls = (*hdr)(unsafe.Pointer(h)).Fst_installs
 	(*shidx_stats)(unsafe.Pointer(out)).Fversions_live = (*hdr)(unsafe.Pointer(h)).Fst_live
@@ -30075,8 +30008,8 @@ func Xshidx_stats_get(tls *libc.TLS, ix uintptr, out uintptr) {
 	(*shidx_stats)(unsafe.Pointer(out)).Fentries_cap = uint64((*hdr)(unsafe.Pointer(h)).Fmax_entries)
 	(*shidx_stats)(unsafe.Pointer(out)).Fentries_used = uint64((*hdr)(unsafe.Pointer(h)).Farena_top)
 	{
-		__atomic_load_ptr = h + 192
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = h + 192
+		libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v1 = *(*uint64_t)(__ccgo_ptr(bp))
 	}
 	(*shidx_stats)(unsafe.Pointer(out)).Fhazards = v1
@@ -30100,15 +30033,15 @@ const UINT64_MAX6 = "0xffffffffffffffffu"
 func turn_slots(tls *libc.TLS) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, e, v11 uintptr
+	var __mw_ap, __mw_ap1, e, v11 uintptr
 	var v, v1, v2, v3, v4, v6 int32
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, e, v, v1, v11, v2, v3, v4, v6
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, e, v, v1, v11, v2, v3, v4, v6
 	v11 = uintptr(unsafe.Pointer(&c12))
 	{
-		__atomic_load_ptr = v11
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v11
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
@@ -30121,9 +30054,9 @@ func turn_slots(tls *libc.TLS) (r int32) {
 		}
 		v = v3
 		{
-			__atomic_store_ptr = v11
+			__mw_ap1 = v11
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v4 = v
@@ -30150,19 +30083,19 @@ func db_mp_flag(tls *libc.TLS, lane uintptr) (r uint8) {
 func Xmw_spec_forget(tls *libc.TLS, db uintptr) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
+	var __mw_ap uintptr
 	var i int32
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_, _ = __atomic_store_ptr, i
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_, _ = __mw_ap, i
 	i = 0
 	for {
 		if !(i < int32(MW_SPEC_RING)) {
 			break
 		}
 		{
-			__atomic_store_ptr = db + 3424 + uintptr(i)*8
+			__mw_ap = db + 3424 + uintptr(i)*8
 			*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		goto _1
 	_1:
@@ -30178,21 +30111,21 @@ func Xmw_spec_forget(tls *libc.TLS, db uintptr) {
 func Xmw_spec_top(tls *libc.TLS, db1 uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_load_ptr1, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var k int32
 	var s, v2, v5, v7 uint64_t
 	var v4 uint64
 	var v8 bool
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, k, s, v1, v2, v4, v5, v7, v8
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, k, s, v1, v2, v4, v5, v7, v8
 	v1 = db1
 	if (*mw_db)(unsafe.Pointer(v1)).Fmp_req != 0 {
 		v4 = Xmw_shared_visible_epoch(tls, v1)
 	} else {
 		{
-			__atomic_load_ptr = v1 + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = v1 + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v5 = *(*uint64_t)(__ccgo_ptr(bp))
 		}
 		v4 = v5
@@ -30205,8 +30138,8 @@ _3:
 	for {
 		if v8 = k < int32(MW_SPEC_SCAN); v8 {
 			{
-				__atomic_load_ptr1 = db1 + 3424 + uintptr((s+uint64(1))%uint64(MW_SPEC_RING))*8
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, int32(memory_order_acquire))
+				__mw_ap1 = db1 + 3424 + uintptr((s+uint64(1))%uint64(MW_SPEC_RING))*8
+				libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, int32(memory_order_acquire))
 				v7 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 			}
 		}
@@ -30225,25 +30158,25 @@ _3:
 func Xmw_spec_on(tls *libc.TLS) (r uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, __atomic_store_ptr, v1 uintptr
+	var __mw_ap, __mw_ap1, v1 uintptr
 	var v, v2 int32
 	var v3 uint8
-	var _ /* __atomic_load_tmp at bp+0 */ int32
-	var _ /* __atomic_store_tmp at bp+4 */ int32
-	_, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, v, v1, v2, v3
+	var _ /* __mw_ar at bp+0 */ int32
+	var _ /* __mw_av at bp+4 */ int32
+	_, _, _, _, _, _ = __mw_ap, __mw_ap1, v, v1, v2, v3
 	v1 = uintptr(unsafe.Pointer(&c13))
 	{
-		__atomic_load_ptr = v1
-		libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+		__mw_ap = v1
+		libc.X__atomic_loadInt32(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		v2 = *(*int32)(__ccgo_ptr(bp))
 	}
 	v = v2
 	if v == -libc.Int32FromInt32(1)-libc.Int32FromInt32(0x7fffffff) {
 		v = libc.BoolInt32(libc.Xgetenv(tls, __ccgo_ts+6188) != libc.UintptrFromInt32(0))
 		{
-			__atomic_store_ptr = v1
+			__mw_ap1 = v1
 			*(*int32)(__ccgo_ptr(bp + 4)) = v
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+4, int32(memory_order_relaxed))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, int32(memory_order_relaxed))
 		}
 	}
 	v3 = libc.BoolUint8(v != 0)
@@ -30273,16 +30206,16 @@ func Xmw_lane_turn_release(tls *libc.TLS, lane uintptr) {
 func Xmw_lane_spec_settle(tls *libc.TLS, lane uintptr) {
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, db uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, db uintptr
 	var i uint32
 	var s, v2, v5 uint64_t
 	var v3 int32
 	var v4, v6 bool
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ int32
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ int32
 	var _ /* ts at bp+24 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, db, i, s, v2, v3, v4, v5, v6
+	_, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, db, i, s, v2, v3, v4, v5, v6
 	if !((*mw_lane)(unsafe.Pointer(lane)).Fspec != 0) {
 		return
 	}
@@ -30292,21 +30225,21 @@ func Xmw_lane_spec_settle(tls *libc.TLS, lane uintptr) {
 	i = uint32(0)
 	for {
 		{
-			__atomic_load_ptr = db + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_acquire))
+			__mw_ap = db + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_acquire))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp))
 		}
 		if v4 = v2 < s; v4 {
 			{
-				__atomic_load_ptr1 = db + 3408
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap1 = db + 3408
+				libc.X__atomic_loadInt32(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v3 = *(*int32)(__ccgo_ptr(bp + 8))
 			}
 		}
 		if v6 = v4 && !(v3 != 0); v6 {
 			{
-				__atomic_load_ptr2 = db + 11616
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap2 = db + 11616
+				libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v5 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 			}
 		}
@@ -30346,7 +30279,7 @@ func Xmw_lane_init(tls *libc.TLS, lane uintptr, db uintptr) {
 func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 	bp := tls.Alloc(240)
 	defer tls.Free(240)
-	var __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_compare_exchange_ptr3, __atomic_compare_exchange_ptr4, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, aband, db1, held, serving, ticket, v3, v4, v5, v6 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, aband, db1, held, serving, ticket, v3, v4, v5, v6 uintptr
 	var g, now, s1, t, t0, tsb0, tturn0, v15, v8 uint64_t
 	var i, i1, v10, v9 int32
 	var pid, v12 int32_t
@@ -30354,27 +30287,27 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 	var v1 uint64
 	var v11 bool
 	var v33 uint32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+104 */ uint64_t
-	var _ /* __atomic_compare_exchange_tmp at bp+156 */ int32
-	var _ /* __atomic_compare_exchange_tmp at bp+40 */ int32
-	var _ /* __atomic_compare_exchange_tmp at bp+68 */ int32_t
-	var _ /* __atomic_compare_exchange_tmp at bp+88 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+176 */ int32
-	var _ /* __atomic_load_tmp at bp+184 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+208 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+224 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+36 */ int32
-	var _ /* __atomic_load_tmp at bp+64 */ int32_t
-	var _ /* __atomic_load_tmp at bp+80 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+96 */ int32_t
-	var _ /* __atomic_store_tmp at bp+144 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+216 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_store_tmp at bp+56 */ int32_t
-	var _ /* __atomic_store_tmp at bp+72 */ int32
-	var _ /* __atomic_store_tmp at bp+8 */ int32_t
+	var _ /* __mw_ad at bp+104 */ uint64_t
+	var _ /* __mw_ad at bp+156 */ int32
+	var _ /* __mw_ad at bp+40 */ int32
+	var _ /* __mw_ad at bp+68 */ int32_t
+	var _ /* __mw_ad at bp+88 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+176 */ int32
+	var _ /* __mw_ar at bp+184 */ uint64_t
+	var _ /* __mw_ar at bp+208 */ uint64_t
+	var _ /* __mw_ar at bp+224 */ uint32_t
+	var _ /* __mw_ar at bp+24 */ uint64_t
+	var _ /* __mw_ar at bp+36 */ int32
+	var _ /* __mw_ar at bp+64 */ int32_t
+	var _ /* __mw_ar at bp+80 */ uint64_t
+	var _ /* __mw_ar at bp+96 */ int32_t
+	var _ /* __mw_av at bp+144 */ uint64_t
+	var _ /* __mw_av at bp+216 */ uint64_t
+	var _ /* __mw_av at bp+48 */ uint64_t
+	var _ /* __mw_av at bp+56 */ int32_t
+	var _ /* __mw_av at bp+72 */ int32
+	var _ /* __mw_av at bp+8 */ int32_t
 	var _ /* expected at bp+152 */ int32
 	var _ /* expected at bp+32 */ int32
 	var _ /* n at bp+128 */ timespec
@@ -30383,7 +30316,7 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 	var _ /* t0 at bp+192 */ timespec
 	var _ /* ts at bp+112 */ timespec
 	var _ /* ts at bp+160 */ timespec
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_compare_exchange_ptr, __atomic_compare_exchange_ptr1, __atomic_compare_exchange_ptr2, __atomic_compare_exchange_ptr3, __atomic_compare_exchange_ptr4, __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr2, __atomic_load_ptr3, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, __atomic_store_ptr4, __atomic_store_ptr5, aband, db1, g, held, i, i1, now, pid, polls, s1, serving, t, t0, ticket, tsb0, tturn0, v1, v10, v11, v12, v15, v3, v33, v4, v5, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap3, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, aband, db1, g, held, i, i1, now, pid, polls, s1, serving, t, t0, ticket, tsb0, tturn0, v1, v10, v11, v12, v15, v3, v33, v4, v5, v6, v8, v9
 	db1 = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	if (*mw_lane)(unsafe.Pointer(lane)).Fsnapshot_held != 0 {
 		return
@@ -30447,32 +30380,32 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 			t = libc.X__atomic_fetch_addUint64(tls, ticket, libc.Uint64FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			if (*mw_db)(unsafe.Pointer(db1)).Fmp != 0 {
 				{
-					__atomic_store_ptr = (*mw_db)(unsafe.Pointer(db1)).Fshm + 19344 + uintptr(t%uint64(256))*4
+					__mw_ap1 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 19344 + uintptr(t%uint64(256))*4
 					*(*int32_t)(__ccgo_ptr(bp + 8)) = libc.Xgetpid(tls)
-					libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					libc.X__atomic_storeInt32(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 			}
 			t0 = uint64(0)
 			polls = uint32(0)
 			for {
 				{
-					__atomic_load_ptr1 = serving
-					libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					__mw_ap2 = serving
+					libc.X__atomic_loadUint64(tls, __mw_ap2, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 					v8 = *(*uint64_t)(__ccgo_ptr(bp + 24))
 				}
 				*(*uint64_t)(__ccgo_ptr(bp + 16)) = v8
 				if *(*uint64_t)(__ccgo_ptr(bp + 16)) == t {
 					{
-						__atomic_load_ptr2 = held
-						libc.X__atomic_loadInt32(tls, __atomic_load_ptr2, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						__mw_ap3 = held
+						libc.X__atomic_loadInt32(tls, __mw_ap3, bp+36, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						v9 = *(*int32)(__ccgo_ptr(bp + 36))
 					}
 					*(*int32)(__ccgo_ptr(bp + 32)) = v9
 					if v11 = *(*int32)(__ccgo_ptr(bp + 32)) < turn_slots(tls); v11 {
 						{
-							__atomic_compare_exchange_ptr = held
+							__mw_ap4 = held
 							*(*int32)(__ccgo_ptr(bp + 40)) = *(*int32)(__ccgo_ptr(bp + 32)) + int32(1)
-							v10 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr, bp+32, bp+40, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							v10 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap4, bp+32, bp+40, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						}
 					}
 					if v11 && v10 != 0 {
@@ -30480,70 +30413,70 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 						(*mw_lane)(unsafe.Pointer(lane)).Fhot_shared = (*mw_db)(unsafe.Pointer(db1)).Fmp
 						libc.X__atomic_fetch_addUint64(tls, db1+3008, libc.Uint64FromInt32(libc.Int32FromInt32(1)), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						{
-							__atomic_store_ptr1 = serving
+							__mw_ap5 = serving
 							*(*uint64_t)(__ccgo_ptr(bp + 48)) = t + libc.Uint64FromInt32(1)
-							libc.X__atomic_storeUint64(tls, __atomic_store_ptr1, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							libc.X__atomic_storeUint64(tls, __mw_ap5, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						}
 						if (*mw_db)(unsafe.Pointer(db1)).Fmp != 0 {
 							{
-								__atomic_store_ptr2 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 20372
+								__mw_ap6 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 20372
 								*(*int32_t)(__ccgo_ptr(bp + 56)) = libc.Xgetpid(tls)
-								libc.X__atomic_storeInt32(tls, __atomic_store_ptr2, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+								libc.X__atomic_storeInt32(tls, __mw_ap6, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							}
 						}
 						break
 					}
 					if (*mw_db)(unsafe.Pointer(db1)).Fmp != 0 && polls&uint32(127) == uint32(127) {
 						{
-							__atomic_load_ptr3 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 20372
-							libc.X__atomic_loadInt32(tls, __atomic_load_ptr3, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							__mw_ap7 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 20372
+							libc.X__atomic_loadInt32(tls, __mw_ap7, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							v12 = *(*int32_t)(__ccgo_ptr(bp + 64))
 						}
 						*(*int32_t)(__ccgo_ptr(bp + 60)) = v12
 						if v11 = *(*int32_t)(__ccgo_ptr(bp + 60)) > 0 && *(*int32_t)(__ccgo_ptr(bp + 60)) != libc.Xgetpid(tls) && !(Xmw_mp_pid_alive(tls, db1, *(*int32_t)(__ccgo_ptr(bp + 60))) != 0); v11 {
 							{
-								__atomic_compare_exchange_ptr1 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 20372
+								__mw_ap8 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 20372
 								*(*int32_t)(__ccgo_ptr(bp + 68)) = libc.Int32FromInt32(0)
-								v9 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr1, bp+60, bp+68, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+								v9 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap8, bp+60, bp+68, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							}
 						}
 						if v11 && v9 != 0 {
 							{
-								__atomic_store_ptr3 = held
+								__mw_ap9 = held
 								*(*int32)(__ccgo_ptr(bp + 72)) = 0
-								libc.X__atomic_storeInt32(tls, __atomic_store_ptr3, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+								libc.X__atomic_storeInt32(tls, __mw_ap9, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							}
 						}
 					}
 				} else {
 					if v11 = *(*uint64_t)(__ccgo_ptr(bp + 16)) < t; v11 {
 						{
-							__atomic_load_ptr4 = aband + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 16))%uint64(256))*8
-							libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							__mw_ap10 = aband + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 16))%uint64(256))*8
+							libc.X__atomic_loadUint64(tls, __mw_ap10, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							v8 = *(*uint64_t)(__ccgo_ptr(bp + 80))
 						}
 					}
 					if v11 && v8 == *(*uint64_t)(__ccgo_ptr(bp + 16))+uint64(1) {
 						{
-							__atomic_compare_exchange_ptr2 = serving
+							__mw_ap11 = serving
 							*(*uint64_t)(__ccgo_ptr(bp + 88)) = *(*uint64_t)(__ccgo_ptr(bp + 16)) + libc.Uint64FromInt32(1)
-							v9 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr2, bp+16, bp+88, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+							v9 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap11, bp+16, bp+88, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						}
 						_ = v9
 						goto _7
 					} else {
 						if *(*uint64_t)(__ccgo_ptr(bp + 16)) < t && (*mw_db)(unsafe.Pointer(db1)).Fmp != 0 && polls&uint32(127) == uint32(127) {
 							{
-								__atomic_load_ptr5 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 19344 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 16))%uint64(256))*4
-								libc.X__atomic_loadInt32(tls, __atomic_load_ptr5, bp+96, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+								__mw_ap12 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 19344 + uintptr(*(*uint64_t)(__ccgo_ptr(bp + 16))%uint64(256))*4
+								libc.X__atomic_loadInt32(tls, __mw_ap12, bp+96, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 								v12 = *(*int32_t)(__ccgo_ptr(bp + 96))
 							}
 							pid = v12
 							if pid > 0 && pid != libc.Xgetpid(tls) && !(Xmw_mp_pid_alive(tls, db1, pid) != 0) {
 								{
-									__atomic_compare_exchange_ptr3 = serving
+									__mw_ap13 = serving
 									*(*uint64_t)(__ccgo_ptr(bp + 104)) = *(*uint64_t)(__ccgo_ptr(bp + 16)) + libc.Uint64FromInt32(1)
-									v9 = libc.X__atomic_compare_exchangeUint64(tls, __atomic_compare_exchange_ptr3, bp+16, bp+104, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+									v9 = libc.X__atomic_compare_exchangeUint64(tls, __mw_ap13, bp+16, bp+104, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 								}
 								_ = v9
 								goto _7
@@ -30563,9 +30496,9 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 					} else {
 						if now-t0 > uint64(1000000000) {
 							{
-								__atomic_store_ptr4 = aband + uintptr(t%uint64(256))*8
+								__mw_ap14 = aband + uintptr(t%uint64(256))*8
 								*(*uint64_t)(__ccgo_ptr(bp + 144)) = t + libc.Uint64FromInt32(1)
-								libc.X__atomic_storeUint64(tls, __atomic_store_ptr4, bp+144, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+								libc.X__atomic_storeUint64(tls, __mw_ap14, bp+144, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 							}
 							break
 						}
@@ -30584,9 +30517,9 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 				}
 				*(*int32)(__ccgo_ptr(bp + 152)) = 0
 				{
-					__atomic_compare_exchange_ptr4 = db1 + 2992
+					__mw_ap15 = db1 + 2992
 					*(*int32)(__ccgo_ptr(bp + 156)) = int32(1)
-					v9 = libc.X__atomic_compare_exchangeInt32(tls, __atomic_compare_exchange_ptr4, bp+152, bp+156, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+					v9 = libc.X__atomic_compare_exchangeInt32(tls, __mw_ap15, bp+152, bp+156, libc.Int32FromInt32(0), libc.Int32FromInt32(__ATOMIC_SEQ_CST), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				}
 				if v9 != 0 {
 					(*mw_lane)(unsafe.Pointer(lane)).Fholds_hot = libc.BoolUint8(true1 != 0)
@@ -30614,8 +30547,8 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 			v1 = Xmw_shared_visible_epoch(tls, v3)
 		} else {
 			{
-				__atomic_load_ptr = v3 + 48
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap = v3 + 48
+				libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v15 = *(*uint64_t)(__ccgo_ptr(bp))
 			}
 			v1 = v15
@@ -30627,15 +30560,15 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 		(*mw_lane)(unsafe.Pointer(lane)).Fspec = libc.BoolUint8(false1 != 0)
 		if v11 = ((*mw_lane)(unsafe.Pointer(lane)).Fwrite_intent != 0 || (*mw_lane)(unsafe.Pointer(lane)).Frb_helper != 0) && !((*mw_db)(unsafe.Pointer(db1)).Fmp != 0) && !((*mw_db)(unsafe.Pointer(db1)).Fmp_req != 0) && (*mw_lane)(unsafe.Pointer(lane)).Fprivate_mode != 0; v11 {
 			{
-				__atomic_load_ptr6 = db1 + 3408
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr6, bp+176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap16 = db1 + 3408
+				libc.X__atomic_loadInt32(tls, __mw_ap16, bp+176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v9 = *(*int32)(__ccgo_ptr(bp + 176))
 			}
 		}
 		if v11 && !(v9 != 0) && (*mw_lane)(unsafe.Pointer(lane)).Fspec_on != 0 {
 			{
-				__atomic_load_ptr7 = db1 + 11616
-				libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				__mw_ap17 = db1 + 11616
+				libc.X__atomic_loadUint64(tls, __mw_ap17, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 				v8 = *(*uint64_t)(__ccgo_ptr(bp + 184))
 			} // (the helper of the rebase: its replay must read at least what the transaction it replays read, which may be speculative; it shows nothing to an application; a failed database has installed commits that will never be durable: the commit that recovers it must not have read them)
 			// (the generation first: if epochs are taken back after it was read, the commit of this snapshot is refused; if before, their marks were cleared before it was bumped)
@@ -30664,8 +30597,8 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 		Xmw_mp_snapshot_register(tls, lane)
 		// a compactor in another process may have announced a target above this snapshot: refresh and retry
 		{
-			__atomic_load_ptr8 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 40
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr8, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap18 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 40
+			libc.X__atomic_loadUint64(tls, __mw_ap18, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v8 = *(*uint64_t)(__ccgo_ptr(bp + 208))
 		}
 		if (*mw_lane)(unsafe.Pointer(lane)).Ftx.Fsnapshot_epoch >= v8 {
@@ -30686,9 +30619,9 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 		(*mw_lane)(unsafe.Pointer(lane)).Fsnapshot_held = libc.BoolUint8(false1 != 0)
 		(*(*func(*libc.TLS, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_leave})))(tls, (*mw_db)(unsafe.Pointer(db1)).Fmu)
 		{
-			__atomic_store_ptr5 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 8
+			__mw_ap19 = (*mw_db)(unsafe.Pointer(db1)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 8
 			*(*uint64_t)(__ccgo_ptr(bp + 216)) = uint64(^libc.Uint64FromUint64(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr5, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap19, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		goto _22
 	_22:
@@ -30697,8 +30630,8 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 	(*mw_lane)(unsafe.Pointer(lane)).Ftx.Fcommit_epoch = uint64(0)
 	(*mw_lane)(unsafe.Pointer(lane)).Ftx.Fcommit_order = uint32(0)
 	{
-		__atomic_load_ptr9 = db1 + 80
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr9, bp+224, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap20 = db1 + 80
+		libc.X__atomic_loadUint32(tls, __mw_ap20, bp+224, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v33 = *(*uint32_t)(__ccgo_ptr(bp + 224))
 	}
 	(*mw_lane)(unsafe.Pointer(lane)).Ftx.Fschema_generation = v33
@@ -30742,13 +30675,13 @@ func Xmw_lane_snapshot_begin(tls *libc.TLS, lane uintptr) {
 func Xmw_lane_snapshot_end(tls *libc.TLS, lane uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, db, v1 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, db, v1 uintptr
 	var v2 int32
-	var _ /* __atomic_store_tmp at bp+0 */ int32_t
-	var _ /* __atomic_store_tmp at bp+16 */ int64_t
-	var _ /* __atomic_store_tmp at bp+4 */ int32_t
-	var _ /* __atomic_store_tmp at bp+8 */ uint64_t
-	_, _, _, _, _, _, _ = __atomic_store_ptr, __atomic_store_ptr1, __atomic_store_ptr2, __atomic_store_ptr3, db, v1, v2
+	var _ /* __mw_av at bp+0 */ int32_t
+	var _ /* __mw_av at bp+16 */ int64_t
+	var _ /* __mw_av at bp+4 */ int32_t
+	var _ /* __mw_av at bp+8 */ uint64_t
+	_, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap2, __mw_ap3, db, v1, v2
 	db = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	if !((*mw_lane)(unsafe.Pointer(lane)).Fsnapshot_held != 0) {
 		return
@@ -30775,9 +30708,9 @@ func Xmw_lane_snapshot_end(tls *libc.TLS, lane uintptr) {
 		(*mw_lane)(unsafe.Pointer(lane)).Fholds_hot = libc.BoolUint8(false1 != 0)
 		if (*mw_db)(unsafe.Pointer(db)).Fmp != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fhot_shared != 0 {
 			{
-				__atomic_store_ptr = (*mw_db)(unsafe.Pointer(db)).Fshm + 20372
+				__mw_ap = (*mw_db)(unsafe.Pointer(db)).Fshm + 20372
 				*(*int32_t)(__ccgo_ptr(bp)) = libc.Int32FromInt32(0)
-				libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+				libc.X__atomic_storeInt32(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			}
 			libc.X__atomic_fetch_subInt32(tls, (*mw_db)(unsafe.Pointer(db)).Fshm+20368, libc.Int32FromInt32(1), libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		} else {
@@ -30794,19 +30727,19 @@ func Xmw_lane_snapshot_end(tls *libc.TLS, lane uintptr) {
 	}
 	if (*mw_db)(unsafe.Pointer(db)).Fmp != 0 && (*mw_lane)(unsafe.Pointer(lane)).Fmp_slot >= 0 {
 		{
-			__atomic_store_ptr1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 24
+			__mw_ap1 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 24
 			*(*int32_t)(__ccgo_ptr(bp + 4)) = libc.Int32FromInt32(0)
-			libc.X__atomic_storeInt32(tls, __atomic_store_ptr1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt32(tls, __mw_ap1, bp+4, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 8
+			__mw_ap2 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 8
 			*(*uint64_t)(__ccgo_ptr(bp + 8)) = uint64(^libc.Uint64FromUint64(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeUint64(tls, __mw_ap2, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 		{
-			__atomic_store_ptr3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 16
+			__mw_ap3 = (*mw_db)(unsafe.Pointer(db)).Fshm + 39944 + uintptr((*mw_lane)(unsafe.Pointer(lane)).Fmp_slot)*32 + 16
 			*(*int64_t)(__ccgo_ptr(bp + 16)) = int64(libc.Int32FromInt32(0))
-			libc.X__atomic_storeInt64(tls, __atomic_store_ptr3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			libc.X__atomic_storeInt64(tls, __mw_ap3, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		}
 	}
 	if !((*mw_lane)(unsafe.Pointer(lane)).Ftx.Fis_writer != 0) && (*mw_lane)(unsafe.Pointer(lane)).Fretry_credit > 0 {
@@ -30826,19 +30759,19 @@ func Xmw_lane_snapshot_end(tls *libc.TLS, lane uintptr) {
 func Xmw_db_oldest_active_snapshot(tls *libc.TLS, db1 uintptr) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, l, v1 uintptr
+	var __mw_ap, l, v1 uintptr
 	var oldest, v2, v5 uint64_t
 	var v4 uint64
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _, _, _, _, _, _ = __atomic_load_ptr, l, oldest, v1, v2, v4, v5
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _, _, _, _, _, _ = __mw_ap, l, oldest, v1, v2, v4, v5
 	(*(*func(*libc.TLS, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_enter})))(tls, (*mw_db)(unsafe.Pointer(db1)).Fmu)
 	v1 = db1
 	if (*mw_db)(unsafe.Pointer(v1)).Fmp_req != 0 {
 		v4 = Xmw_shared_visible_epoch(tls, v1)
 	} else {
 		{
-			__atomic_load_ptr = v1 + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = v1 + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v5 = *(*uint64_t)(__ccgo_ptr(bp))
 		}
 		v4 = v5
@@ -30893,13 +30826,13 @@ func hdr_read(tls *libc.TLS, lane uintptr, change uintptr, frames uintptr) {
 func Xmw_lane_on_shm_lock(tls *libc.TLS, lane uintptr, ofst int32, flags int32) (r int32) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr, db uintptr
+	var __mw_ap, db uintptr
 	var ep, v1 uint64_t
 	var lock, warm uint8
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+0 */ uint64_t
 	var _ /* change at bp+8 */ uint32_t
 	var _ /* frames at bp+12 */ uint32_t
-	_, _, _, _, _, _ = __atomic_load_ptr, db, ep, lock, warm, v1
+	_, _, _, _, _, _ = __mw_ap, db, ep, lock, warm, v1
 	lock = libc.BoolUint8(flags&int32(SQLITE_SHM_LOCK) != 0)
 	if ofst >= int32(3) && flags&int32(SQLITE_SHM_SHARED) != 0 {
 		if lock != 0 {
@@ -30929,8 +30862,8 @@ func Xmw_lane_on_shm_lock(tls *libc.TLS, lane uintptr, ofst int32, flags int32) 
 					// A snapshot older than the newest schema change can never publish: fail fast (retryable)
 					// instead of doing the work and failing at commit on the schema cookie.
 					{
-						__atomic_load_ptr = db + 88
-						libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+						__mw_ap = db + 88
+						libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 						v1 = *(*uint64_t)(__ccgo_ptr(bp))
 					}
 					if (*mw_lane)(unsafe.Pointer(lane)).Ftx.Fsnapshot_epoch < v1 && !((*mw_lane)(unsafe.Pointer(lane)).Fddl_active != 0) {
@@ -30978,51 +30911,51 @@ func Xmw_lane_on_shm_lock(tls *libc.TLS, lane uintptr, ofst int32, flags int32) 
 func Xmw_lane_fill_stats(tls *libc.TLS, lane uintptr, st uintptr) {
 	bp := tls.Alloc(320)
 	defer tls.Free(320)
-	var __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr11, __atomic_load_ptr12, __atomic_load_ptr13, __atomic_load_ptr14, __atomic_load_ptr15, __atomic_load_ptr16, __atomic_load_ptr17, __atomic_load_ptr18, __atomic_load_ptr19, __atomic_load_ptr2, __atomic_load_ptr20, __atomic_load_ptr21, __atomic_load_ptr22, __atomic_load_ptr23, __atomic_load_ptr24, __atomic_load_ptr25, __atomic_load_ptr26, __atomic_load_ptr27, __atomic_load_ptr28, __atomic_load_ptr29, __atomic_load_ptr3, __atomic_load_ptr30, __atomic_load_ptr31, __atomic_load_ptr32, __atomic_load_ptr33, __atomic_load_ptr34, __atomic_load_ptr35, __atomic_load_ptr36, __atomic_load_ptr37, __atomic_load_ptr38, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, db2, l, store, v1, v27 uintptr
+	var __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap21, __mw_ap22, __mw_ap23, __mw_ap24, __mw_ap25, __mw_ap26, __mw_ap27, __mw_ap28, __mw_ap29, __mw_ap3, __mw_ap30, __mw_ap31, __mw_ap32, __mw_ap33, __mw_ap34, __mw_ap35, __mw_ap36, __mw_ap37, __mw_ap38, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, db2, l, store, v1, v27 uintptr
 	var base_epoch, t, t0, v, v2, v5 uint64_t
 	var i uint32
 	var v4 uint64
 	var v9 uint32_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+104 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+112 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+120 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+128 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+136 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+144 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+152 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+16 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+160 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+168 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+176 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+184 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+192 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+200 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+208 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+216 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+224 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+232 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+24 */ uint32_t
-	var _ /* __atomic_load_tmp at bp+240 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+248 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+256 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+264 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+272 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+280 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+288 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+296 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+304 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+32 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+40 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+48 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+56 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+64 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+72 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+8 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+80 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+88 */ uint64_t
-	var _ /* __atomic_load_tmp at bp+96 */ uint64_t
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_load_ptr1, __atomic_load_ptr10, __atomic_load_ptr11, __atomic_load_ptr12, __atomic_load_ptr13, __atomic_load_ptr14, __atomic_load_ptr15, __atomic_load_ptr16, __atomic_load_ptr17, __atomic_load_ptr18, __atomic_load_ptr19, __atomic_load_ptr2, __atomic_load_ptr20, __atomic_load_ptr21, __atomic_load_ptr22, __atomic_load_ptr23, __atomic_load_ptr24, __atomic_load_ptr25, __atomic_load_ptr26, __atomic_load_ptr27, __atomic_load_ptr28, __atomic_load_ptr29, __atomic_load_ptr3, __atomic_load_ptr30, __atomic_load_ptr31, __atomic_load_ptr32, __atomic_load_ptr33, __atomic_load_ptr34, __atomic_load_ptr35, __atomic_load_ptr36, __atomic_load_ptr37, __atomic_load_ptr38, __atomic_load_ptr4, __atomic_load_ptr5, __atomic_load_ptr6, __atomic_load_ptr7, __atomic_load_ptr8, __atomic_load_ptr9, base_epoch, db2, i, l, store, t, t0, v, v1, v2, v27, v4, v5, v9
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	var _ /* __mw_ar at bp+104 */ uint64_t
+	var _ /* __mw_ar at bp+112 */ uint64_t
+	var _ /* __mw_ar at bp+120 */ uint64_t
+	var _ /* __mw_ar at bp+128 */ uint64_t
+	var _ /* __mw_ar at bp+136 */ uint64_t
+	var _ /* __mw_ar at bp+144 */ uint64_t
+	var _ /* __mw_ar at bp+152 */ uint64_t
+	var _ /* __mw_ar at bp+16 */ uint64_t
+	var _ /* __mw_ar at bp+160 */ uint64_t
+	var _ /* __mw_ar at bp+168 */ uint64_t
+	var _ /* __mw_ar at bp+176 */ uint64_t
+	var _ /* __mw_ar at bp+184 */ uint64_t
+	var _ /* __mw_ar at bp+192 */ uint64_t
+	var _ /* __mw_ar at bp+200 */ uint64_t
+	var _ /* __mw_ar at bp+208 */ uint64_t
+	var _ /* __mw_ar at bp+216 */ uint64_t
+	var _ /* __mw_ar at bp+224 */ uint64_t
+	var _ /* __mw_ar at bp+232 */ uint64_t
+	var _ /* __mw_ar at bp+24 */ uint32_t
+	var _ /* __mw_ar at bp+240 */ uint64_t
+	var _ /* __mw_ar at bp+248 */ uint64_t
+	var _ /* __mw_ar at bp+256 */ uint64_t
+	var _ /* __mw_ar at bp+264 */ uint64_t
+	var _ /* __mw_ar at bp+272 */ uint64_t
+	var _ /* __mw_ar at bp+280 */ uint64_t
+	var _ /* __mw_ar at bp+288 */ uint64_t
+	var _ /* __mw_ar at bp+296 */ uint64_t
+	var _ /* __mw_ar at bp+304 */ uint64_t
+	var _ /* __mw_ar at bp+32 */ uint64_t
+	var _ /* __mw_ar at bp+40 */ uint64_t
+	var _ /* __mw_ar at bp+48 */ uint64_t
+	var _ /* __mw_ar at bp+56 */ uint64_t
+	var _ /* __mw_ar at bp+64 */ uint64_t
+	var _ /* __mw_ar at bp+72 */ uint64_t
+	var _ /* __mw_ar at bp+8 */ uint64_t
+	var _ /* __mw_ar at bp+80 */ uint64_t
+	var _ /* __mw_ar at bp+88 */ uint64_t
+	var _ /* __mw_ar at bp+96 */ uint64_t
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, __mw_ap10, __mw_ap11, __mw_ap12, __mw_ap13, __mw_ap14, __mw_ap15, __mw_ap16, __mw_ap17, __mw_ap18, __mw_ap19, __mw_ap2, __mw_ap20, __mw_ap21, __mw_ap22, __mw_ap23, __mw_ap24, __mw_ap25, __mw_ap26, __mw_ap27, __mw_ap28, __mw_ap29, __mw_ap3, __mw_ap30, __mw_ap31, __mw_ap32, __mw_ap33, __mw_ap34, __mw_ap35, __mw_ap36, __mw_ap37, __mw_ap38, __mw_ap4, __mw_ap5, __mw_ap6, __mw_ap7, __mw_ap8, __mw_ap9, base_epoch, db2, i, l, store, t, t0, v, v1, v2, v27, v4, v5, v9
 	db2 = (*mw_lane)(unsafe.Pointer(lane)).Fdb
 	libc.Xmemset(tls, st, 0, uint64(336))
 	v1 = db2
@@ -31030,8 +30963,8 @@ func Xmw_lane_fill_stats(tls *libc.TLS, lane uintptr, st uintptr) {
 		v4 = Xmw_shared_visible_epoch(tls, v1)
 	} else {
 		{
-			__atomic_load_ptr = v1 + 48
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap = v1 + 48
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v5 = *(*uint64_t)(__ccgo_ptr(bp))
 		}
 		v4 = v5
@@ -31055,110 +30988,110 @@ _3:
 	}
 	(*(*func(*libc.TLS, uintptr))(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fmutex_leave})))(tls, (*mw_db)(unsafe.Pointer(db2)).Fmu)
 	{
-		__atomic_load_ptr1 = db2 + 200
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap1 = db2 + 200
+		libc.X__atomic_loadUint64(tls, __mw_ap1, bp+8, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 8))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fcommits = v2
 	{
-		__atomic_load_ptr2 = db2 + 208
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap2 = db2 + 208
+		libc.X__atomic_loadUint64(tls, __mw_ap2, bp+16, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 16))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Faborts = v2
 	{
-		__atomic_load_ptr3 = db2 + 80
-		libc.X__atomic_loadUint32(tls, __atomic_load_ptr3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap3 = db2 + 80
+		libc.X__atomic_loadUint32(tls, __mw_ap3, bp+24, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v9 = *(*uint32_t)(__ccgo_ptr(bp + 24))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fschema_generation = v9
 	{
-		__atomic_load_ptr4 = db2 + 88
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap4 = db2 + 88
+		libc.X__atomic_loadUint64(tls, __mw_ap4, bp+32, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 32))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Flast_schema_epoch = v2
 	{
-		__atomic_load_ptr5 = db2 + 96
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr5, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap5 = db2 + 96
+		libc.X__atomic_loadUint64(tls, __mw_ap5, bp+40, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 40))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fddl_barriers = v2
 	{
-		__atomic_load_ptr6 = db2 + 232
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr6, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap6 = db2 + 232
+		libc.X__atomic_loadUint64(tls, __mw_ap6, bp+48, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 48))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Frebases = v2
 	{
-		__atomic_load_ptr7 = db2 + 240
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr7, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap7 = db2 + 240
+		libc.X__atomic_loadUint64(tls, __mw_ap7, bp+56, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 56))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Frebases_grouped = v2
 	{
-		__atomic_load_ptr8 = db2 + 376
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr8, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap8 = db2 + 376
+		libc.X__atomic_loadUint64(tls, __mw_ap8, bp+64, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 64))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Frelocations = v2
 	{
-		__atomic_load_ptr9 = db2 + 384
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr9, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap9 = db2 + 384
+		libc.X__atomic_loadUint64(tls, __mw_ap9, bp+72, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 72))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Freloc_prep_used = v2
 	{
-		__atomic_load_ptr10 = db2 + 392
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr10, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap10 = db2 + 392
+		libc.X__atomic_loadUint64(tls, __mw_ap10, bp+80, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 80))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Freloc_prep_dropped = v2
 	{
-		__atomic_load_ptr11 = db2 + 400
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr11, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap11 = db2 + 400
+		libc.X__atomic_loadUint64(tls, __mw_ap11, bp+88, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 88))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Freloc_prep_rewrote = v2
 	{
-		__atomic_load_ptr12 = db2 + 344
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr12, bp+96, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap12 = db2 + 344
+		libc.X__atomic_loadUint64(tls, __mw_ap12, bp+96, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 96))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Freads_saved = v2
 	{
-		__atomic_load_ptr13 = db2 + 336
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr13, bp+104, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap13 = db2 + 336
+		libc.X__atomic_loadUint64(tls, __mw_ap13, bp+104, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 104))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fmerges = v2
 	{
-		__atomic_load_ptr14 = db2 + 248
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr14, bp+112, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap14 = db2 + 248
+		libc.X__atomic_loadUint64(tls, __mw_ap14, bp+112, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 112))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Frebase_retries = v2
 	{
-		__atomic_load_ptr15 = db2 + 256
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr15, bp+120, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap15 = db2 + 256
+		libc.X__atomic_loadUint64(tls, __mw_ap15, bp+120, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 120))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Frebase_max_attempts = v2
 	{
-		__atomic_load_ptr16 = db2 + 264
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr16, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap16 = db2 + 264
+		libc.X__atomic_loadUint64(tls, __mw_ap16, bp+128, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 128))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Frebase_ns = v2
 	{
-		__atomic_load_ptr17 = db2 + 272
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr17, bp+136, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap17 = db2 + 272
+		libc.X__atomic_loadUint64(tls, __mw_ap17, bp+136, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 136))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Funrebasable = v2
 	{
-		__atomic_load_ptr18 = db2 + 352
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr18, bp+144, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap18 = db2 + 352
+		libc.X__atomic_loadUint64(tls, __mw_ap18, bp+144, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 144))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fread_conflicts = v2
@@ -31167,14 +31100,14 @@ _3:
 	libc.Xpthread_mutex_unlock(tls, db2+504)
 	if (*mw_db)(unsafe.Pointer(db2)).Fmp_req != 0 && (*mw_db)(unsafe.Pointer(db2)).Fshm != 0 {
 		{
-			__atomic_load_ptr19 = (*mw_db)(unsafe.Pointer(db2)).Fshm + 16
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr19, bp+152, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap19 = (*mw_db)(unsafe.Pointer(db2)).Fshm + 16
+			libc.X__atomic_loadUint64(tls, __mw_ap19, bp+152, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 152))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fepoch = v2
 		{
-			__atomic_load_ptr20 = (*mw_db)(unsafe.Pointer(db2)).Fshm + 32
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr20, bp+160, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap20 = (*mw_db)(unsafe.Pointer(db2)).Fshm + 32
+			libc.X__atomic_loadUint64(tls, __mw_ap20, bp+160, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 160))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fbase_epoch = v2
@@ -31228,112 +31161,112 @@ _31:
 _29:
 	(*mw_db_stats)(unsafe.Pointer(st)).Flog_bytes = v2
 	{
-		__atomic_load_ptr21 = db2 + 11640
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr21, bp+168, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap21 = db2 + 11640
+		libc.X__atomic_loadUint64(tls, __mw_ap21, bp+168, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 168))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fcompactions = v2
 	{
-		__atomic_load_ptr22 = db2 + 11648
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr22, bp+176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap22 = db2 + 11648
+		libc.X__atomic_loadUint64(tls, __mw_ap22, bp+176, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 176))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fcompaction_ns = v2
 	{
-		__atomic_load_ptr23 = db2 + 11656
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr23, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap23 = db2 + 11656
+		libc.X__atomic_loadUint64(tls, __mw_ap23, bp+184, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 184))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fcompacted_pages = v2
 	{
-		__atomic_load_ptr24 = db2 + 11664
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr24, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap24 = db2 + 11664
+		libc.X__atomic_loadUint64(tls, __mw_ap24, bp+192, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 192))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Flog_syncs = v2
 	{
-		__atomic_load_ptr25 = db2 + 11624
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr25, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap25 = db2 + 11624
+		libc.X__atomic_loadUint64(tls, __mw_ap25, bp+200, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 200))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fpages_published = v2
 	{
-		__atomic_load_ptr26 = db2 + 3176
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr26, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap26 = db2 + 3176
+		libc.X__atomic_loadUint64(tls, __mw_ap26, bp+208, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 208))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fgate_closures = v2
 	{
-		__atomic_load_ptr27 = db2 + 3008
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr27, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap27 = db2 + 3008
+		libc.X__atomic_loadUint64(tls, __mw_ap27, bp+216, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 216))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fhot_serialised = v2
 	{
-		__atomic_load_ptr28 = db2 + 3184
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr28, bp+224, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap28 = db2 + 3184
+		libc.X__atomic_loadUint64(tls, __mw_ap28, bp+224, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 224))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fbackpressure_stalls = v2
 	{
-		__atomic_load_ptr29 = db2 + 11632
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr29, bp+232, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap29 = db2 + 11632
+		libc.X__atomic_loadUint64(tls, __mw_ap29, bp+232, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 232))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Flog_sync_ns = v2
 	{
-		__atomic_load_ptr30 = db2 + 11848
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr30, bp+240, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap30 = db2 + 11848
+		libc.X__atomic_loadUint64(tls, __mw_ap30, bp+240, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 240))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Ffast_commits = v2
 	{
-		__atomic_load_ptr31 = db2 + 11856
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr31, bp+248, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap31 = db2 + 11856
+		libc.X__atomic_loadUint64(tls, __mw_ap31, bp+248, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 248))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fpage_conflicts = v2
 	{
-		__atomic_load_ptr32 = db2 + 11864
-		libc.X__atomic_loadUint64(tls, __atomic_load_ptr32, bp+256, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+		__mw_ap32 = db2 + 11864
+		libc.X__atomic_loadUint64(tls, __mw_ap32, bp+256, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 		v2 = *(*uint64_t)(__ccgo_ptr(bp + 256))
 	}
 	(*mw_db_stats)(unsafe.Pointer(st)).Fschema_conflicts = v2
 	store = (*mw_db)(unsafe.Pointer(db2)).Fstore
 	if store != 0 {
 		{
-			__atomic_load_ptr33 = store + 39064
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr33, bp+264, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap33 = store + 39064
+			libc.X__atomic_loadUint64(tls, __mw_ap33, bp+264, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 264))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fpage_versions = v2
 		{
-			__atomic_load_ptr34 = store + 39072
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr34, bp+272, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap34 = store + 39072
+			libc.X__atomic_loadUint64(tls, __mw_ap34, bp+272, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 272))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fbytes_retained = v2
 		{
-			__atomic_load_ptr35 = store + 39080
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr35, bp+280, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap35 = store + 39080
+			libc.X__atomic_loadUint64(tls, __mw_ap35, bp+280, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 280))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fversions_allocated = v2
 		{
-			__atomic_load_ptr36 = store + 39088
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr36, bp+288, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap36 = store + 39088
+			libc.X__atomic_loadUint64(tls, __mw_ap36, bp+288, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 288))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fversions_reclaimed = v2
 		{
-			__atomic_load_ptr37 = store + 39096
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr37, bp+296, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap37 = store + 39096
+			libc.X__atomic_loadUint64(tls, __mw_ap37, bp+296, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 296))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fgc_runs = v2
 		{
-			__atomic_load_ptr38 = store + 39104
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr38, bp+304, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
+			__mw_ap38 = store + 39104
+			libc.X__atomic_loadUint64(tls, __mw_ap38, bp+304, libc.Int32FromInt32(__ATOMIC_SEQ_CST))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp + 304))
 		}
 		(*mw_db_stats)(unsafe.Pointer(st)).Fgc_ns = v2
@@ -31513,15 +31446,15 @@ func Xmw_event_name(tls *libc.TLS, ev mw_event_t) (r uintptr) {
 func Xmw_vfs_event_count(tls *libc.TLS, ev mw_event_t) (r uint64_t) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_load_ptr uintptr
+	var __mw_ap uintptr
 	var v1 uint64
 	var v2 uint64_t
-	var _ /* __atomic_load_tmp at bp+0 */ uint64_t
-	_, _, _ = __atomic_load_ptr, v1, v2
+	var _ /* __mw_ar at bp+0 */ uint64_t
+	_, _, _ = __mw_ap, v1, v2
 	if ev < int32(MW_EV_COUNT) {
 		{
-			__atomic_load_ptr = uintptr(unsafe.Pointer(&mw_counts)) + uintptr(ev)*8
-			libc.X__atomic_loadUint64(tls, __atomic_load_ptr, bp, int32(memory_order_relaxed))
+			__mw_ap = uintptr(unsafe.Pointer(&mw_counts)) + uintptr(ev)*8
+			libc.X__atomic_loadUint64(tls, __mw_ap, bp, int32(memory_order_relaxed))
 			v2 = *(*uint64_t)(__ccgo_ptr(bp))
 		}
 		v1 = v2
@@ -31534,19 +31467,19 @@ func Xmw_vfs_event_count(tls *libc.TLS, ev mw_event_t) (r uint64_t) {
 func Xmw_vfs_events_reset(tls *libc.TLS) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var __atomic_store_ptr uintptr
+	var __mw_ap uintptr
 	var i int32
-	var _ /* __atomic_store_tmp at bp+0 */ uint64_t
-	_, _ = __atomic_store_ptr, i
+	var _ /* __mw_av at bp+0 */ uint64_t
+	_, _ = __mw_ap, i
 	i = 0
 	for {
 		if !(i < int32(MW_EV_COUNT)) {
 			break
 		}
 		{
-			__atomic_store_ptr = uintptr(unsafe.Pointer(&mw_counts)) + uintptr(i)*8
+			__mw_ap = uintptr(unsafe.Pointer(&mw_counts)) + uintptr(i)*8
 			*(*uint64_t)(__ccgo_ptr(bp)) = libc.Uint64FromInt32(libc.Int32FromInt32(0))
-			libc.X__atomic_storeUint64(tls, __atomic_store_ptr, bp, int32(memory_order_relaxed))
+			libc.X__atomic_storeUint64(tls, __mw_ap, bp, int32(memory_order_relaxed))
 		}
 		goto _1
 	_1:
@@ -31589,7 +31522,6 @@ func ddl_word(tls *libc.TLS, p1 uintptr, out unsafe.Pointer, cap1 size_t) (r uin
 		}
 		v3 = v1
 		goto _4
-		goto _2
 	_2:
 	}
 _4:
@@ -31698,7 +31630,6 @@ func mw_is_temp_ddl(tls *libc.TLS, sql uintptr) (r uint8) {
 		}
 		v3 = v1
 		goto _4
-		goto _2
 	_2:
 	}
 _4:
@@ -31733,7 +31664,6 @@ func mw_is_ddl_sql(tls *libc.TLS, sql uintptr) (r uint8) {
 		}
 		v3 = v1
 		goto _4
-		goto _2
 	_2:
 	}
 _4:
@@ -32128,13 +32058,13 @@ func mw_mode_for(tls *libc.TLS, name uintptr, flags int32) (r int32) {
 func mw_open(tls *libc.TLS, vfs uintptr, name uintptr, pf uintptr, flags int32, pout uintptr) (r int32) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
-	var __atomic_load_ptr, __atomic_store_ptr, cache, db, f, lane, mv, prof, v1 uintptr
+	var __mw_ap, __mw_ap1, cache, db, f, lane, mv, prof, v1 uintptr
 	var mode, ms, rc, rc1, v2 int32
 	var mpmode, small uint8
-	var _ /* __atomic_load_tmp at bp+4 */ int32
-	var _ /* __atomic_store_tmp at bp+8 */ int32
+	var _ /* __mw_ar at bp+4 */ int32
+	var _ /* __mw_av at bp+8 */ int32
 	var _ /* aerr at bp+0 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __atomic_load_ptr, __atomic_store_ptr, cache, db, f, lane, mode, mpmode, ms, mv, prof, rc, rc1, small, v1, v2
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = __mw_ap, __mw_ap1, cache, db, f, lane, mode, mpmode, ms, mv, prof, rc, rc1, small, v1, v2
 	f = pf
 	libc.Xmemset(tls, f, 0, uint64(40))
 	(*mw_file)(unsafe.Pointer(f)).Freal1 = f + 1*40
@@ -32266,17 +32196,17 @@ func mw_open(tls *libc.TLS, vfs uintptr, name uintptr, pf uintptr, flags int32, 
 		if mode >= int32(2) {
 			rc1 = SQLITE_OK
 			{
-				__atomic_load_ptr = uintptr(unsafe.Pointer(&hook_registered))
-				libc.X__atomic_loadInt32(tls, __atomic_load_ptr, bp+4, int32(memory_order_acquire))
+				__mw_ap = uintptr(unsafe.Pointer(&hook_registered))
+				libc.X__atomic_loadInt32(tls, __mw_ap, bp+4, int32(memory_order_acquire))
 				v2 = *(*int32)(__ccgo_ptr(bp + 4))
 			}
 			if !(v2 != 0) {
 				rc1 = (*(*func(*libc.TLS, uintptr) int32)(unsafe.Pointer(&struct{ uintptr }{(*sqlite3_api_routines)(unsafe.Pointer(Xsqlite3_api)).Fauto_extension})))(tls, __ccgo_fp(mw_connection_init))
 				if rc1 == SQLITE_OK {
 					{
-						__atomic_store_ptr = uintptr(unsafe.Pointer(&hook_registered))
+						__mw_ap1 = uintptr(unsafe.Pointer(&hook_registered))
 						*(*int32)(__ccgo_ptr(bp + 8)) = int32(1)
-						libc.X__atomic_storeInt32(tls, __atomic_store_ptr, bp+8, int32(memory_order_release))
+						libc.X__atomic_storeInt32(tls, __mw_ap1, bp+8, int32(memory_order_release))
 					}
 				}
 			}

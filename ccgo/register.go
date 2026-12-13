@@ -1,4 +1,4 @@
-//go:build (linux || windows) && amd64
+//go:build (darwin || linux || windows) && (amd64 || arm64)
 
 package multiwriter
 
@@ -51,6 +51,22 @@ func autoExtDefaultInit(tls *libc.TLS, db uintptr, err uintptr, api uintptr) int
 func register(makeDefault bool) error {
 	tls := libc.NewTLS()
 	defer tls.Close()
+
+	// Workaround for admit_mu vs gate_closing deadlock in sqlite-multiwriter
+	// when synchronous < FULL and concurrent writers > admit_cap (min(nproc, 16)).
+	k, err := libc.CString("MW_ADMIT")
+	if err != nil {
+		return err
+	}
+	defer libc.Xfree(tls, k)
+
+	v, err := libc.CString("0")
+	if err != nil {
+		return err
+	}
+	defer libc.Xfree(tls, v)
+
+	libc.Xsetenv(tls, k, v, 0) // overwrite=0 keep MW_ADMIT if already set by user
 
 	// sqlite3_multiwriter_init returns SQLITE_OK_LOAD_PERMANENTLY (256) for
 	// load_extension(), but sqlite3AutoLoadExtensions stops iterating further

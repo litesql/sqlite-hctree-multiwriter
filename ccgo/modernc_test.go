@@ -1,4 +1,4 @@
-//go:build (linux || windows) && amd64
+//go:build (darwin || linux || windows) && (amd64 || arm64)
 
 package multiwriter_test
 
@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -221,6 +222,9 @@ func TestConcurrentWritersModerncSQLite(t *testing.T) {
 }
 
 func TestCompactionAndMultiProcess(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("mw_mp=1 is not supported on Windows")
+	}
 	if dbPath := os.Getenv("MW_CHILD_DB"); dbPath != "" {
 		var procID int
 		fmt.Sscanf(os.Getenv("MW_CHILD_ID"), "%d", &procID)

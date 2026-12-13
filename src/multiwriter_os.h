@@ -35,6 +35,12 @@ static inline char *mw_last_sep (const char *p) { return strrchr(p, '/'); }
 #include <dirent.h>
 #define MW_OS_POSIX 1
 
+#if defined(MW_CCGO) && defined(__APPLE__)
+int mw_darwin_fcntl (int fd, int cmd, ...);
+#undef fcntl
+#define fcntl mw_darwin_fcntl
+#endif
+
 // Is the file that the descriptor holds the one that is at `path` now? (the engine tells a file that another process replaced from the one it has open) 1 yes, 0 no, -1 the path cannot be looked at
 static inline int mw_same_file (int fd, const char *path) {
     struct stat a, b;
