@@ -3,6 +3,7 @@ module github.com/litesql/sqlite-hctree-multiwriter
 go 1.26.0
 
 require (
+	github.com/litesql/go-sqlite3-hctree v0.0.2
 	github.com/litesql/sqlite v0.0.3
 	golang.org/x/sys v0.49.0
 	modernc.org/libc v1.80.1
